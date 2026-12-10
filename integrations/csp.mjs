@@ -16,6 +16,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const META_PLACEHOLDER = '__CSP_META__';
+
+// The one other address the site may talk to: the Site Pulse analytics Worker.
+// Unset, the policy stays at 'self' only. Must be a bare https origin.
+const pulseOrigin = (process.env.PUBLIC_PULSE_ORIGIN ?? '').trim().replace(/\/$/, '');
+if (pulseOrigin && !/^https:\/\/[a-z0-9.-]+$/i.test(pulseOrigin)) {
+  throw new Error(`PUBLIC_PULSE_ORIGIN must look like https://pulse.example.co.uk (no path). Got: ${pulseOrigin}`);
+}
 const HEADER_PLACEHOLDER = '__CSP_HEADER__';
 
 /** @param {string} dir */
@@ -34,11 +41,11 @@ async function htmlFiles(dir) {
 function buildPolicy(scriptHashes, forHeader) {
   const directives = [
     "default-src 'self'",
-    `script-src 'self'${scriptHashes.map((h) => ` '${h}'`).join('')}`,
+    `script-src 'self'${scriptHashes.map((h) => ` '${h}'`).join('')}${pulseOrigin ? ` ${pulseOrigin}` : ''}`,
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self'${pulseOrigin ? ` ${pulseOrigin}` : ''}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -75,7 +82,8 @@ export default function csp() {
           for (const m of html.matchAll(/<(script|link|img|iframe|source|video|audio|embed|object)\b[^>]*\s(?:src|href|data)\s*=\s*["']((?:https?:)?\/\/[^"']+)["'][^>]*>/gi)) {
             const tag = m[0];
             if (/<link\b/i.test(tag) && /rel\s*=\s*["']canonical["']/i.test(tag)) continue;
-            problems.push(`${name}: loads from another address: ${m[2]}`);
+            const allowed = pulseOrigin && m[1].toLowerCase() === 'script' && m[2].startsWith(`${pulseOrigin}/s-lite.js`);
+            if (!allowed) problems.push(`${name}: loads from another address: ${m[2]}`);
           }
           if (!html.includes(META_PLACEHOLDER)) problems.push(`${name}: missing the CSP meta tag`);
         }

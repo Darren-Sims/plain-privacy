@@ -12,6 +12,8 @@ interface Props {
 const { title, description } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Site Pulse analytics. Off unless PUBLIC_PULSE_ORIGIN is set at build time (see docs/analytics.md).
+const pulseOrigin = import.meta.env.PUBLIC_PULSE_ORIGIN;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -24,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {pulseOrigin && <script defer src={`${pulseOrigin}/s-lite.js`}></script>}
     <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
