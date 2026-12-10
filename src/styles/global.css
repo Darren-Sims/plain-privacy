@@ -34,6 +34,7 @@
   --neutral--neutral-darkest: #1f1f1f;
   --neutral--neutral-dark: #555555;
   --neutral--neutral: #767676;
+  --neutral--neutral-lighter: #c9cdd2;
   --brand--blue: #1b4f8a;
   --brand--blue-lightest: #eef3f9;
 
@@ -62,13 +63,25 @@
   --_theme---link--primary: var(--brand--blue);
   --_theme---border--primary: var(--neutral--neutral);
   --_theme---border--accent: var(--brand--blue);
+  /* Decorative dividers and card edges (not controls, so 3:1 is not needed) */
+  --_theme---border--secondary: var(--neutral--neutral-lighter);
+  /* Strong outline for boxed callouts, such as "The most important step" */
+  --_theme---border--strong: var(--neutral--neutral-darkest);
+  /* Dimmed area behind the term dialog */
+  --_theme---background--overlay: color-mix(in srgb, var(--neutral--neutral-darkest) 60%, transparent);
   --_theme---system--focus: var(--brand--blue);
 
-  /* Button Primary group. Placeholder (Open): styles the "Ask for help" link.
+  /* Button Primary group. Values from the design canvas: a filled blue button
+     (Search), and the "Ask for help" pill, which swaps the two colours.
      White on blue is 8.3:1. */
   --_theme---button-primary--background: var(--brand--blue);
   --_theme---button-primary--text: var(--neutral--white);
   --_theme---button-primary--border: var(--brand--blue);
+
+  /* Button Secondary group: quieter actions, such as "Untick all steps" */
+  --_theme---button-secondary--background: var(--neutral--white);
+  --_theme---button-secondary--text: var(--neutral--neutral-darkest);
+  --_theme---button-secondary--border: var(--neutral--neutral);
 
   /* ------------------------------------------------------------------------
      Typography
@@ -106,14 +119,16 @@
   --_layout---spacing--medium: 2rem;
   --_layout---spacing--large: 3rem;
 
-  /* Placeholders (Open): global padding, section padding, container widths */
-  --_layout---spacing--global-padding: var(--_layout---spacing--xxsmall);
-  --_layout---section-padding--small: var(--_layout---spacing--small);
-  --_layout---section-padding--medium: var(--_layout---spacing--medium);
-  --_layout---section-padding--large: var(--_layout---spacing--large);
-  --_layout---container--small: 44rem;
-  --_layout---container--medium: 64rem;
-  --_layout---container--large: 80rem;
+  /* Open in design.md. Values taken from the design canvas. */
+  --_layout---spacing--global-padding: var(--_layout---spacing--small);
+  --_layout---section-padding--small: var(--_layout---spacing--large);
+  --_layout---section-padding--medium: clamp(3rem, 1rem + 5vw, 4.5rem);
+  /* 8rem on wide screens, as on the canvas; eases down to 4rem on a phone */
+  --_layout---section-padding--large: clamp(4rem, 1rem + 9vw, 8rem);
+  /* Content widths, not counting the global padding on each side */
+  --_layout---container--small: 43rem;
+  --_layout---container--medium: 56rem;
+  --_layout---container--large: 69rem;
 
   /* ------------------------------------------------------------------------
      Sizes
@@ -122,17 +137,15 @@
   --_sizes---focus--width: 3px;
   --_sizes---focus--offset: 2px;
   --_sizes---border-radius--small: 0.375rem;
+  --_sizes---border-radius--medium: 0.625rem;
+  --_sizes---border-radius--round: 999px;
+  --_sizes---border-width--hairline: 1px;
   --_sizes---border-width--small: 2px;
   --_sizes---border-width--large: 4px;
   --_sizes---icon--small: 1.25rem;
+  --_sizes---icon--medium: 1.75rem;
+  --_sizes---input--height: 3.25rem;
   --_sizes---text-block--max-width: 68ch;
-}
-
-/* Wider screens get a little more side padding. */
-@media (min-width: 900px) {
-  :root {
-    --_layout---spacing--global-padding: var(--_layout---spacing--medium);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -211,6 +224,10 @@ a:hover {
   text-decoration-thickness: var(--_sizes---border-width--small);
 }
 
+strong {
+  font-weight: var(--_typography---font-weight--bold);
+}
+
 ul,
 ol {
   margin-top: 0;
@@ -260,6 +277,24 @@ input {
 
 .main-wrapper {
   flex: 1 0 auto;
+}
+
+/* Every section: global padding left and right */
+[class^="section_"],
+[class*=" section_"] {
+  padding-left: var(--_layout---spacing--global-padding);
+  padding-right: var(--_layout---spacing--global-padding);
+}
+
+
+/* Hidden on screen, still read by screen readers */
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .container-small,
