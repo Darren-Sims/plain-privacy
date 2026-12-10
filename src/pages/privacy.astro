@@ -47,7 +47,9 @@ import Todo from '../components/Todo.astro';
   <section class="section_privacy-detail" aria-labelledby="analytics-heading">
     <div class="container-small">
       <div class="margin-bottom-xxsmall"><h2 id="analytics-heading">Counting visits</h2></div>
-      <Todo>Site Pulse: what it counts, what it does not collect, whether it uses cookies, where the data is kept and for how long. Say it plainly, and update the footer if it changes what the site does.</Todo>
+      <p>We count visits with Site Pulse, a small analytics tool we run ourselves. It uses no cookies, and it does not keep your internet address or details about your browser.</p>
+      <p>To count one visit per person per day, it briefly combines those details with a secret code and turns them into a short code. The secret code is deleted every day, so it can't tell that you came back on another day. Visit records are deleted after 25 months. They are stored in Cloudflare's database service.</p>
+      <p><Todo inline>say what is counted on this site, once it is decided. For example: pages viewed, where visitors came from, and what kind of device they used. Checklist ticks must not be counted, because this page says they never leave your device.</Todo></p>
     </div>
   </section>
 
