@@ -103,7 +103,7 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
         <div class="margin-bottom-xxsmall">
           <ul class="bullet-list">
             {data.sources.map((source) => (
-              <li>{source.url ? <a href={source.url}>{source.title}</a> : <>{source.title} <Todo inline>add link</Todo></>}</li>
+              <li>{source.url ? <a class="link-standalone" href={source.url}>{source.title}</a> : <>{source.title} <Todo inline>add link</Todo></>}</li>
             ))}
           </ul>
         </div>
