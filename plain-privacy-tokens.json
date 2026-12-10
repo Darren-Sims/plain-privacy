@@ -1,0 +1,42 @@
+{
+  "PlainPrivacy": {
+    "color": {
+      "surfacePage": { "$value": "#FFFFFF", "$type": "color", "$description": "Page background." },
+      "tipBackground": { "$value": "#EEF3F9", "$type": "color", "$description": "Tip box background." },
+      "textDefault": { "$value": "#1F1F1F", "$type": "color", "$description": "Body text and headings." },
+      "textSecondary": { "$value": "#555555", "$type": "color", "$description": "Captions and secondary text. Page background only." },
+      "accent": { "$value": "#1B4F8A", "$type": "color", "$description": "Links, tip border, tags, checkboxes, focus ring, Ask for help pill." },
+      "borderControl": { "$value": "#767676", "$type": "color", "$description": "Input, checkbox and button borders." }
+    },
+    "spacing": {
+      "space1": { "$value": "4px", "$type": "spacing", "$description": "Tightest gap." },
+      "space2": { "$value": "8px", "$type": "spacing", "$description": "Gap between neighbouring tap targets." },
+      "space3": { "$value": "16px", "$type": "spacing", "$description": "Default gap inside a component." },
+      "space4": { "$value": "24px", "$type": "spacing", "$description": "Space between paragraphs." },
+      "space5": { "$value": "32px", "$type": "spacing", "$description": "Space between sections." },
+      "space6": { "$value": "48px", "$type": "spacing", "$description": "Space between major page areas." }
+    },
+    "sizing": {
+      "tapTarget": { "$value": "44px", "$type": "sizing", "$description": "Minimum height and width of any tappable control." },
+      "focusWidth": { "$value": "3px", "$type": "sizing", "$description": "Solid focus outline width." },
+      "focusOffset": { "$value": "2px", "$type": "sizing", "$description": "Gap between an element and its focus outline." }
+    }
+  },
+  "PlainPrivacyType": {
+    "fontFamilies": {
+      "sans": { "$value": "Atkinson Hyperlegible Next", "$type": "fontFamilies", "$description": "Body and interface text. Fallback: system-ui, sans-serif." },
+      "serif": { "$value": "Literata", "$type": "fontFamilies", "$description": "Headings. Fallback: Georgia, serif." }
+    },
+    "fontSizes": {
+      "h1": { "$value": "36px", "$type": "fontSizes", "$description": "Page title." },
+      "h2": { "$value": "28px", "$type": "fontSizes", "$description": "Section heading." },
+      "h3": { "$value": "22px", "$type": "fontSizes", "$description": "Sub-section, card title." },
+      "body": { "$value": "18px", "$type": "fontSizes", "$description": "Paragraphs, list items, checklist labels." },
+      "small": { "$value": "16px", "$type": "fontSizes", "$description": "Tags, captions, footer. Never below 16px." }
+    },
+    "fontWeights": {
+      "regular": { "$value": "400", "$type": "fontWeights" },
+      "bold": { "$value": "700", "$type": "fontWeights", "$description": "Headings and emphasis." }
+    }
+  }
+}
