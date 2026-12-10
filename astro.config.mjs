@@ -1,11 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import csp from './integrations/csp.mjs';
+import todoCheck from './integrations/todo-check.mjs';
 
 export default defineConfig({
   site: 'https://plainprivacy.co.uk',
   output: 'static',
-  integrations: [csp()],
+  integrations: [csp(), todoCheck()],
   trailingSlash: 'always',
   build: {
     // Keep every stylesheet in its own file, so the Content Security Policy

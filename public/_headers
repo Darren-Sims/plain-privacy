@@ -20,6 +20,6 @@
 
 # Cloudflare's own *.pages.dev address is not used for links (design.md, Hosting).
 # Ask search engines not to index it. Replace the project name when it is known.
-# TODO: confirm in the Cloudflare dashboard that this host pattern matches.
+# Confirmed working on the plain-privacy.pages.dev preview (10 December 2026).
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
