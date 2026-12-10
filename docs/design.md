@@ -1,8 +1,21 @@
-# Design guide: privacy resource
+# Design guide: Plain Privacy
 
-Version 0.5, 10 December 2026. Working draft.
+Version 0.7, 10 December 2026. Working draft.
 
-This guide sets the visual and interaction rules for the situation-based privacy resource. It covers typography, colour, spacing, components and privacy rules. Class names and CSS variables follow the Client-First V3 conventions by Finsweet. Anything marked **Open** has not been decided yet.
+This guide sets the visual and interaction rules for Plain Privacy, the situation-based privacy resource. It covers the name and logo, typography, colour, spacing, components and privacy rules. Class names and CSS variables follow the Client-First V3 conventions by Finsweet. Anything marked **Open** has not been decided yet.
+
+## What changed in version 0.7
+
+- The header logo is now an SVG image, in a light and a dark version. It replaces the live-text logo from version 0.6. Both files are in the project under `brand/`.
+- The logo switches with the reader's light or dark setting, using `prefers-color-scheme`. The site's dark theme must switch the same way. See Light and dark wordmarks.
+- The reversed logo item is closed.
+
+## What changed in version 0.6
+
+- The name is decided: Plain Privacy. Darren chose it on 10 December 2026.
+- The logo is decided: Concept C, a lowercase wordmark ending in a green full stop. See Name and logo.
+- The green full stop is kept from the concept mockup. Darren confirmed this on 10 December 2026. It adds two brand colours, used only for the logo, favicon and avatar: `--brand--green` (#2F6B4F) for the full stop on light backgrounds, and `--brand--green-light` (#8FC7A6) on dark ones. Everything else on the site keeps the Option A palette.
+- The name and brand item is closed.
 
 ## What changed in version 0.5
 
@@ -29,6 +42,97 @@ Every rule below comes from three working assumptions about these readers. They 
 4. **Nothing hidden behind hover.** Every tip, definition and help link works by tap, click and keyboard.
 5. **Build for the next person.** Class and variable names follow Client-First, so another developer can understand the code without a handover.
 
+## Name and logo
+
+The resource is called Plain Privacy. In running text, write it with capital initials: "Plain Privacy". The lowercase form appears only in the logo.
+
+### The wordmark
+
+The logo is the words "plain privacy" in lowercase Literata, followed by a green full stop. It has no symbol. The full stop stands for saying something plainly and then stopping.
+
+| Property | Value |
+|---|---|
+| Text | `plain privacy` followed by `.` |
+| Font | Literata, outlined in the SVG files |
+| Weight | 600 |
+| Letter spacing | -0.015em |
+| Colours | Light and dark versions, below |
+| Height in the site header | 1.5rem (24 px) on narrow screens, 1.75rem (28 px) from 900 px |
+
+Rules:
+
+- Use the SVG wordmark files. Do not rebuild the logo as live text or retype it in another font.
+- Keep the wordmark on one line. If the header is too narrow, reduce its height down to 1.25rem (20 px).
+- Do not use the logo as a page heading. The H1 on each page is that page's title.
+- Keep clear space around the logo equal to the height of the letter "p".
+- The green is for the full stop only. Do not use it for links, buttons or other text, where blue is the accent.
+- Do not change its colours, add a symbol, add an outline, stretch it or set it in another font.
+- On the home page, the logo still links to `/`. Do not remove the link.
+
+### Light and dark wordmarks
+
+There are two versions of the wordmark. Both are outlined from Literata at weight 600 and optical size 24, with -0.015em letter spacing, so they need no font to display.
+
+| File | Letters | Full stop | Use on |
+|---|---|---|---|
+| `brand/plain-privacy-wordmark-light.svg` | #1F1F1F | #2F6B4F | Light backgrounds and light mode |
+| `brand/plain-privacy-wordmark-dark.svg` | #FFFFFF | #8FC7A6 | Dark backgrounds and dark mode |
+
+- Each file is about 6 KB. Its viewBox is 6596 × 997, a ratio of about 6.6 to 1. The height runs from the top of the "l" to the bottom of the "p", so it matches 1em of Literata.
+- Each file has a `<title>` of "Plain Privacy". In the header, the `alt` text on the image does the same job.
+- In the site, serve them from `public/brand/`, so the paths are `/brand/plain-privacy-wordmark-light.svg` and `/brand/plain-privacy-wordmark-dark.svg`.
+- Contrast: #1F1F1F on white is 16.5:1, and #2F6B4F on white is 6.3:1. White on #1F1F1F is 16.5:1, and #8FC7A6 on #1F1F1F is 8.6:1. Use the dark version only on a background at least as dark as #1F1F1F.
+
+### Header markup
+
+```html
+<a class="nav_logo-link" href="/">
+  <picture>
+    <source srcset="/brand/plain-privacy-wordmark-dark.svg"
+            media="(prefers-color-scheme: dark)">
+    <img class="nav_logo" src="/brand/plain-privacy-wordmark-light.svg"
+         alt="Plain Privacy" width="185" height="28">
+  </picture>
+</a>
+```
+
+```css
+.nav_logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+}
+.nav_logo {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+}
+@media (min-width: 900px) { .nav_logo { height: 1.75rem; } }
+```
+
+- The browser picks the dark file when the reader's device is set to dark mode, and the light file otherwise. No script is needed.
+- The site's dark theme must use the same switch, a `prefers-color-scheme: dark` media query. If it used a toggle or a `theme-dark` class instead, the logo and page could fall out of step and show white letters on a white page.
+- The `width` and `height` attributes stop the header jumping while the image loads. CSS sets the shown size.
+- The image's `alt` text gives the link its accessible name, "Plain Privacy".
+- The image height is set in rem, so it grows with browser zoom. It does not grow with a text-size setting alone, which a live-text logo would. This is accepted in exchange for an exact match to the design.
+- The link has no underline. Its focus style is the site's standard `:focus-visible` outline. It meets the 44 px tap target through `min-height`.
+
+### Favicon and avatar
+
+At small sizes the wordmark is too long to read, so the favicon and social avatars use a short form: a lowercase serif "p" followed by the green full stop, "p.". It repeats the end of the wordmark.
+
+- **Favicon (16 px and 32 px):** a white lowercase "p." on a near-black (#1F1F1F) square with 6 px corners at 32 px. The full stop is light green (#8FC7A6), so it shows against the dark square.
+- **Social avatar (LinkedIn and Bluesky):** the same "p." on a near-black circle. Bluesky and LinkedIn both crop to a circle, so the letters sit inside the middle 70%.
+- Contrast: white on #1F1F1F is 16.5:1, and #8FC7A6 on #1F1F1F is 8.6:1.
+- The letter is always lowercase and always serif. Never use a capital "P" or a sans-serif letter.
+
+Files: `favicon.svg`, `avatar.svg` and an 800 × 800 px `plain-privacy-avatar.png` for LinkedIn and Bluesky, made on 10 December 2026 from the Literata file Darren supplied. Link the favicon with `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`. The letters are outlines, so the files need no font.
+
+- **Favicon:** Literata at weight 750 and optical size 7. It is heavier than the wordmark on purpose: at weight 600 the "p" looked thin and grey at 16 px.
+- **Avatar:** Literata at weight 600 and optical size 12, the same weight as the wordmark. Avatars show at 40 px and up, where 600 reads well.
+
+**Open:** a 180 × 180 px PNG for `apple-touch-icon` and a 32 × 32 px `favicon.ico` for older browsers. Export both from `favicon.svg`. All files are served from the site's own domain.
+
 ## How Client-First applies
 
 The Client-First rules file is written for Webflow. This build uses its naming and organisation rules only.
@@ -54,7 +158,7 @@ Variables are grouped into collections and groups, and the CSS names show both.
 
 | Use | Font | Fallback | Variable |
 |---|---|---|---|
-| Headings | Literata (variable, self-hosted) | Georgia, then a generic serif | `--font-family--literata` |
+| Headings, logo | Literata (variable, self-hosted) | Georgia, then a generic serif | `--font-family--literata` |
 | Body, UI | Atkinson Hyperlegible Next (variable, self-hosted) | System stack | `--font-family--atkinson-hyperlegible-next` |
 
 ```css
@@ -72,7 +176,8 @@ Atkinson Hyperlegible Next was made by the Braille Institute for low-vision read
 
 Headings use Literata. Darren confirmed this on 10 December 2026, after comparing it with Atkinson headings on a sample page. It departs from the sans-serif headings on GOV.UK, Citizens Advice and the ONS, so it reads as an editorial guide rather than an official one. Test it with readers. Body text stays in Atkinson, because it is the face built for low-vision readers. Headings do not use italic.
 
-- Literata file: upright variable WOFF2, 393,124 bytes, with optical size and weight axes. It is about eight times larger than the Atkinson file. Trimming it needs a subsetting tool with Brotli support, and the file hasn't been checked for its licence or axis ranges.
+- Literata file: upright variable WOFF2, 393,124 bytes, version 3.103. Its axes run from 7 to 72 for optical size and 200 to 900 for weight, so it covers the logo's 600 and the headings' 700. It is licensed under the SIL Open Font License 1.1. It is about eight times larger than the Atkinson file. Trimming it needs a subsetting tool with Brotli support.
+- The logo uses weight 600 and headings use 700. The Literata file covers both. Until it loads, the logo shows in Georgia.
 
 ### Type scale
 
@@ -90,7 +195,7 @@ The values live in the Typography collection. Each tag group holds font size, li
 
 Supporting primitives in Base:
 
-- Font Weight: `--font-weight--regular` (400), `--font-weight--bold` (700).
+- Font Weight: `--font-weight--regular` (400), `--font-weight--semibold` (600, logo only), `--font-weight--bold` (700).
 - Line Height: `--line-height--120`, `--line-height--125`, `--line-height--130`, `--line-height--150`.
 
 Rules:
@@ -100,7 +205,7 @@ Rules:
 - **Open:** smaller heading sizes on narrow screens. If they are used, change the Typography variables inside a media query, not the elements.
 - **Open:** H4 to H6 styles. They are not used yet. Any value must be 1rem or above.
 - Checklist labels, tip text and definitions use body size, not small.
-- Do not use weights below 400. Use 700 for emphasis and headings, not 800. For bold text inside a sentence, use `text-weight-bold`.
+- Do not use weights below 400. Use 700 for emphasis and headings, not 800. Weight 600 is for the logo only. For bold text inside a sentence, use `text-weight-bold`.
 - Choose the heading tag for document structure. Use `heading-style-h2` and similar classes only to make one heading look like another while keeping the correct tag.
 - Keep text blocks to `max-width: 68ch`.
 - Left-align all body text. Do not justify.
@@ -109,22 +214,24 @@ Rules:
 
 ## Colour
 
-The palette is Option A, paper and ink. Darren chose it on 10 December 2026 as the working palette, for now.
+The palette is Option A, paper and ink. Darren chose it on 10 December 2026 as the working palette, for now. The logo adds one colour, the green of its full stop.
 
 Each colour is a Base primitive. Classes use the Theme variable that references it.
 
 | Role | Hex | Base primitive | Theme variable | Use |
 |---|---|---|---|---|
 | Page | #FFFFFF | `--neutral--white` | `--_theme---background--primary` | Background |
-| Text | #1F1F1F | `--neutral--neutral-darkest` | `--_theme---text--primary` | Body text, headings |
+| Text | #1F1F1F | `--neutral--neutral-darkest` | `--_theme---text--primary` | Body text, headings, logo letters |
 | Muted text | #555555 | `--neutral--neutral-dark` | `--_theme---text--secondary` | Captions, secondary text |
 | Accent | #1B4F8A | `--brand--blue` | `--_theme---link--primary`, `--_theme---border--accent`, `--_theme---background--accent`, `--_theme---system--focus` | Links, tip border, tags, checkbox fill, focus ring, "Ask for help" link |
+| Logo green | #2F6B4F | `--brand--green` | `--_theme---brand--logo` | Logo full stop on light backgrounds. Nothing else |
+| Logo light green | #8FC7A6 | `--brand--green-light` | none | Full stop on dark backgrounds: dark wordmark, favicon and social avatar only |
 | Tip background | #EEF3F9 | `--brand--blue-lightest` | `--_theme---background--secondary` | Tip box |
 | Control border | #767676 | `--neutral--neutral` | `--_theme---border--primary` | Inputs, checkboxes, buttons |
 
 **Open:** values for the Button Primary group, which styles the "Ask for help" link.
 
-Key contrast ratios, calculated by hand from the WCAG formula: text on page 16.5:1, accent on page 8.3:1, control border on page 4.5:1. Confirm these with a contrast checker before launch.
+Key contrast ratios, calculated by hand from the WCAG formula: text on page 16.5:1, accent on page 8.3:1, logo green on page 6.3:1, control border on page 4.5:1. Confirm these with a contrast checker before launch.
 
 Any palette must meet these limits.
 
@@ -133,7 +240,7 @@ Any palette must meet these limits.
 - Borders of inputs, checkboxes and buttons, and focus indicators: at least 3:1 against adjacent colours (WCAG 1.4.11).
 - Never use colour alone to carry meaning. Tags, warnings and ticked states also need text or an icon (WCAG 1.4.1).
 - Links are underlined in body text. Set this on the `a` element style.
-- Test the palette in light mode first. **Open:** whether to offer a dark mode. If it goes ahead, redefine the Theme variables under a `theme-dark` class or a `prefers-color-scheme` media query.
+- Test the palette in light mode first. Dark mode follows the reader's device through a `prefers-color-scheme: dark` media query, which redefines the Theme variables. It must not use a `theme-dark` class or a toggle, because the logo switches by the media query. **Open:** the dark Theme values.
 
 ## Spacing and layout
 
@@ -284,6 +391,7 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 - Cloudflare's `*.pages.dev` address is not used for links. Redirect it to the custom domain, or leave it unlinked.
 - Cloudflare Web Analytics stays off. Its automatic script loads from a Cloudflare domain, which breaks the rule against requests to other domains.
 - Cloudflare receives every visitor's request as the host. The privacy page must say so plainly.
+- **Open:** the domain. A web search on 10 December 2026 did not show plainprivacy.co.uk or plainprivacy.com in use, but that does not prove either is free. Check with a registrar.
 
 ## Privacy rules for the build
 
@@ -296,12 +404,21 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 
 ## Still to decide
 
-- Name and brand
-- Dark mode
+- Domain name
+- `apple-touch-icon` and `favicon.ico` exports
+- Dark mode colours. The switch is decided: `prefers-color-scheme`. The dark Theme values are not.
 - Where "Ask for help" leads, and its corner radius and colours
 - Analytics
 - Values for `global-padding`, Section Padding and container widths
 - Heading sizes on narrow screens, and H4 to H6 styles
+
+## Before the name goes live
+
+These checks fall outside what a web search can confirm.
+
+- Search "Plain Privacy" on the UK IPO trade mark search and on Companies House.
+- Check the domain with a registrar.
+- This guide is not legal advice. Speak to a trade mark attorney before registering the name as a trade mark.
 
 ## What needs testing with real readers
 
@@ -309,14 +426,20 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 2. **Is 18 px body text enough?** In the same sessions, note how many readers zoom or change their phone's text size. If many do, raise the base to 20 px.
 3. **Do the checklists get used as checklists?** Ask readers to work through one situation page. Note whether they tick boxes or only read the list.
 4. **Does the "Ask for help" link get noticed without feeling like a sales push?** Ask readers what they expect to happen when they tap it.
+5. **Does the logo read as a name?** In the same sessions, ask readers what the site is called. Note whether anyone reads the lowercase wordmark or the full stop as odd or unfinished.
+6. **Is the favicon findable?** Ask readers with several tabs open to return to the site. Note whether they spot the "p." icon.
 
 ## Sources
 
 - Client-First V3 rules: Markdown file supplied by Darren, 10 December 2026. It is written for Webflow; only its naming and structure rules are used here.
 - Atkinson Hyperlegible Next: Braille Institute, released 2025, seven weights, SIL Open Font License. Checked 10 December 2026 via Adobe Fonts and the googlefonts GitHub repository.
-- Literata: upright variable WOFF2 supplied by Darren, 10 December 2026. Its header confirms a 393,124-byte file with 24 tables. Its licence, name table and axis ranges have not been checked, because the decoder was unavailable.
+- Literata: upright variable WOFF2 supplied by Darren, 10 December 2026. Decoded and checked the same day: version 3.103, copyright 2017 The Literata Project Authors, SIL Open Font License 1.1, optical size axis 7 to 72, weight axis 200 to 900.
 - Font file in use: upright variable WOFF2 supplied by Darren, 10 December 2026. Its header confirms a full font, not a subset. Its name table, axes and character coverage have not been verified, because the WOFF2 decoder was unavailable.
 - Self-hosting fonts: Landgericht München I, 3 O 17493/20, 20 January 2022. The court awarded €100 damages because a site sent a visitor's IP address to Google through Google Fonts. Checked 10 December 2026 via press coverage (The Register, The Hacker News).
 - Checklist rules: Nielsen Norman Group checklist and checkbox guidance, as summarised in the nng-checklist-auditor skill.
+- Wordmark files: outlined from the supplied Literata file on 10 December 2026, using the font's advance widths and the -0.015em tracking. Kerning pairs were not applied.
+- Logo concepts: the "Plain Privacy logo concepts" design canvas, 10 December 2026. Concept C was chosen, with its green full stop.
+- Name search: web searches on 10 December 2026. The only exact use found was a 2018 Chrome extension of the same name, built at the Hack Dartmouth IV hackathon. Nearby names include PlainID, an access-management software company, and Plain Notes, a notes app. No privacy brand found uses a lowercase wordmark with a coloured full stop. The UK trade mark register, Companies House and domain registries were not searched.
+- Logo contrast exemption: WCAG 1.4.3 exempts text that is part of a logo, but the logo's colours still meet 4.5:1 here.
 - Cloudflare Pages behaviour (custom domains, `*.pages.dev`, the automatic Web Analytics script): from background knowledge, not checked for this draft. Confirm in the Cloudflare dashboard and the network tab before launch.
 - WCAG 2.2 criteria 1.4.1, 1.4.3, 1.4.6, 1.4.10, 1.4.11, 2.4.7, 2.5.8: from the W3C standard, https://www.w3.org/TR/WCAG22/. Cited from background knowledge and not re-read for this draft.
