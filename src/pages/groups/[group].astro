@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import Callout from '../../components/Callout.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import AskForHelp from '../../components/AskForHelp.astro';
+import { groups, type Group } from '../../data/groups';
+
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { group: group.slug }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: Group };
+const guides = (await getCollection('guides', (g) => g.data.group === group.slug || g.data.secondGroup === group.slug))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const otherGroups = groups.filter((g) => g.slug !== group.slug);
+---
+<BaseLayout title={group.label} description={group.intro}>
+  <section class="section_page-header">
+    <div class="container-large">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: group.label }]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>{group.label}</h1></div>
+      <p>{group.intro}</p>
+    </div>
+  </section>
+
+  <section class="section_group-guides">
+    <div class="container-large">
+      <div class="group-guides_layout">
+        <div>
+          <h2 class="screen-reader-only">Guides in this group</h2>
+          {guides.length > 0 ? (
+            <ul class="card_stack">
+              {guides.map((guide) => <li><GuideCard guide={guide} showForWho /></li>)}
+            </ul>
+          ) : (
+            <p>We're still writing the guides for this group. In the meantime, you can ask for help or try another group.</p>
+          )}
+        </div>
+        <aside class="group-guides_aside" aria-label="More help">
+          {group.urgent && (
+            <Callout heading={group.urgent.heading} id="urgent-heading"><p>{group.urgent.text}</p></Callout>
+          )}
+          <section class="group-guides_panel" aria-labelledby="not-sure-heading">
+            <h2 class="heading-style-h3" id="not-sure-heading">Not sure which guide you need?</h2>
+            <SearchForm id="group-search" label="Describe what happened" />
+            <AskForHelp />
+          </section>
+          <section aria-labelledby="other-groups-heading">
+            <h2 class="heading-style-h3" id="other-groups-heading">Other groups</h2>
+            <div class="margin-top-xtiny">
+              <ul class="link-list">
+                {otherGroups.map((g) => <li><a href={`/groups/${g.slug}/`}>{g.label}</a></li>)}
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

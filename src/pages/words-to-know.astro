@@ -1,0 +1,84 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const terms = (await getCollection('terms')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, 'en-GB', { sensitivity: 'base' }),
+);
+const guides = await getCollection('guides');
+
+// Keep the two lists in step: every word a guide lists must list that guide back.
+for (const guide of guides) {
+  for (const ref of guide.data.wordsToKnow) {
+    const term = terms.find((t) => t.id === ref.id);
+    if (!term) throw new Error(`Guide "${guide.id}" lists unknown word "${ref.id}".`);
+    if (!term.data.guides.some((g) => g.id === guide.id)) {
+      throw new Error(`Word "${term.id}" is used in guide "${guide.id}" but does not list it under guides.`);
+    }
+  }
+}
+
+const entries = await Promise.all(
+  terms.map(async (term) => ({ term, usedIn: await getEntries(term.data.guides) })),
+);
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const byLetter = new Map(
+  letters.map((letter) => [letter, entries.filter((e) => e.term.data.title.toUpperCase().startsWith(letter))]),
+);
+const lettersWithWords = letters.filter((l) => (byLetter.get(l) ?? []).length > 0);
+---
+<BaseLayout title="Words to know" description="Every word explained in our guides, in one A to Z list.">
+  <section class="section_page-header">
+    <div class="container-small">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Words to know' }]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>Words to know</h1></div>
+      <div class="margin-bottom-medium">
+        <p>Every word explained in our guides, in one A to Z list. Each entry says which guides use the word, so you can go straight to the one you need.</p>
+      </div>
+      <nav class="words-to-know_letter-strip" id="letters" aria-label="Letters">
+        <ul class="words-to-know_letter-list">
+          {letters.map((letter) => (
+            <li>
+              {(byLetter.get(letter) ?? []).length > 0
+                ? <a class="words-to-know_letter-link" href={`#letter-${letter.toLowerCase()}`}>{letter}</a>
+                : <span class="words-to-know_letter-link is-empty">{letter}<span class="screen-reader-only"> (no words yet)</span></span>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {lettersWithWords.map((letter) => (
+    <section class="section_letter" id={`letter-${letter.toLowerCase()}`} aria-labelledby={`letter-${letter.toLowerCase()}-heading`}>
+      <div class="container-small">
+        <h2 class="words-to-know_letter-heading" id={`letter-${letter.toLowerCase()}-heading`}>{letter}</h2>
+        <div class="words-to-know_entry-list">
+          {(byLetter.get(letter) ?? []).map(({ term, usedIn }) => (
+            <div class="words-to-know_entry" id={term.id}>
+              <h3>{term.data.title}</h3>
+              <p>{term.data.meaning}</p>
+              {term.data.example && <p>For example, {term.data.example}</p>}
+              {term.data.otherNames.length > 0 && (
+                <p class="words-to-know_meta"><strong>Other names:</strong> {term.data.otherNames.join(', ')}</p>
+              )}
+              {usedIn.length > 0 && (
+                <p class="words-to-know_meta"><strong>Used in:</strong>{' '}
+                  {usedIn.map((guide, i) => (
+                    <>{i > 0 && ', '}<a href={`/guides/${guide.id}/`}>{guide.data.title}</a></>
+                  ))}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+        <div class="margin-top-small">
+          <p class="text-size-small"><a href="#letters">Back to the letters</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

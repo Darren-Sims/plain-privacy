@@ -1,0 +1,43 @@
+---
+/**
+ * Placeholder until Pagefind is added. Pagefind searches a static index on
+ * the reader's own device, so no search words leave the page.
+ * The home page and group pages already send searches here (?q=...).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import AskForHelp from '../components/AskForHelp.astro';
+import { groups } from '../data/groups';
+---
+<BaseLayout title="Search the guides">
+  <section class="section_page-header">
+    <div class="container-small">
+      <div class="margin-bottom-small"><h1>Search the guides</h1></div>
+      <SearchForm id="search" showPrivacyNote />
+      <div class="margin-top-medium" role="status">
+        <p class="heading-style-h3">Search isn't switched on yet</p>
+        <p>We're still building it. For now, find your guide by what's happening, below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_find-another-way" aria-labelledby="browse-heading">
+    <div class="container-small">
+      <div class="sources_divider padding-top-large">
+        <div class="margin-bottom-xxsmall"><h2 id="browse-heading">Find a guide another way</h2></div>
+        <div class="find-another-way_layout">
+          <div class="find-another-way_column">
+            <p class="text-weight-bold">Browse the guides by what's happening</p>
+            <ul class="link-list">
+              {groups.map((g) => <li><a href={`/groups/${g.slug}/`}>{g.label}</a></li>)}
+            </ul>
+          </div>
+          <div class="find-another-way_column">
+            <p class="text-weight-bold">Or get help from a person</p>
+            <AskForHelp />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

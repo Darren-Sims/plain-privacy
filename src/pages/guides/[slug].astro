@@ -1,0 +1,120 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import TagList from '../../components/TagList.astro';
+import AskForHelp from '../../components/AskForHelp.astro';
+import Callout from '../../components/Callout.astro';
+import Checklist from '../../components/Checklist.astro';
+import Tip from '../../components/Tip.astro';
+import TermButton from '../../components/TermButton.astro';
+import TermDialog from '../../components/TermDialog.astro';
+import TermDialogScript from '../../components/TermDialogScript.astro';
+import Todo from '../../components/Todo.astro';
+import { getGroup } from '../../data/groups';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const data = guide.data;
+const group = getGroup(data.group);
+const secondGroup = data.secondGroup ? getGroup(data.secondGroup) : undefined;
+const terms = await getEntries(data.wordsToKnow);
+const { Content } = await render(guide);
+const hasBody = Boolean(guide.body?.trim());
+
+const tags = [
+  { label: group.label, href: `/groups/${group.slug}/` },
+  ...(secondGroup ? [{ label: secondGroup.label, href: `/groups/${secondGroup.slug}/` }] : []),
+  { label: data.timeEstimate },
+];
+const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={data.title} description={data.summary}>
+  <section class="section_situation-header">
+    <div class="container-small">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[
+          { label: 'Home', href: '/' },
+          { label: group.label, href: `/groups/${group.slug}/` },
+          { label: data.shortTitle ?? data.title },
+        ]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>{data.title}</h1></div>
+      <div class="margin-bottom-xxsmall"><p>{data.summary}</p></div>
+      <div class="margin-bottom-small"><TagList tags={tags} /></div>
+      <div class="margin-bottom-large"><AskForHelp /></div>
+      <Callout heading="The most important step" id="most-important-step">
+        <p>{data.mostImportantStep}</p>
+      </Callout>
+    </div>
+  </section>
+
+  <section class="section_checklist" aria-labelledby="steps-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xtiny"><h2 id="steps-heading">What to do</h2></div>
+      <div class="margin-bottom-small"><p>Work down the list in order. Tick each step when you've done it.</p></div>
+      <Checklist id={guide.id} groups={data.steps}>
+        {data.tip && <Tip>{data.tip}</Tip>}
+      </Checklist>
+    </div>
+  </section>
+
+  {hasBody && (
+    <section class="section_guide-detail">
+      <div class="container-small">
+        <div class="text-rich-text"><Content /></div>
+      </div>
+    </section>
+  )}
+
+  {terms.length > 0 && (
+    <section class="section_words-to-know" aria-labelledby="words-heading">
+      <div class="container-small">
+        <div class="margin-bottom-xxsmall"><h2 id="words-heading">Words to know</h2></div>
+        <div class="margin-bottom-xxsmall"><p>Tap a word to see what it means.</p></div>
+        <div class="margin-bottom-small">
+          <ul class="words-to-know_list">
+            {terms.map((term) => (
+              <li><TermButton slug={term.id} standalone>{term.data.title}</TermButton></li>
+            ))}
+          </ul>
+        </div>
+        <p><a href="/words-to-know/">See every word in the A to Z</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section_help" aria-labelledby="help-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="help-heading">When to ask for help</h2></div>
+      <p>{data.askForHelp}</p>
+      <AskForHelp />
+    </div>
+  </section>
+
+  <section class="section_sources" aria-labelledby="sources-heading">
+    <div class="container-small">
+      <div class="sources_divider padding-top-large">
+        <div class="margin-bottom-xxsmall"><h2 id="sources-heading" class="heading-style-h3">Where these steps come from</h2></div>
+        <div class="margin-bottom-xxsmall">
+          <ul class="bullet-list">
+            {data.sources.map((source) => (
+              <li>{source.url ? <a href={source.url}>{source.title}</a> : <>{source.title} <Todo inline>add link</Todo></>}</li>
+            ))}
+          </ul>
+        </div>
+        <p class="text-size-small text-color-secondary">
+          {lastChecked ? <>Last checked: {lastChecked}.</> : <Todo inline>not checked yet. Add lastChecked once every step matches its source.</Todo>}
+          {' '}<a href="/how-we-check-our-guides/">Tell us if a step no longer matches what you see</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {terms.map((term) => <TermDialog term={term} />)}
+  {terms.length > 0 && <TermDialogScript />}
+</BaseLayout>

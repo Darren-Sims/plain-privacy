@@ -1,0 +1,100 @@
+---
+// Content from the "Where to get help" artboard on the design canvas.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Callout from '../components/Callout.astro';
+import Tip from '../components/Tip.astro';
+import Todo from '../components/Todo.astro';
+---
+<BaseLayout title="Where to get help" description="You don't have to sort this out on your own. Pick the kind of help that suits you.">
+  <section class="section_page-header">
+    <div class="container-small">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Where to get help' }]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>Where to get help</h1></div>
+      <p>You don't have to sort this out on your own. Pick the kind of help that suits you.</p>
+      <div class="margin-bottom-medium">
+        <Callout heading="Has money left your account?" id="urgent-heading">
+          <p>Phone your bank now. Use the number on the back of your card, not one from a message.</p>
+        </Callout>
+      </div>
+      <nav aria-labelledby="contents-heading">
+        <div class="margin-bottom-xtiny"><h2 class="heading-style-h3" id="contents-heading">On this page</h2></div>
+        <ul class="bullet-list">
+          <li><a href="#people">Help from someone you know</a></li>
+          <li><a href="#free">Free help near you</a></li>
+          <li><a href="#company">If a company won't help</a></li>
+          <li><a href="#paid">Paid help</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section_help-topic" id="people" aria-labelledby="people-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="people-heading">Help from someone you know</h2></div>
+      <p>A family member, friend or neighbour who is confident with phones and computers can sit with you while you work through a guide. Open the guide together and go through the checklist one step at a time.</p>
+      <p>You can also ask them to look at a message with you if you're not sure it's genuine.</p>
+      <Tip>You don't need to tell anyone your passwords. Type them in yourself while the other person watches the screen.</Tip>
+    </div>
+  </section>
+
+  <section class="section_help-topic" id="free" aria-labelledby="free-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="free-heading">Free help near you</h2></div>
+      <p>Many libraries, community centres and local Age UKs run free sessions where someone helps you with your phone, tablet or computer. Check what runs near you before you go, as times and topics vary.</p>
+      <p>Find free local help to get online on the Good Things Foundation map. <Todo inline>add link</Todo></p>
+      <div class="contact-box_component">
+        <h3 class="contact-box_heading">Age UK Advice Line</h3>
+        <p>Free to call, 8am to 7pm, every day of the year.</p>
+        <p><a class="contact-box_number" href="tel:08006781602">0800 678 1602</a></p>
+        <p>For England. In Wales, Scotland or Northern Ireland, contact Age Cymru, Age Scotland or Age NI. <Todo inline>add links</Todo></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_help-topic" id="company" aria-labelledby="company-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="company-heading">If a company won't help</h2></div>
+      <p>If a company has lost your details, ignored a request or won't delete your information, you can complain. Follow these steps in order.</p>
+      <div class="margin-bottom-small">
+        <ol class="numbered-list">
+          <li><strong>Write to the company.</strong> Email or post is best, so you have a record. Say what went wrong and what you want it to do.</li>
+          <li><strong>Give it one month to reply.</strong> Keep copies of everything you send and receive.</li>
+          <li><strong>Complain to the Information Commissioner's Office (ICO).</strong> Do this if the company doesn't reply or you're unhappy with its answer. Complain within three months of your last contact with the company.</li>
+        </ol>
+      </div>
+      <div class="contact-box_component">
+        <h3 class="contact-box_heading">ICO helpline</h3>
+        <p>Monday to Friday, 9am to 5pm. Calls cost the same as a normal landline call.</p>
+        <p><a class="contact-box_number" href="tel:03031231113">0303 123 1113</a></p>
+        <p>You can also complain online or use the ICO's live chat. <Todo inline>add link</Todo></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_help-topic" id="paid" aria-labelledby="paid-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="paid-heading">Paid help</h2></div>
+      <p>You never need to pay to follow any guide on this site.</p>
+      <Todo>If you offer a privacy check-up: what it covers, who it's for, what it costs and how to book. Keep it to a short paragraph and one link.</Todo>
+    </div>
+  </section>
+
+  <section class="section_sources" aria-labelledby="sources-heading">
+    <div class="container-small">
+      <div class="sources_divider padding-top-large">
+        <div class="margin-bottom-xxsmall"><h2 id="sources-heading" class="heading-style-h3">Where this information comes from</h2></div>
+        <div class="margin-bottom-xxsmall">
+          <ul class="bullet-list">
+            <li>ICO: how to make a data protection complaint <Todo inline>add link</Todo></li>
+            <li>Age UK Advice Line <Todo inline>add link</Todo></li>
+            <li>Good Things Foundation: free local support to get online <Todo inline>add link</Todo></li>
+          </ul>
+        </div>
+        <p class="text-size-small text-color-secondary">Last checked: 10 December 2026. <a href="/how-we-check-our-guides/">Tell us if a number or step has changed</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
