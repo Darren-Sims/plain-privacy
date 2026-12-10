@@ -758,6 +758,7 @@
 
 .group-guides_layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--_layout---spacing--large);
   align-items: start;
 }

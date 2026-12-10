@@ -346,6 +346,13 @@ input {
   font-weight: var(--_typography---h3--h3-font-weight);
 }
 
+/* A link on a line of its own: tall enough to tap (44 px) */
+.link-standalone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+}
+
 /* --------------------------------------------------------------------------
    Icon utility
    -------------------------------------------------------------------------- */
