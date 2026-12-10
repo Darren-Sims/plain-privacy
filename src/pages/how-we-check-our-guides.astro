@@ -1,0 +1,70 @@
+---
+// Outline: docs/page-outlines.md, "How we check our guides".
+// Several facts are not decided yet, so they are visible TODOs.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Todo from '../components/Todo.astro';
+---
+<BaseLayout title="How we check our guides" description="Where the steps in each guide come from, and how often we check them.">
+  <section class="section_page-header">
+    <div class="container-small">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'How we check our guides' }]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>How we check our guides</h1></div>
+      <p>You should be able to trust the steps you follow. This page says who writes the guides, where the steps come from and what happens when something changes.</p>
+    </div>
+  </section>
+
+  <section class="section_checking-detail" aria-labelledby="who-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="who-heading">Who writes the guides</h2></div>
+      <p><Todo inline>say who writes the guides, and why. A short paragraph.</Todo></p>
+    </div>
+  </section>
+
+  <section class="section_checking-detail" aria-labelledby="sources-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="sources-heading">Where the steps come from</h2></div>
+      <p>Each step is checked against an official source, not a blog or a forum. That means:</p>
+      <div class="margin-bottom-xxsmall">
+        <ul class="bullet-list">
+          <li>the maker's own help pages, such as Apple's, Google's or Microsoft's</li>
+          <li>the Information Commissioner's Office (ICO)</li>
+          <li>GOV.UK</li>
+        </ul>
+      </div>
+      <p>Every guide lists its sources at the bottom, so you can read them yourself.</p>
+    </div>
+  </section>
+
+  <section class="section_checking-detail" aria-labelledby="dates-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="dates-heading">What "last checked" means</h2></div>
+      <p>Each guide shows the date someone last went through every step against its sources, and found it still matched what the company's own pages say. It is not the date the page was last edited.</p>
+      <p><Todo inline>say how often guides are rechecked. Settings in AI chatbots and phones change often, so some guides may need checking more often than others.</Todo></p>
+    </div>
+  </section>
+
+  <section class="section_checking-detail" aria-labelledby="report-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="report-heading">If a step no longer matches your screen</h2></div>
+      <p>Companies change their menus without warning. If a step doesn't match what you see, please tell us, and say which guide and which step. We will check it and fix it.</p>
+      <p><Todo inline>add how to report a step: an email address or a form.</Todo></p>
+    </div>
+  </section>
+
+  <section class="section_checking-detail" aria-labelledby="never-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="never-heading">What the site never does</h2></div>
+      <div class="margin-bottom-xxsmall">
+        <ul class="bullet-list">
+          <li>It has no adverts.</li>
+          <li>It has no affiliate links, so we are never paid when you follow a link.</li>
+          <li>It does not track you. It sets no tracking cookies and builds no profile of you.</li>
+        </ul>
+      </div>
+      <p>We do count visits, without cookies. <a href="/privacy/">The Privacy page</a> says exactly what is counted.</p>
+    </div>
+  </section>
+</BaseLayout>
