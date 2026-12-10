@@ -1,8 +1,13 @@
 # Design guide: privacy resource
 
-Version 0.4, 10 December 2026. Working draft.
+Version 0.5, 10 December 2026. Working draft.
 
 This guide sets the visual and interaction rules for the situation-based privacy resource. It covers typography, colour, spacing, components and privacy rules. Class names and CSS variables follow the Client-First V3 conventions by Finsweet. Anything marked **Open** has not been decided yet.
+
+## What changed in version 0.5
+
+- Hosting is decided: Cloudflare Pages, on the site's own domain. The code lives in GitHub. See Hosting and source code.
+- The hosting item is closed. Analytics stays open.
 
 ## What changed in version 0.4
 
@@ -272,6 +277,14 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 - No box is ticked when the page loads.
 - If ticks are saved between visits, store them in the reader's browser only (`localStorage`). Never send them to a server. Say so in a line under the list.
 
+## Hosting and source code
+
+- **Host:** Cloudflare Pages, serving the static `dist` output from Astro. The site is served from Darren's own domain.
+- **Code:** GitHub holds the repository. Cloudflare Pages deploys from it.
+- Cloudflare's `*.pages.dev` address is not used for links. Redirect it to the custom domain, or leave it unlinked.
+- Cloudflare Web Analytics stays off. Its automatic script loads from a Cloudflare domain, which breaks the rule against requests to other domains.
+- Cloudflare receives every visitor's request as the host. The privacy page must say so plainly.
+
 ## Privacy rules for the build
 
 - Serve all fonts, images, icons and scripts from the site's own domain.
@@ -305,4 +318,5 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 - Font file in use: upright variable WOFF2 supplied by Darren, 10 December 2026. Its header confirms a full font, not a subset. Its name table, axes and character coverage have not been verified, because the WOFF2 decoder was unavailable.
 - Self-hosting fonts: Landgericht München I, 3 O 17493/20, 20 January 2022. The court awarded €100 damages because a site sent a visitor's IP address to Google through Google Fonts. Checked 10 December 2026 via press coverage (The Register, The Hacker News).
 - Checklist rules: Nielsen Norman Group checklist and checkbox guidance, as summarised in the nng-checklist-auditor skill.
+- Cloudflare Pages behaviour (custom domains, `*.pages.dev`, the automatic Web Analytics script): from background knowledge, not checked for this draft. Confirm in the Cloudflare dashboard and the network tab before launch.
 - WCAG 2.2 criteria 1.4.1, 1.4.3, 1.4.6, 1.4.10, 1.4.11, 2.4.7, 2.5.8: from the W3C standard, https://www.w3.org/TR/WCAG22/. Cited from background knowledge and not re-read for this draft.
