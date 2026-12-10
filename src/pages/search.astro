@@ -2,10 +2,9 @@
 /**
  * Placeholder until Pagefind is added. Pagefind searches a static index on
  * the reader's own device, so no search words leave the page.
- * The home page and group pages already send searches here (?q=...).
+ * Nothing links searches here while search is off (see searchEnabled in src/data/site.ts).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SearchForm from '../components/SearchForm.astro';
 import AskForHelp from '../components/AskForHelp.astro';
 import { groups } from '../data/groups';
 ---
@@ -13,11 +12,8 @@ import { groups } from '../data/groups';
   <section class="section_page-header">
     <div class="container-small">
       <div class="margin-bottom-small"><h1>Search the guides</h1></div>
-      <SearchForm id="search" showPrivacyNote />
-      <div class="margin-top-medium" role="status">
-        <p class="heading-style-h3">Search isn't switched on yet</p>
-        <p>We're still building it. For now, find your guide by what's happening, below.</p>
-      </div>
+      <p class="heading-style-h3">Search isn't switched on yet</p>
+      <p>We're still building it. For now, find your guide by what's happening, below.</p>
     </div>
   </section>
 

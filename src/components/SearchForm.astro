@@ -3,16 +3,26 @@
  * Search box. Sends the words to /search/ on this site. Search will run on
  * the reader's own device with Pagefind; until then /search/ is a placeholder.
  */
+import { searchEnabled } from '../data/site';
+
 interface Props {
   id: string;
   label?: string;
   hint?: string;
   /** Show the line that searches stay on the device */
   showPrivacyNote?: boolean;
+  /** What to say while search is switched off */
+  unavailable?: string;
 }
-const { id, label = 'Search the guides', hint, showPrivacyNote = false } = Astro.props;
+const { id, label = 'Search the guides', hint, showPrivacyNote = false, unavailable = 'Search is coming soon. For now, choose what is happening below.' } = Astro.props;
 const describedBy = [hint && `${id}-hint`, showPrivacyNote && `${id}-private`].filter(Boolean).join(' ') || undefined;
 ---
+{!searchEnabled ? (
+  <div class="search_component">
+    <p class="search_label">{label}</p>
+    <p class="search_hint text-color-secondary">{unavailable}</p>
+  </div>
+) : (
 <form class="search_component" role="search" action="/search/" method="get">
   <label class="search_label" for={id}>{label}</label>
   {hint && <p class="search_hint text-color-secondary" id={`${id}-hint`}>{hint}</p>}
@@ -22,3 +32,4 @@ const describedBy = [hint && `${id}-hint`, showPrivacyNote && `${id}-private`].f
   </div>
   {showPrivacyNote && <p class="search_note text-size-small text-color-secondary" id={`${id}-private`}>Your search stays on this device. Nothing you type is sent anywhere.</p>}
 </form>
+)}
