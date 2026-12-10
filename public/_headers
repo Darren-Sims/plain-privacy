@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers.
+# __CSP_HEADER__ is replaced at build time with the Content Security Policy,
+# including a SHA-256 hash for each inline script (see integrations/csp.mjs).
+
+/*
+  Content-Security-Policy: __CSP_HEADER__
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Fonts: cache for a year. Give a changed font file a new name.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Astro's built files have a content hash in their names.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
