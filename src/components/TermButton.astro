@@ -1,0 +1,15 @@
+---
+/**
+ * A word to know. Renders as a link to its A to Z entry, so it works without
+ * JavaScript. The term dialog script turns it into a <button> that opens the
+ * term's <dialog>. Never put one inside a checklist label.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  slug: string;
+  standalone?: boolean;
+}
+const { slug, standalone = false } = Astro.props;
+---
+<a class:list={['term_button', { 'is-standalone': standalone }]} href={`/words-to-know/#${slug}`} data-term={slug}><slot /> <Icon name="info" class="term_icon" /></a>

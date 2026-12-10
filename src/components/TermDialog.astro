@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  term: CollectionEntry<'terms'>;
+}
+const { term } = Astro.props;
+const id = `term-dialog-${term.id}`;
+---
+<dialog class="term-dialog_component" id={id} aria-labelledby={`${id}-heading`} aria-describedby={`${id}-meaning`}>
+  <div class="term-dialog_content">
+    <div class="term-dialog_header">
+      <h2 class="term-dialog_heading" id={`${id}-heading`}>{term.data.title}</h2>
+      <button class="term-dialog_close" type="button"><Icon name="close" class="icon-1x1-small" />Close</button>
+    </div>
+    <p id={`${id}-meaning`}>{term.data.meaning}</p>
+    {term.data.otherNames.length > 0 && (
+      <p class="term-dialog_other-names"><strong>Other names:</strong> {term.data.otherNames.join(', ')}</p>
+    )}
+    <p><a class="term-dialog_link" href={`/words-to-know/#${term.id}`}>See this word in the A to Z</a></p>
+  </div>
+</dialog>

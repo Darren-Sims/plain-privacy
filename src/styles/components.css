@@ -1,0 +1,799 @@
+/* ==========================================================================
+   Components and page sections
+   Custom classes (with an underscore) for each component, styled only with
+   the semantic variables from global.css. Look taken from the design canvas.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+.skip-link_component {
+  position: absolute;
+  top: var(--_layout---spacing--xtiny);
+  left: -9999px;
+  z-index: 10;
+  padding: var(--_layout---spacing--xtiny) var(--_layout---spacing--xxsmall);
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---link--primary);
+  font-weight: var(--_typography---font-weight--bold);
+  border: var(--_sizes---focus--width) solid var(--_theme---system--focus);
+}
+
+.skip-link_component:focus {
+  left: var(--_layout---spacing--xtiny);
+}
+
+.main-wrapper:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Header and main menu
+   -------------------------------------------------------------------------- */
+.nav_component {
+  position: relative;
+  padding-left: var(--_layout---spacing--global-padding);
+  padding-right: var(--_layout---spacing--global-padding);
+  border-bottom: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+.nav_container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_layout---spacing--xxsmall) var(--_layout---spacing--medium);
+  padding-top: var(--_layout---spacing--small);
+  padding-bottom: var(--_layout---spacing--small);
+}
+
+.nav_brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+  font-family: var(--_typography---h3--h3-font-family);
+  font-size: var(--_typography---h3--h3-font-size);
+  font-weight: var(--_typography---h3--h3-font-weight);
+  line-height: var(--_typography---h3--h3-line-height);
+  color: var(--_theme---text--primary);
+  text-decoration: none;
+}
+
+.nav_list,
+.footer_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--xtiny) var(--_layout---spacing--small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav_link,
+.footer_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+}
+
+.nav_link[aria-current="page"] {
+  font-weight: var(--_typography---font-weight--bold);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.footer_component {
+  padding-left: var(--_layout---spacing--global-padding);
+  padding-right: var(--_layout---spacing--global-padding);
+  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+.footer_container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--_layout---spacing--small) var(--_layout---spacing--medium);
+  padding-top: var(--_layout---spacing--large);
+  padding-bottom: var(--_layout---spacing--large);
+}
+
+.footer_text {
+  max-width: 40rem;
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumb
+   -------------------------------------------------------------------------- */
+.breadcrumb_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--xtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   button      the Button Primary group: filled
+   is-help     "Ask for help": the Button Primary colours swapped, as a pill
+   is-secondary  quieter actions, such as "Untick all steps"
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_layout---spacing--xtiny);
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: var(--_layout---spacing--xtiny) var(--_layout---spacing--small);
+  border: var(--_sizes---border-width--small) solid var(--_theme---button-primary--border);
+  border-radius: var(--_sizes---border-radius--small);
+  background-color: var(--_theme---button-primary--background);
+  color: var(--_theme---button-primary--text);
+  font-weight: var(--_typography---font-weight--bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--_sizes---border-width--small);
+  text-underline-offset: 0.15em;
+}
+
+.button.is-help {
+  align-self: flex-start;
+  border-radius: var(--_sizes---border-radius--round);
+  background-color: var(--_theme---button-primary--text);
+  color: var(--_theme---button-primary--background);
+}
+
+.button.is-secondary {
+  border-color: var(--_theme---button-secondary--border);
+  background-color: var(--_theme---button-secondary--background);
+  color: var(--_theme---button-secondary--text);
+  padding-left: var(--_layout---spacing--xxsmall);
+  padding-right: var(--_layout---spacing--xxsmall);
+}
+
+.button_icon {
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Tag
+   -------------------------------------------------------------------------- */
+.tag_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--xtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag_component {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: var(--_layout---spacing--xxtiny) var(--_layout---spacing--xxsmall);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--accent);
+  border-radius: var(--_sizes---border-radius--small);
+  color: var(--_theme---text--primary);
+}
+
+.tag_component.is-link {
+  color: var(--_theme---link--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Tip
+   -------------------------------------------------------------------------- */
+.tip_component {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_layout---spacing--xtiny);
+  max-width: var(--_sizes---text-block--max-width);
+  margin: 0;
+  padding: var(--_layout---spacing--xxsmall) var(--_layout---spacing--small);
+  border-left: var(--_sizes---border-width--large) solid var(--_theme---border--accent);
+  border-radius: 0 var(--_sizes---border-radius--small) var(--_sizes---border-radius--small) 0;
+  background-color: var(--_theme---background--secondary);
+}
+
+.tip_icon {
+  margin-top: 0.15em;
+  color: var(--_theme---link--primary);
+}
+
+.tip_text {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Callout: a boxed message, such as "The most important step"
+   -------------------------------------------------------------------------- */
+.callout_component {
+  padding: var(--_layout---spacing--small);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--strong);
+  border-radius: var(--_sizes---border-radius--medium);
+}
+
+.callout_heading {
+  margin-bottom: var(--_layout---spacing--xtiny);
+}
+
+/* --------------------------------------------------------------------------
+   Visible TODO notes (remove before launch)
+   -------------------------------------------------------------------------- */
+.todo_component {
+  padding: var(--_layout---spacing--small);
+  border: var(--_sizes---border-width--small) dashed var(--_theme---border--primary);
+  border-radius: var(--_sizes---border-radius--medium);
+  color: var(--_theme---text--secondary);
+}
+
+.todo_component.is-inline {
+  display: inline;
+  padding: 0 var(--_layout---spacing--xxtiny);
+  border-radius: var(--_sizes---border-radius--small);
+  font-weight: var(--_typography---font-weight--bold);
+}
+
+/* --------------------------------------------------------------------------
+   Cards
+   card_component        a guide. The whole card is the link's tap area.
+   group-card_component  a situation group on the home page
+   -------------------------------------------------------------------------- */
+.card_list,
+.group-card_list,
+.card_stack {
+  display: grid;
+  gap: var(--_layout---spacing--small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card_list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.group-card_list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+.card_component,
+.group-card_component {
+  position: relative;
+  display: flex;
+  height: 100%;
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--secondary);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--primary);
+}
+
+.card_component {
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxsmall);
+  padding: var(--_layout---spacing--medium);
+}
+
+.group-card_component {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_layout---spacing--xxsmall);
+  min-height: 6rem;
+  padding: var(--_layout---spacing--small) var(--_layout---spacing--medium);
+  border-color: var(--_theme---border--primary);
+}
+
+.card_component:hover,
+.group-card_component:hover {
+  border-color: var(--_theme---border--accent);
+}
+
+/* Stretch the heading link over the whole card */
+.card_link::after,
+.group-card_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--_sizes---border-radius--medium);
+}
+
+.card_link:focus-visible,
+.group-card_link:focus-visible {
+  outline: none;
+}
+
+.card_component:focus-within,
+.group-card_component:focus-within {
+  outline: var(--_sizes---focus--width) solid var(--_theme---system--focus);
+  outline-offset: var(--_sizes---focus--offset);
+}
+
+.card_text,
+.group-card_text {
+  margin: 0;
+}
+
+.group-card_heading {
+  color: var(--_theme---link--primary);
+}
+
+.group-card_text {
+  margin-top: var(--_layout---spacing--xxtiny);
+}
+
+.group-card_icon {
+  flex: none;
+  width: var(--_sizes---icon--medium);
+  height: var(--_sizes---icon--medium);
+  color: var(--_theme---link--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Search
+   -------------------------------------------------------------------------- */
+.search_component {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xtiny);
+}
+
+.search_label {
+  font-weight: var(--_typography---font-weight--bold);
+}
+
+.search_hint,
+.search_note {
+  margin: 0;
+}
+
+.search_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--xtiny);
+}
+
+.search_input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: var(--_sizes---input--height);
+  padding: var(--_layout---spacing--xtiny) var(--_layout---spacing--xxsmall);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--primary);
+  border-radius: var(--_sizes---border-radius--small);
+  background-color: var(--_theme---background--primary);
+}
+
+.search_row .button {
+  min-height: var(--_sizes---input--height);
+}
+
+/* --------------------------------------------------------------------------
+   Checklist
+   -------------------------------------------------------------------------- */
+.checklist_component {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--large);
+}
+
+.checklist_group-heading {
+  margin-bottom: var(--_layout---spacing--xxsmall);
+}
+
+.checklist_group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The checkbox sits in a 44 px column. The label reaches back under it,
+   so a tap anywhere in that column, or on the words, ticks the box. */
+.checklist_item {
+  display: grid;
+  grid-template-columns: var(--_sizes---tap-target--minimum) minmax(0, 1fr);
+  align-items: start;
+  max-width: var(--_sizes---text-block--max-width);
+}
+
+.checklist_checkbox {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: var(--_sizes---icon--medium);
+  height: var(--_sizes---icon--medium);
+  margin: calc((var(--_sizes---tap-target--minimum) - var(--_sizes---icon--medium)) / 2) 0 0;
+  accent-color: var(--_theme---background--accent);
+  cursor: pointer;
+}
+
+.checklist_text {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.checklist_label {
+  display: block;
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: 0.6rem 0 0.6rem var(--_sizes---tap-target--minimum);
+  cursor: pointer;
+}
+
+.checklist_note {
+  margin: 0;
+  padding-left: var(--_sizes---tap-target--minimum);
+}
+
+.checklist_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_layout---spacing--xtiny) var(--_layout---spacing--small);
+}
+
+.checklist_footer[hidden] {
+  display: none;
+}
+
+.checklist_saved-text {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Term button and term dialog
+   -------------------------------------------------------------------------- */
+.term_button {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--_sizes---border-width--small);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.term_button:hover {
+  color: var(--_theme---link--primary);
+}
+
+.term_button.is-standalone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_layout---spacing--xxtiny);
+  min-height: var(--_sizes---tap-target--minimum);
+  font-weight: var(--_typography---font-weight--bold);
+}
+
+.term_icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  color: var(--_theme---link--primary);
+}
+
+.term-dialog_component {
+  width: min(34rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--strong);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---text--primary);
+}
+
+.term-dialog_component::backdrop {
+  background-color: var(--_theme---background--overlay);
+}
+
+.term-dialog_content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxsmall);
+  padding: var(--_layout---spacing--small);
+}
+
+.term-dialog_content p {
+  margin: 0;
+}
+
+.term-dialog_header {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--_layout---spacing--xxsmall);
+}
+
+.term-dialog_heading {
+  margin-top: var(--_layout---spacing--xxtiny);
+}
+
+.term-dialog_close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_layout---spacing--xxtiny);
+  flex: none;
+  min-height: var(--_sizes---tap-target--minimum);
+  margin-left: auto;
+  padding: 0 var(--_layout---spacing--xxsmall);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--accent);
+  border-radius: var(--_sizes---border-radius--small);
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---link--primary);
+  font-weight: var(--_typography---font-weight--bold);
+  cursor: pointer;
+}
+
+.term-dialog_other-names,
+.words-to-know_meta {
+  color: var(--_theme---text--secondary);
+}
+
+.term-dialog_other-names strong,
+.words-to-know_meta strong {
+  color: var(--_theme---text--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Words to know: the A to Z page, and the list at the end of each guide
+   -------------------------------------------------------------------------- */
+.words-to-know_list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.words-to-know_letter-strip {
+  padding: var(--_layout---spacing--xxsmall);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--secondary);
+}
+
+.words-to-know_letter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--xtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.words-to-know_letter-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_sizes---tap-target--minimum);
+  height: var(--_sizes---tap-target--minimum);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--accent);
+  border-radius: var(--_sizes---border-radius--small);
+  background-color: var(--_theme---background--primary);
+  font-weight: var(--_typography---font-weight--bold);
+  text-decoration: none;
+}
+
+.words-to-know_letter-link.is-empty {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--_theme---text--secondary);
+}
+
+.words-to-know_letter-heading {
+  margin-bottom: var(--_layout---spacing--small);
+  padding-bottom: var(--_layout---spacing--xtiny);
+  border-bottom: var(--_sizes---border-width--small) solid var(--_theme---border--strong);
+}
+
+.words-to-know_entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--medium);
+}
+
+.words-to-know_entry {
+  scroll-margin-top: var(--_layout---spacing--small);
+}
+
+.words-to-know_entry h3 {
+  margin-bottom: var(--_layout---spacing--xxtiny);
+}
+
+.words-to-know_entry p {
+  margin-bottom: var(--_layout---spacing--xxtiny);
+}
+
+.words-to-know_entry p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Contact box on the help page
+   -------------------------------------------------------------------------- */
+.contact-box_component {
+  padding: var(--_layout---spacing--small);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--secondary);
+}
+
+.contact-box_component p {
+  margin-bottom: var(--_layout---spacing--xtiny);
+}
+
+.contact-box_component p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-box_heading {
+  margin-bottom: var(--_layout---spacing--xtiny);
+}
+
+.contact-box_number {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+  font-size: var(--_typography---h3--h3-font-size);
+  font-weight: var(--_typography---font-weight--bold);
+}
+
+/* --------------------------------------------------------------------------
+   Plain lists with comfortable spacing, used for links and sources
+   -------------------------------------------------------------------------- */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxtiny);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--_sizes---tap-target--minimum);
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxtiny);
+  margin: 0;
+  padding-left: var(--_layout---spacing--small);
+}
+
+.numbered-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxsmall);
+  margin: 0;
+  padding-left: var(--_layout---spacing--small);
+}
+
+/* --------------------------------------------------------------------------
+   Page sections
+   Side padding comes from global.css. Top and bottom come from the
+   Section Padding variables, set on each section class.
+   -------------------------------------------------------------------------- */
+
+/* Home */
+.section_home-header {
+  padding-top: var(--_layout---section-padding--large);
+  padding-bottom: var(--_layout---section-padding--large);
+  border-bottom: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+  background-color: var(--_theme---background--secondary);
+}
+
+.home-header_content {
+  max-width: 44rem;
+}
+
+.section_groups,
+.section_popular-guides {
+  padding-top: var(--_layout---section-padding--large);
+  padding-bottom: var(--_layout---section-padding--large);
+}
+
+.section_about-guides {
+  padding-top: var(--_layout---section-padding--large);
+  padding-bottom: var(--_layout---section-padding--large);
+  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+  background-color: var(--_theme---background--secondary);
+}
+
+/* Inner pages: the header block at the top of the page */
+.section_page-header,
+.section_situation-header {
+  padding-top: var(--_layout---section-padding--small);
+}
+
+/* Situation (guide) pages, the help page, the A to Z and search */
+.section_checklist,
+.section_guide-detail,
+.section_words-to-know,
+.section_help,
+.section_letter,
+.section_help-topic,
+.section_find-another-way,
+.section_search-results {
+  padding-top: var(--_layout---section-padding--large);
+  padding-bottom: var(--_layout---section-padding--large);
+}
+
+.section_sources {
+  padding-bottom: var(--_layout---section-padding--large);
+}
+
+.sources_divider {
+  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+.section_letter {
+  scroll-margin-top: var(--_layout---spacing--small);
+}
+
+/* Group pages: guides, with a second column above 900 px */
+.section_group-guides {
+  padding-top: var(--_layout---section-padding--medium);
+  padding-bottom: var(--_layout---section-padding--large);
+}
+
+.group-guides_layout {
+  display: grid;
+  gap: var(--_layout---spacing--large);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .group-guides_layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.group-guides_aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--medium);
+}
+
+.group-guides_panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_layout---spacing--xxsmall);
+  padding: var(--_layout---spacing--small);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--secondary);
+}
+
+.group-guides_panel .button.is-help {
+  background-color: var(--_theme---background--primary);
+}
+
+/* Two columns of next steps under search results */
+.find-another-way_layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_layout---spacing--medium) var(--_layout---spacing--large);
+}
+
+.find-another-way_column {
+  flex: 1 1 18rem;
+}

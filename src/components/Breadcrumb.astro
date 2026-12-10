@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** Every step but the last needs an href. The last is the current page. */
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="breadcrumb_component text-size-small" aria-label="Breadcrumb">
+  <ol class="breadcrumb_list">
+    {items.map((item, i) => (
+      i < items.length - 1 && item.href
+        ? <li class="breadcrumb_item"><a href={item.href}>{item.label}</a> <span aria-hidden="true">›</span></li>
+        : <li class="breadcrumb_item" aria-current="page">{item.label}</li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,14 @@
+---
+/** A boxed message with a heading, such as "The most important step". */
+interface Props {
+  heading: string;
+  id: string;
+  level?: 2 | 3;
+}
+const { heading, id, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+<section class="callout_component" aria-labelledby={id}>
+  <Heading class="callout_heading heading-style-h3" id={id}>{heading}</Heading>
+  <div class="callout_text"><slot /></div>
+</section>

@@ -1,0 +1,82 @@
+---
+/**
+ * The step-by-step list on situation pages. Not a form: no submit button.
+ * Ticks are saved in the reader's own browser (localStorage) only.
+ * Without JavaScript the boxes still tick, but nothing is saved, so the
+ * line about saving stays hidden.
+ */
+interface Item { id: string; label: string; note?: string }
+interface Group { heading?: string; items: Item[] }
+interface Props {
+  /** Storage key, such as the guide's slug */
+  id: string;
+  groups: Group[];
+}
+const { id, groups } = Astro.props;
+---
+<div class="checklist_component" data-checklist={id}>
+  {groups.map((group, g) => (
+    <div class="checklist_group-wrapper">
+      {group.heading && <h3 class="checklist_group-heading" id={`${id}-group-${g}`}>{group.heading}</h3>}
+      <ul class="checklist_group" aria-labelledby={group.heading ? `${id}-group-${g}` : undefined}>
+        {group.items.map((item) => (
+          <li class="checklist_item">
+            <input class="checklist_checkbox" type="checkbox" id={`${id}-${item.id}`} value={item.id} />
+            <div class="checklist_text">
+              <label class="checklist_label" for={`${id}-${item.id}`}>{item.label}</label>
+              {item.note && <p class="checklist_note text-color-secondary">{item.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <slot />
+  <div class="checklist_footer" data-checklist-footer hidden>
+    <p class="checklist_saved-text text-size-small text-color-secondary">Your ticks are saved on this device only. They are never sent to us.</p>
+    <button class="button is-secondary text-size-small" type="button" data-checklist-untick>Untick all steps</button>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var store = null;
+  try {
+    store = window.localStorage;
+    store.setItem('plain-privacy:test', '1');
+    store.removeItem('plain-privacy:test');
+  } catch (error) {
+    store = null;
+  }
+  if (!store) return;
+  document.querySelectorAll('[data-checklist]').forEach(function (list) {
+    if (list.hasAttribute('data-checklist-ready')) return;
+    list.setAttribute('data-checklist-ready', '');
+    var key = 'plain-privacy:checklist:' + list.getAttribute('data-checklist');
+    var boxes = Array.prototype.slice.call(list.querySelectorAll('input[type="checkbox"]'));
+    var saved = [];
+    try {
+      saved = JSON.parse(store.getItem(key) || '[]');
+    } catch (error) {
+      saved = [];
+    }
+    function save() {
+      var ticked = boxes.filter(function (box) { return box.checked; }).map(function (box) { return box.value; });
+      if (ticked.length) store.setItem(key, JSON.stringify(ticked));
+      else store.removeItem(key);
+    }
+    boxes.forEach(function (box) {
+      box.checked = saved.indexOf(box.value) !== -1;
+      box.addEventListener('change', save);
+    });
+    var footer = list.querySelector('[data-checklist-footer]');
+    if (footer) footer.hidden = false;
+    var untick = list.querySelector('[data-checklist-untick]');
+    if (untick) {
+      untick.addEventListener('click', function () {
+        boxes.forEach(function (box) { box.checked = false; });
+        save();
+      });
+    }
+  });
+})();
+</script>

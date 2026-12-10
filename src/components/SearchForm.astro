@@ -1,0 +1,24 @@
+---
+/**
+ * Search box. Sends the words to /search/ on this site. Search will run on
+ * the reader's own device with Pagefind; until then /search/ is a placeholder.
+ */
+interface Props {
+  id: string;
+  label?: string;
+  hint?: string;
+  /** Show the line that searches stay on the device */
+  showPrivacyNote?: boolean;
+}
+const { id, label = 'Search the guides', hint, showPrivacyNote = false } = Astro.props;
+const describedBy = [hint && `${id}-hint`, showPrivacyNote && `${id}-private`].filter(Boolean).join(' ') || undefined;
+---
+<form class="search_component" role="search" action="/search/" method="get">
+  <label class="search_label" for={id}>{label}</label>
+  {hint && <p class="search_hint text-color-secondary" id={`${id}-hint`}>{hint}</p>}
+  <div class="search_row">
+    <input class="search_input" id={id} name="q" type="search" autocomplete="off" aria-describedby={describedBy} />
+    <button class="button" type="submit">Search</button>
+  </div>
+  {showPrivacyNote && <p class="search_note text-size-small text-color-secondary" id={`${id}-private`}>Your search stays on this device. Nothing you type is sent anywhere.</p>}
+</form>

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from './TagList.astro';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  level?: 2 | 3;
+  /** Show "For anyone who..." under the title */
+  showForWho?: boolean;
+}
+const { guide, level = 3, showForWho = false } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+<article class="card_component">
+  <Heading class="card_heading heading-style-h3"><a class="card_link" href={`/guides/${guide.id}/`}>{guide.data.title}</a></Heading>
+  {showForWho && <p class="card_text">{guide.data.forWho}</p>}
+  <TagList tags={[{ label: guide.data.timeEstimate }]} />
+</article>

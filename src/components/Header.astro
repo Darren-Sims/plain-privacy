@@ -1,0 +1,26 @@
+---
+import { siteName } from '../data/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#groups', label: 'Guides' },
+  { href: '/words-to-know/', label: 'Words to know' },
+  { href: '/where-to-get-help/', label: 'Where to get help' },
+  { href: '/how-we-check-our-guides/', label: 'How we check our guides' },
+];
+---
+<header class="nav_component">
+  <a class="skip-link_component" href="#main">Skip to main content</a>
+  <div class="nav_container container-large">
+    <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}>{siteName}</a>
+    <nav class="nav_menu" aria-label="Main">
+      <ul class="nav_list">
+        {links.map((link) => (
+          <li>
+            <a class="nav_link" href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

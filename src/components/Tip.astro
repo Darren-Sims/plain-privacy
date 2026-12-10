@@ -1,0 +1,23 @@
+---
+/**
+ * A short piece of practical advice. Body text size, one to three sentences.
+ * Use standalone (default) for an <aside>, or inline for a <p> in the flow.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  inline?: boolean;
+}
+const { inline = false } = Astro.props;
+---
+{inline ? (
+  <p class="tip_component">
+    <Icon name="lightbulb" class="tip_icon icon-1x1-small" />
+    <span class="tip_text"><strong>Tip</strong> <slot /></span>
+  </p>
+) : (
+  <aside class="tip_component" aria-label="Tip">
+    <Icon name="lightbulb" class="tip_icon icon-1x1-small" />
+    <p class="tip_text"><strong>Tip</strong> <slot /></p>
+  </aside>
+)}

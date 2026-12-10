@@ -1,0 +1,11 @@
+---
+interface Props {
+  label?: string;
+  tags: { label: string; href?: string }[];
+}
+import Tag from './Tag.astro';
+const { label = 'About this guide', tags } = Astro.props;
+---
+<ul class="tag_list" aria-label={label}>
+  {tags.map((tag) => <li><Tag href={tag.href}>{tag.label}</Tag></li>)}
+</ul>

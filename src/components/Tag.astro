@@ -1,0 +1,13 @@
+---
+/**
+ * A label that shows what a page covers. Put tags inside <TagList>.
+ * With href, the whole tag is a link to a filtered list.
+ */
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+---
+{href
+  ? <a class="tag_component is-link text-size-small" href={href}><slot /></a>
+  : <span class="tag_component text-size-small"><slot /></span>}

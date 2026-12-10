@@ -1,0 +1,10 @@
+---
+/** A visible note for something still to write or check. Remove before launch. */
+interface Props {
+  inline?: boolean;
+}
+const { inline = false } = Astro.props;
+---
+{inline
+  ? <span class="todo_component is-inline">TODO: <slot /></span>
+  : <div class="todo_component"><p><strong>TODO</strong> <slot /></p></div>}
