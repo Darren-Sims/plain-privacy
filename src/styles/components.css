@@ -732,6 +732,7 @@
 .section_help,
 .section_letter,
 .section_help-topic,
+.section_privacy-detail,
 .section_find-another-way,
 .section_search-results {
   padding-top: var(--_layout---section-padding--large);

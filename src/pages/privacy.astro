@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Todo from '../components/Todo.astro';
+---
+<BaseLayout title="Privacy" description="What this site does and doesn't do with information about your visit.">
+  <section class="section_page-header">
+    <div class="container-small">
+      <div class="margin-bottom-small">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]} />
+      </div>
+      <div class="margin-bottom-xxsmall"><h1>Privacy</h1></div>
+      <p>This site is about keeping your details safe, so it should keep yours safe too. This page says what happens when you visit.</p>
+    </div>
+  </section>
+
+  <section class="section_privacy-detail" aria-labelledby="host-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="host-heading">Who sees your visit</h2></div>
+      <p>Cloudflare hosts this site. Every time you open a page, your device sends a request to Cloudflare, and Cloudflare sends the page back. That request includes your device's internet address (IP address) and details your browser shares automatically, such as its type.</p>
+      <p>We can't run a website without a host receiving requests. <Todo inline>check and add how long Cloudflare keeps these records, and what we can see.</Todo></p>
+    </div>
+  </section>
+
+  <section class="section_privacy-detail" aria-labelledby="not-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="not-heading">What the site does not do</h2></div>
+      <div class="margin-bottom-xxsmall">
+        <ul class="bullet-list">
+          <li>It sets no tracking cookies.</li>
+          <li>It loads no fonts, scripts, images or videos from other companies. Everything comes from this site's own address.</li>
+          <li>It has no adverts, no affiliate links and no social media buttons.</li>
+          <li>It has no sign-up, so we don't hold your name or email address.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_privacy-detail" aria-labelledby="device-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="device-heading">What stays on your device</h2></div>
+      <p>When you tick a step in a checklist, your browser remembers it on your device only. It is never sent to us. "Untick all steps" clears it, and so does clearing your browser's site data.</p>
+      <p><Todo inline>say how search works once it is built. It must run on the reader's own device.</Todo></p>
+    </div>
+  </section>
+
+  <section class="section_privacy-detail" aria-labelledby="analytics-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="analytics-heading">Counting visits</h2></div>
+      <Todo>Site Pulse: what it counts, what it does not collect, whether it uses cookies, where the data is kept and for how long. Say it plainly, and update the footer if it changes what the site does.</Todo>
+    </div>
+  </section>
+
+  <section class="section_privacy-detail" aria-labelledby="questions-heading">
+    <div class="container-small">
+      <div class="margin-bottom-xxsmall"><h2 id="questions-heading">Questions or concerns</h2></div>
+      <p><Todo inline>add a contact, and the name of the person responsible for this site.</Todo> If you're unhappy with how your information has been handled, you can complain to the Information Commissioner's Office.</p>
+    </div>
+  </section>
+</BaseLayout>
