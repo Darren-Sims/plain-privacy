@@ -1,8 +1,14 @@
 # Design guide: Plain Privacy
 
-Version 0.7, 10 December 2026. Working draft.
+Version 0.8, 11 December 2026. Working draft.
 
 This guide sets the visual and interaction rules for Plain Privacy, the situation-based privacy resource. It covers the name and logo, typography, colour, spacing, components and privacy rules. Class names and CSS variables follow the Client-First V3 conventions by Finsweet. Anything marked **Open** has not been decided yet.
+
+## What changed in version 0.8
+
+- Hosting has moved from Cloudflare Pages to bunny.net, using the Pull Zone `plain-privacy`. The hosting item is closed, except for how the built files reach bunny, which is still open.
+- The domain is decided: plainprivacy.co.uk, registered at Porkbun. The domain item is closed.
+- `www.plainprivacy.co.uk` and the bunny.net address both redirect to `https://plainprivacy.co.uk`.
 
 ## What changed in version 0.7
 
@@ -386,12 +392,14 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 
 ## Hosting and source code
 
-- **Host:** Cloudflare Pages, serving the static `dist` output from Astro. The site is served from Darren's own domain.
-- **Code:** GitHub holds the repository. Cloudflare Pages deploys from it.
-- Cloudflare's `*.pages.dev` address is not used for links. Redirect it to the custom domain, or leave it unlinked.
-- Cloudflare Web Analytics stays off. Its automatic script loads from a Cloudflare domain, which breaks the rule against requests to other domains.
-- Cloudflare receives every visitor's request as the host. The privacy page must say so plainly.
-- **Open:** the domain. A web search on 10 December 2026 did not show plainprivacy.co.uk or plainprivacy.com in use, but that does not prove either is free. Check with a registrar.
+- **Host:** bunny.net, using the Pull Zone `plain-privacy`. The static `dist` output from Astro is served from it, on Darren's own domain.
+- **Domain:** plainprivacy.co.uk, registered at Porkbun until 10 December 2027. Porkbun also runs its DNS. The root domain is an ALIAS record to `plain-privacy.b-cdn.net`, and `www` is a CNAME to the same address.
+- **HTTPS:** free Let's Encrypt certificates for `plainprivacy.co.uk` and `www.plainprivacy.co.uk`, with Force SSL on for both.
+- **Redirects:** `www.plainprivacy.co.uk` and `plain-privacy.b-cdn.net` both redirect with a 301 to `https://plainprivacy.co.uk`, keeping the path. This is set by one Edge Rule on the Pull Zone.
+- The `plain-privacy.b-cdn.net` address is not used for links.
+- **Code:** GitHub holds the repository. A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and uploads `dist` to bunny Storage on every push to `main`. **Open:** confirm this route before launch.
+- bunny.net receives every visitor's request as the host. The privacy page must say so plainly, and name bunny.net and Porkbun.
+- No analytics script may load from another domain, except the one documented exception in `docs/analytics.md`.
 
 ## Privacy rules for the build
 
@@ -404,7 +412,6 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 
 ## Still to decide
 
-- Domain name
 - `apple-touch-icon` and `favicon.ico` exports
 - Dark mode colours. The switch is decided: `prefers-color-scheme`. The dark Theme values are not.
 - Where "Ask for help" leads, and its corner radius and colours
@@ -441,5 +448,5 @@ These checks fall outside what a web search can confirm.
 - Logo concepts: the "Plain Privacy logo concepts" design canvas, 10 December 2026. Concept C was chosen, with its green full stop.
 - Name search: web searches on 10 December 2026. The only exact use found was a 2018 Chrome extension of the same name, built at the Hack Dartmouth IV hackathon. Nearby names include PlainID, an access-management software company, and Plain Notes, a notes app. No privacy brand found uses a lowercase wordmark with a coloured full stop. The UK trade mark register, Companies House and domain registries were not searched.
 - Logo contrast exemption: WCAG 1.4.3 exempts text that is part of a logo, but the logo's colours still meet 4.5:1 here.
-- Cloudflare Pages behaviour (custom domains, `*.pages.dev`, the automatic Web Analytics script): from background knowledge, not checked for this draft. Confirm in the Cloudflare dashboard and the network tab before launch.
+- bunny.net hostnames, SSL, Force SSL and Edge Rules: checked on 11 December 2026 in the bunny.net dashboard, against bunny.net's documentation on custom hostnames, SSL setup and Edge Rules. Porkbun DNS records and public DNS answers checked the same day. Confirm the redirects in a browser on the live site before launch.
 - WCAG 2.2 criteria 1.4.1, 1.4.3, 1.4.6, 1.4.10, 1.4.11, 2.4.7, 2.5.8: from the W3C standard, https://www.w3.org/TR/WCAG22/. Cited from background knowledge and not re-read for this draft.

@@ -15,8 +15,8 @@ You are helping me build a static website in Astro: a free, plain-English privac
 ## Where the site lives
 
 - The code is in a GitHub repository. The repository name and URL are [REPO_URL]. Commit to a branch, not directly to main, and tell me the branch name.
-- The site is hosted on Cloudflare Pages, served from my own domain, [DOMAIN]. The build command is `npm run build` and the output directory is `dist`. Do not add a Cloudflare adapter; the site is static.
-- Do not add Cloudflare Web Analytics or any other analytics. Do not add any script, embed or stylesheet that loads from another domain.
+- The site is hosted on bunny.net, using the Pull Zone `plain-privacy`, and served from my own domain, plainprivacy.co.uk. The build command is `npm run build` and the output directory is `dist`. Do not add a hosting adapter; the site is static.
+- Do not add any analytics. Do not add any script, embed or stylesheet that loads from another domain.
 
 ## What to build first
 
@@ -41,8 +41,8 @@ This first round sets up the foundation and one finished example. It is not the 
 - No requests to any domain other than the site's own. No analytics, embeds, CDNs, external scripts or external images.
 - Turn off Astro's telemetry (astro telemetry disable) and tell me you have done it.
 - Ship JavaScript only for the dialog and the checklist, as small inline scripts. Pages must still be readable with JavaScript off.
-- Add a strict Content Security Policy that allows only 'self'. Set it in the Cloudflare Pages _headers file, and also as a meta tag if that is simpler for local preview.
-- Add a _headers file for Cloudflare Pages with the Content Security Policy and cache settings for the fonts.
+- Add a strict Content Security Policy that allows only 'self'. Set it as a meta tag.
+- Do not add a _headers file. bunny.net does not read one. If the font files need cache settings on the CDN, list them for me so I can set them in bunny's Edge Rules.
 
 ## Accessibility checks before you finish
 
@@ -57,4 +57,4 @@ This first round sets up the foundation and one finished example. It is not the 
 - Work in small steps and commit after each one.
 - At the end, list what you built, any rule in docs/design.md you could not follow and why, and every placeholder you used for an Open item.
 - Write any visible copy in plain UK English, with short sentences and no jargon.
-- Before launch, give me a checklist for the Cloudflare Pages settings and the network-tab check in docs/design.md. Do not deploy anything yourself.
+- Before launch, give me a checklist for the bunny.net settings (Pull Zone hostnames, SSL, Force SSL and Edge Rules) and the network-tab check in docs/design.md. Do not deploy anything yourself.

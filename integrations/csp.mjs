@@ -3,7 +3,7 @@
  * Content Security Policy, built after Astro writes the pages.
  *
  * 1. Finds every inline <script> in the built HTML and hashes it (SHA-256).
- * 2. Writes one policy into dist/_headers (for Cloudflare Pages) and into the
+ * 2. Writes one policy into dist/_headers (bunny.net ignores this file; the meta tag is what applies) and into the
  *    <meta http-equiv="Content-Security-Policy"> tag on every page (for local
  *    preview and as a second layer).
  * 3. Stops the build if a page has an inline style, a style attribute, or

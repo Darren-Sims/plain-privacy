@@ -71,6 +71,13 @@
   --_theme---background--overlay: color-mix(in srgb, var(--neutral--neutral-darkest) 60%, transparent);
   --_theme---system--focus: var(--brand--blue);
 
+  /* Dark footer. Text on it is white (text--alternate) or the lighter grey below,
+     both over 10:1 on the dark background. Dividers are decorative. */
+  --_theme---background--inverse: var(--neutral--neutral-darkest);
+  --_theme---text--inverse-secondary: var(--neutral--neutral-lighter);
+  --_theme---border--inverse: var(--neutral--neutral-dark);
+  --_theme---system--focus-inverse: var(--neutral--white);
+
   /* Button Primary group. Values from the design canvas: a filled blue button
      (Search), and the "Ask for help" pill, which swaps the two colours.
      White on blue is 8.3:1. */

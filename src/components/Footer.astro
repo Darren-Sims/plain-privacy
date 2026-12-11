@@ -1,18 +1,63 @@
 ---
-const links = [
-  { href: '/words-to-know/', label: 'Words to know' },
+import { groups } from '../data/groups';
+import { siteName } from '../data/site';
+import logo from '../plain-privacy-wordmark-dark.svg';
+import Icon from './Icon.astro';
+
+const helpLinks = [
   { href: '/where-to-get-help/', label: 'Where to get help' },
+  { href: '/words-to-know/', label: 'Words to know' },
+];
+const aboutLinks = [
   { href: '/how-we-check-our-guides/', label: 'How we check our guides' },
   { href: '/privacy/', label: 'Privacy' },
 ];
+const year = new Date().getFullYear();
 ---
 <footer class="footer_component">
   <div class="footer_container container-large">
-    <p class="footer_text text-size-small">This site sets no tracking cookies and loads nothing from other companies. Our host, Cloudflare, receives each request to show you a page.</p>
-    <ul class="footer_list">
-      {links.map((link) => (
-        <li><a class="footer_link text-size-small" href={link.href}>{link.label}</a></li>
-      ))}
-    </ul>
+    <div class="footer_brand">
+      <a class="footer_logo-link" href="/"><img class="footer_logo" src={logo.src} width={logo.width} height={logo.height} alt={siteName} /></a>
+      <p class="footer_tagline">Free, plain-English guides to keeping your personal details safe, written for UK households.</p>
+    </div>
+
+    <nav class="footer_nav" aria-label="Footer">
+      <div>
+        <h2 class="heading-style-h3 footer_heading">Guides</h2>
+        <ul class="footer_list">
+          {groups.map((group) => (
+            <li><a class="footer_link" href={`/groups/${group.slug}/`}>{group.label}</a></li>
+          ))}
+          <li><a class="footer_link" href="/#groups">All guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-style-h3 footer_heading">Help and words</h2>
+        <ul class="footer_list">
+          {helpLinks.map((link) => (
+            <li><a class="footer_link" href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-style-h3 footer_heading">About this site</h2>
+        <ul class="footer_list">
+          {aboutLinks.map((link) => (
+            <li><a class="footer_link" href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
+    <section class="footer_privacy" aria-labelledby="footer-privacy-heading">
+      <h2 class="heading-style-h3 footer_privacy-heading" id="footer-privacy-heading">What this site does with your visit</h2>
+      <p class="footer_text">This site sets no tracking cookies and loads nothing from other companies. Your checklist ticks stay on your own device. Our host, bunny.net, receives each request to show you a page.</p>
+      <a class="footer_link" href="/privacy/">Read our privacy page</a>
+    </section>
+
+    <div class="footer_bottom">
+      <p class="footer_legal text-size-small">© {year} Darren Sims. {siteName} is not legal advice.</p>
+      <a class="footer_link is-top" href="#top"><Icon name="arrow-up" class="icon-1x1-small" />Back to top</a>
+    </div>
   </div>
 </footer>
