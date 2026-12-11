@@ -1,4 +1,7 @@
-# Cloudflare Pages response headers.
+# Response headers. bunny.net does not read this file, so these headers are not sent
+# by the live site. integrations/csp.mjs still writes the Content Security Policy into
+# a meta tag on every page, which does apply. Set any header you need on the CDN
+# itself, in the Pull Zone's Edge Rules.
 # __CSP_HEADER__ is replaced at build time with the Content Security Policy,
 # including a SHA-256 hash for each inline script (see integrations/csp.mjs).
 
@@ -18,8 +21,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Cloudflare's own *.pages.dev address is not used for links (design.md, Hosting).
-# Ask search engines not to index it. Replace the project name when it is known.
-# Confirmed working on the plain-privacy.pages.dev preview (10 December 2026).
+# The old Cloudflare *.pages.dev preview is no longer used (design.md, Hosting).
+# bunny.net redirects its own b-cdn.net address to the main domain instead.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

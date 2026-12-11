@@ -3,8 +3,8 @@
  * Stops a build that still has visible TODO notes on any page.
  *
  * Off by default, so preview builds can show unfinished pages. Turn it on for
- * the production build only, by setting FAIL_ON_TODO=1 as a Production
- * variable in Cloudflare Pages (not Preview), once the content is ready.
+ * the production build only, by setting FAIL_ON_TODO=1 in the deploy
+ * workflow (.github/workflows/deploy.yml), once the content is ready.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';

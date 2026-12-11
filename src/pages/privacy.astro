@@ -17,8 +17,9 @@ import Todo from '../components/Todo.astro';
   <section class="section_privacy-detail" aria-labelledby="host-heading">
     <div class="container-small">
       <div class="margin-bottom-xxsmall"><h2 id="host-heading">Who sees your visit</h2></div>
-      <p>Cloudflare hosts this site. Every time you open a page, your device sends a request to Cloudflare, and Cloudflare sends the page back. That request includes your device's internet address (IP address) and details your browser shares automatically, such as its type.</p>
-      <p>We can't run a website without a host receiving requests. <Todo inline>check and add how long Cloudflare keeps these records, and what we can see.</Todo></p>
+      <p>bunny.net hosts this site. Every time you open a page, your device sends a request to bunny.net, and bunny.net sends the page back. That request includes your device's internet address (IP address) and details your browser shares automatically, such as its type.</p>
+      <p>Porkbun, where the site's address (plainprivacy.co.uk) is registered, answers the lookup that tells your device where to find the site.</p>
+      <p>We can't run a website without a host receiving requests. <Todo inline>check and add how long bunny.net keeps these records, and what we can see.</Todo></p>
     </div>
   </section>
 
@@ -47,7 +48,7 @@ import Todo from '../components/Todo.astro';
   <section class="section_privacy-detail" aria-labelledby="analytics-heading">
     <div class="container-small">
       <div class="margin-bottom-xxsmall"><h2 id="analytics-heading">Counting visits</h2></div>
-      <p>We count visits with Site Pulse, a small analytics tool we run ourselves. It uses no cookies. It runs on Cloudflare too, so Cloudflare also handles these counts. <Todo inline>confirm the address it loads from before launch.</Todo></p>
+      <p>We count visits with Site Pulse, a small analytics tool we run ourselves. It uses no cookies. It runs on Cloudflare, separately from the host above, so Cloudflare also handles these counts. <Todo inline>confirm the address it loads from before launch.</Todo></p>
       <p>For each page you open it records:</p>
       <div class="margin-bottom-xxsmall">
         <ul class="bullet-list">
