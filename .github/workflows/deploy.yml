@@ -29,3 +29,11 @@ jobs:
               --data-binary "@$path" \
               "https://uk.storage.bunnycdn.com/$STORAGE_ZONE/$path"
           done
+      - name: Purge bunny Pull Zone cache
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+          BUNNY_PULL_ZONE_ID: ${{ secrets.BUNNY_PULL_ZONE_ID }}
+        run: |
+          curl --fail --silent --show-error -X POST \
+            -H "AccessKey: $BUNNY_API_KEY" \
+            "https://api.bunny.net/pullzone/$BUNNY_PULL_ZONE_ID/purgeCache"
