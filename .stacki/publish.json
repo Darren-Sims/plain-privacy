@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "Darren-Sims",
+  "hosting": {
+    "provider": "none"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}
