@@ -2,23 +2,32 @@
 import { siteName } from '../data/site';
 import logo from '../plain-privacy-wordmark-light.svg';
 
+interface NavLink {
+  href: string;
+  label: string;
+  /** Other paths that also count as "this page" for the current-page marker */
+  prefixes?: string[];
+}
+
 const path = Astro.url.pathname;
-const links = [
-  { href: '/#groups', label: 'Guides' },
+const links: NavLink[] = [
+  { href: '/#groups', label: 'Guides', prefixes: ['/groups/', '/guides/'] },
   { href: '/words-to-know/', label: 'Words to know' },
   { href: '/where-to-get-help/', label: 'Where to get help' },
   { href: '/how-we-check-our-guides/', label: 'How we check our guides' },
 ];
+const isCurrent = (link: NavLink) =>
+  path === link.href || (link.prefixes ?? []).some((prefix) => path.startsWith(prefix));
 ---
 <header class="nav_component">
-  <a class="skip-link_component" href="#main">Skip to main content</a>
   <div class="nav_container container-large">
+    <a class="skip-link_component" href="#main">Skip to main content</a>
     <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}><img class="nav_logo" src={logo.src} width={logo.width} height={logo.height} alt={siteName} /></a>
     <nav class="nav_menu" aria-label="Main">
       <ul class="nav_list">
         {links.map((link) => (
           <li>
-            <a class="nav_link" href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
+            <a class="nav_link" href={link.href} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a>
           </li>
         ))}
       </ul>
