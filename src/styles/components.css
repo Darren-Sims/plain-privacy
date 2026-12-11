@@ -59,6 +59,12 @@
   text-decoration: none;
 }
 
+.nav_logo {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+}
+
 .nav_list,
 .footer_list {
   display: flex;

@@ -12,7 +12,7 @@ const guides = (await getCollection('guides'))
   .sort((a, b) => (a.data.featured ?? 99) - (b.data.featured ?? 99) || a.data.title.localeCompare(b.data.title))
   .slice(0, 6);
 ---
-<BaseLayout title={`${siteName}: free, plain-English privacy guides`} description="Free, plain-English guides to keeping your personal details safe, written for UK households.">
+<BaseLayout title={`${siteName}: free, plain-English privacy guides`} description="Free, plain-English guides to keeping your personal details safe, written for UK households." href="/src/plain-privacy-wordmark-light.svg">
   <section class="section_home-header">
     <div class="container-large">
       <div class="home-header_content">
