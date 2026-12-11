@@ -1,0 +1,31 @@
+name: Deploy to bunny.net
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Upload dist to bunny Storage
+        env:
+          STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+          STORAGE_ZONE: ${{ secrets.BUNNY_STORAGE_ZONE }}
+        run: |
+          cd dist
+          find . -type f | while read -r f; do
+            path="${f#./}"
+            type=$(file -b --mime-type "$path")
+            curl --fail --silent --show-error -X PUT \
+              -H "AccessKey: $STORAGE_PASSWORD" \
+              -H "Content-Type: $type" \
+              --data-binary "@$path" \
+              "https://storage.bunnycdn.com/$STORAGE_ZONE/$path"
+          done
