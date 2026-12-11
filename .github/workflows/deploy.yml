@@ -27,5 +27,5 @@ jobs:
               -H "AccessKey: $STORAGE_PASSWORD" \
               -H "Content-Type: $type" \
               --data-binary "@$path" \
-              "https://storage.bunnycdn.com/$STORAGE_ZONE/$path"
+              "https://uk.storage.bunnycdn.com/$STORAGE_ZONE/$path"
           done
