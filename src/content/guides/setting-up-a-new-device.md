@@ -41,7 +41,8 @@ steps:
         label: Create a screen lock. Go to Settings, tap Security and privacy, then tap Screen lock, and choose a PIN, pattern or password.
         note: Use a PIN, pattern or password, not a swipe or Smart Lock, to protect your backed-up data. A PIN of six or more digits is recommended.
       - id: android-account-recovery
-        label: When setup reaches account recovery, set it up.
+        label: Set up account recovery. Open Settings, tap your Google profile photo, tap Manage your Google Account, tap Security, then tap Recovery phone number.
+        note: If you forget your password, your recovery options help you get back into your account.
       - id: android-restore
         label: If you want your old things, restore your previous backup from your Google Account.
         note: The fastest way to move apps, messages, call history and settings is to back up the old phone first.
@@ -95,6 +96,4 @@ phrasings:
 
 Once the new device is working, you can move your things from the old one. Before you erase the old device, read the guide on [selling or giving away an old phone or computer](/guides/selling-or-giving-away-an-old-device/).
 
-<div class="todo_component"><p><strong>TODO</strong> Check the Google account recovery step (step 5 of Google's setup) against Google's page. The step's name is confirmed, but its content has not been read.</p></div>
-
-<div class="todo_component"><p><strong>TODO</strong> Check the privacy screens during setup against each maker's current screens. Apple's page describes them only in general terms, and Google and Microsoft's pages do not list them. Add the lastChecked date once both are done.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Apple's setup page lists the privacy-related screens in its steps, but names no location, analytics or advert screen. Google's setup steps and the Microsoft pages checked do not list privacy screens. Check the privacy screens on each device against the current setup screens, then add the lastChecked date.</p></div>
