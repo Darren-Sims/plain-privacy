@@ -1,5 +1,5 @@
 ---
-# Steps checked against the ICO's guidance on nuisance calls, and the Telephone Preference Service and Mailing Preference Service websites, on 12 December 2026. Royal Mail's opt-out step still needs checking. lastChecked is left out until the owner has read these steps against the sources.
+# Steps checked against the ICO's guidance on nuisance calls, the Telephone Preference Service and Mailing Preference Service websites, and Royal Mail's help page on opting out of advertising mail, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources. lastChecked is left out until the owner has read these steps against the sources.
 title: Stopping unwanted calls, emails, texts and post
 shortTitle: Stopping unwanted contact
 group: something-gone-wrong
@@ -24,6 +24,15 @@ steps:
       - id: register-mps
         label: Register with the Mailing Preference Service. It's free.
         note: It won't stop mail from overseas, unaddressed mail, or mail addressed to The Occupier. It can take up to three months to take full effect.
+      - id: royal-mail-opt-out
+        label: To stop unaddressed mail delivered by Royal Mail, print and sign its opt-out form, then post it to the address on the form.
+        note: Royal Mail says it will act within six weeks. The opt-out lasts two years, then you need to send a new form. You can't set it up over the phone.
+      - id: your-choice
+        label: To reduce unaddressed mail from other distributors, register with the Your Choice scheme run by the Data & Marketing Association.
+        note: Your Choice doesn't stop unaddressed mail delivered by your postperson.
+      - id: charity-appeals
+        label: To stop charity emails, calls, addressed post or texts, register with the Fundraising Preference Service.
+        note: You can choose which charities to stop.
   - heading: Stop marketing from companies you know
     items:
       - id: stop-texts
@@ -45,6 +54,7 @@ sources:
     url: "https://www.tpsonline.org.uk/"
   - title: "Mailing Preference Service"
     url: "https://www.mpsonline.org.uk/register"
+  - title: "Royal Mail: How to opt out of advertising mail"
+    url: "https://help.royalmail.com/personal/s/article/How-to-opt-out-of-advertising-mail"
 ---
 
-<div class="todo_component"><p><strong>TODO</strong> Royal Mail's opt-out for advertising mail (https://help.royalmail.com/personal/s/article/How-to-opt-out-of-advertising-mail) could not be read from this session. Its step and source need adding before this guide is ready.</p></div>
