@@ -1,5 +1,5 @@
 ---
-# Steps checked against the ICO's guidance on nuisance calls on 12 December 2026. Post steps and the Telephone Preference Service's own site still need checking. lastChecked is left out until the owner has read these steps against the sources.
+# Steps checked against the ICO's guidance on nuisance calls, and the Telephone Preference Service and Mailing Preference Service websites, on 12 December 2026. Royal Mail's opt-out step still needs checking. lastChecked is left out until the owner has read these steps against the sources.
 title: Stopping unwanted calls, emails, texts and post
 shortTitle: Stopping unwanted contact
 group: something-gone-wrong
@@ -12,13 +12,18 @@ steps:
     items:
       - id: register-tps
         label: Register your landline and mobile with the Telephone Preference Service. It's free.
-        note: The ICO says this stops live and automated marketing calls from companies that don't have your consent.
+        note: You can also register by text. Send TPS and your email address to 85095 from your mobile. There is no charge.
       - id: old-consent
         label: If you agreed to marketing calls before you registered, contact that company directly and tell it to stop.
         note: The Telephone Preference Service does not stop calls from a company you agreed to hear from before you registered.
       - id: report-calls
         label: Report scam calls to Report Fraud, and silent or abandoned calls to Ofcom.
         note: The ICO handles predatory and other nuisance marketing calls.
+  - heading: Stop junk post
+    items:
+      - id: register-mps
+        label: Register with the Mailing Preference Service. It's free.
+        note: It won't stop mail from overseas, unaddressed mail, or mail addressed to The Occupier. It can take up to three months to take full effect.
   - heading: Stop marketing from companies you know
     items:
       - id: stop-texts
@@ -36,6 +41,10 @@ askForHelp: If unwanted contact continues after you've asked a company to stop, 
 sources:
   - title: "ICO: Nuisance calls and messages"
     url: "https://ico.org.uk/for-the-public/nuisance-calls/"
+  - title: "Telephone Preference Service"
+    url: "https://www.tpsonline.org.uk/"
+  - title: "Mailing Preference Service"
+    url: "https://www.mpsonline.org.uk/register"
 ---
 
-<div class="todo_component"><p><strong>TODO</strong> The Mailing Preference Service, Royal Mail's opt-out for unaddressed leaflets, and the Telephone Preference Service's own site could not be checked from this session. Their steps and sources need adding before this guide is ready.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Royal Mail's opt-out for advertising mail (https://help.royalmail.com/personal/s/article/How-to-opt-out-of-advertising-mail) could not be read from this session. Its step and source need adding before this guide is ready.</p></div>
