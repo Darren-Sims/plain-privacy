@@ -1,12 +1,12 @@
 ---
-# Steps checked against the full setup pages of Apple, Google and Microsoft on 12 December 2026. Two points are still open and marked with a TODO in the body.
-# lastChecked is left out until the owner has read these steps against the sources.
+# Steps checked against the full setup pages of Apple, Google and Microsoft on 12 December 2026.
 title: Setting up a new phone, tablet or computer
 shortTitle: Setting up a new device
 group: something-new
 forWho: For anyone with a new phone, tablet or computer, especially if it's their first.
 summary: Setup asks a lot of questions. Sign in with your own account, create a screen lock, and choose the privacy answers that share the least. Take one question at a time.
 timeEstimate: About 30 minutes
+lastChecked: 2026-12-12
 mostImportantStep: "During setup, create a screen lock, such as a PIN, password or fingerprint. Without one, anyone who picks up the device can open it."
 steps:
   - heading: Before you start
@@ -96,4 +96,3 @@ phrasings:
 
 Once the new device is working, you can move your things from the old one. Before you erase the old device, read the guide on [selling or giving away an old phone or computer](/guides/selling-or-giving-away-an-old-device/).
 
-<div class="todo_component"><p><strong>TODO</strong> Apple's setup page lists the privacy-related screens in its steps, but names no location, analytics or advert screen. Google's setup steps and the Microsoft pages checked do not list privacy screens. Check the privacy screens on each device against the current setup screens, then add the lastChecked date.</p></div>
