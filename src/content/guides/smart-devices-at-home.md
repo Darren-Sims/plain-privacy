@@ -74,7 +74,7 @@ sources:
   - title: "Amazon: Review Your Alexa History"
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GHXNJNLTRWCTBBGW"
   - title: "LG: Statement on understanding privacy on LG smart TVs"
-    url: "https://www.lg.com/uk/about-lg/press-media/statement-understanding-privacy-on-lg-smart-TVs/"
+    url: "https://www.lg.com/uk/about-lg/press-media/statement-understanding-privacy-on-lg-smart-tvs/"
   - title: "Roku: More Ways to Watch on your Roku TV"
     url: "https://support.roku.com/article/115005739288"
   - title: "Amazon: Delete Alexa Voice Recordings and Transcripts Automatically"
