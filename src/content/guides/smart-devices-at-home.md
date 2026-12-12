@@ -1,5 +1,5 @@
 ---
-# Alexa and Google steps checked against Amazon's and Google's help pages, and camera steps against the ICO's guidance, on 12 December 2026. Smart TV and some general steps are not yet checked. See the TODO notes in the body.
+# Alexa, Google, LG and Roku steps checked against their official help pages, and camera steps against the ICO's guidance, on 12 December 2026. Samsung, Sony, Fire TV and some general steps are not yet checked. See the TODO notes in the body.
 title: Smart devices at home
 shortTitle: Smart devices at home
 group: something-new
@@ -35,9 +35,10 @@ steps:
     items:
       - id: tv-acr
         label: Find the setting for automatic content recognition, which tracks what you watch, and turn it off.
-        note: The menu name and place vary by brand. Check your model's settings.
+        note: LG says this is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR).
       - id: tv-ads
         label: In the same menus, turn off ad personalisation and voice data collection.
+        note: LG says interest-based advertising and voice recognition are also off by default. You can withdraw them in the TV settings.
   - heading: Cameras and doorbells
     items:
       - id: camera-aim
@@ -72,6 +73,10 @@ sources:
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
   - title: "Amazon: Review Your Alexa History"
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GHXNJNLTRWCTBBGW"
+  - title: "LG: Statement on understanding privacy on LG smart TVs"
+    url: "https://www.lg.com/uk/about-lg/press-media/statement-understanding-privacy-on-lg-smart-TVs/"
+  - title: "Roku: More Ways to Watch on your Roku TV"
+    url: "https://support.roku.com/article/115005739288"
   - title: "Amazon: Delete Alexa Voice Recordings and Transcripts Automatically"
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/G68KUKTXN92WY3C3"
 phrasings:
@@ -86,7 +91,7 @@ phrasings:
 
 ## Checking this guide
 
-<div class="todo_component"><p><strong>TODO</strong> The smart TV steps are not checked against a manufacturer's page. The menu details came from third-party guides.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Samsung's and Sony's TV menus are not confirmed. Samsung's UK support page loaded but has no ACR setting. Sony's UK article returned an error. Amazon Fire TV's page returned an error, so its steps are not checked.</p></div>
 
 <div class="todo_component"><p><strong>TODO</strong> The steps on default passwords, updates, household access and guests are not yet checked against a source.</p></div>
 
