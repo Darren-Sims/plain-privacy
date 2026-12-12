@@ -1,5 +1,5 @@
 ---
-# Steps checked against the ICO's home CCTV guidance and Google's Nest help page on 12 December 2026. Amazon's pages could not be read, so the Alexa steps are not yet checked. See the TODO notes in the body.
+# Alexa and Google steps checked against Amazon's and Google's help pages, and camera steps against the ICO's guidance, on 12 December 2026. Smart TV and some general steps are not yet checked. See the TODO notes in the body.
 title: Smart devices at home
 shortTitle: Smart devices at home
 group: something-new
@@ -23,7 +23,14 @@ steps:
         label: Review the recordings you have and delete any you don't need.
         note: Deleting a camera's video history removes its snapshots too, and it can't be undone. Save any clip you want to keep first.
       - id: voice-history
-        label: On a smart speaker, open its app and find the voice history setting. Review it and delete recordings you don't need.
+        label: Open the Alexa app, tap More, then Alexa Privacy, then Review Alexa History. Delete any recordings you don't need.
+        note: You can delete one entry, a date range, or all history. Deleting voice recordings may make Alexa work less well for you.
+      - id: voice-auto-delete
+        label: Choose to delete recordings automatically after 3 or 18 months, or choose not to save any voice recordings.
+        note: If you choose not to save voice recordings, a voice ID you created will stop working.
+      - id: speaker-mic-button
+        label: If the speaker has a microphone button, press it when you don't want Alexa to listen. A red light shows the microphones are off.
+        note: With the microphones off, you cannot use your voice to control it. A light ring or blue bar shows when it is sending audio to the cloud.
   - heading: Smart TVs
     items:
       - id: tv-acr
@@ -61,6 +68,10 @@ sources:
     url: "https://ico.org.uk/for-the-public/domestic-cctv-systems/"
   - title: "Google: Delete video history and snapshots"
     url: "https://support.google.com/googlenest/answer/9219185?hl=en-GB"
+  - title: "Amazon: Alexa, Echo Devices, and Your Privacy"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
+  - title: "Amazon: Review Your Alexa History"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GHXNJNLTRWCTBBGW"
 phrasings:
   - smart speaker privacy
   - alexa recordings
@@ -72,8 +83,6 @@ phrasings:
 ---
 
 ## Checking this guide
-
-<div class="todo_component"><p><strong>TODO</strong> The Alexa steps are not checked. Amazon's UK privacy pages returned an error when checked, so the voice history steps are general only.</p></div>
 
 <div class="todo_component"><p><strong>TODO</strong> The smart TV steps are not checked against a manufacturer's page. The menu details came from third-party guides.</p></div>
 
