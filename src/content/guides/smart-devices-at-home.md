@@ -1,0 +1,99 @@
+---
+# Alexa, Google, LG and Roku steps checked against their official help pages, and camera steps against the ICO's guidance, on 12 December 2026. Samsung, Sony, Fire TV and some general steps are not yet checked. See the TODO notes in the body.
+title: Smart devices at home
+shortTitle: Smart devices at home
+group: something-new
+forWho: For households setting up a smart speaker, video doorbell, camera, smart TV, plug, thermostat or anything else that connects to the internet.
+summary: Smart devices can record your voice, your video and what you watch. Before you use one, find the setting that controls whether recordings are kept, and choose how long they stay.
+timeEstimate: About 45 minutes
+lastChecked: 2026-12-12
+mostImportantStep: "Find the setting that controls whether voice recordings or video clips are kept, and choose how long they are kept."
+steps:
+  - heading: Before you switch a device on
+    items:
+      - id: list-devices
+        label: Write down each smart device in the home and the app that controls it.
+      - id: check-what-it-records
+        label: Check what the device records and where the recordings go. The maker's privacy information says this.
+  - heading: Recordings and video history
+    items:
+      - id: keep-period
+        label: Choose how long recordings or video clips are kept, or turn storage off if you don't need it.
+        note: Google's cameras keep up to six hours of activity without a subscription. A paid subscription keeps it for a set number of days.
+      - id: review-delete
+        label: Review the recordings you have and delete any you don't need.
+        note: Deleting a camera's video history removes its snapshots too, and it can't be undone. Save any clip you want to keep first.
+      - id: voice-history
+        label: Open the Alexa app, tap More, then Alexa Privacy, then Review Voice History. Select the chats you want to delete, or delete all for a date range, device or profile.
+        note: Amazon's help also calls this Review Alexa History. Deleting voice recordings may make Alexa work less well for you.
+      - id: voice-auto-delete
+        label: Choose to delete recordings automatically after 3 or 18 months, or choose Don't save.
+        note: Choosing Don't save deletes existing recordings and any voice ID linked to the account. Chat transcripts are kept for 30 days after they stop being used, then deleted.
+      - id: speaker-mic-button
+        label: If the speaker has a microphone button, press it when you don't want Alexa to listen. A red light shows the microphones are off.
+        note: With the microphones off, you cannot use your voice to control it. A light ring or blue bar shows when it is sending audio to the cloud.
+  - heading: Smart TVs
+    items:
+      - id: tv-acr
+        label: Find the setting for automatic content recognition, which tracks what you watch, and turn it off.
+        note: LG says this is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR).
+      - id: tv-ads
+        label: In the same menus, turn off ad personalisation and voice data collection.
+        note: LG says interest-based advertising and voice recognition are also off by default. You can withdraw them in the TV settings.
+  - heading: Cameras and doorbells
+    items:
+      - id: camera-aim
+        label: Point the camera at your own property, away from neighbours' homes, the street and shared areas where you can.
+      - id: camera-filters
+        label: Turn on privacy filters or blockers, where the camera offers them, to blur parts of the view that cover other people's property.
+      - id: camera-signs
+        label: If the camera records beyond your boundary, put up a sign that says CCTV is in operation.
+  - heading: Updates and access, on any device
+    items:
+      - id: default-passwords
+        label: Change the default password on each device and in its app.
+      - id: updates-on
+        label: Turn on automatic updates, if the device's app offers them.
+      - id: household-access
+        label: Check who in the household can see and control each device in its app.
+      - id: guests-tell
+        label: Tell visitors when a camera or microphone is recording where they are.
+tip: Before you give away or sell a smart device, reset it and remove it from your account first. Then see the guide on selling or giving away an old phone or computer.
+wordsToKnow:
+  - smart-device
+  - wake-word
+  - cloud-storage
+  - automatic-content-recognition
+askForHelp: Ask for help if a neighbour complains about your camera. Talk to them first, explain why it's there, and ask whether the view can change. The Information Commissioner's Office can also help.
+sources:
+  - title: "ICO: Home CCTV systems"
+    url: "https://ico.org.uk/for-the-public/domestic-cctv-systems/"
+  - title: "Google: Delete video history and snapshots"
+    url: "https://support.google.com/googlenest/answer/9219185?hl=en-GB"
+  - title: "Amazon: Alexa, Echo Devices, and Your Privacy"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
+  - title: "Amazon: Review Your Alexa History"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GHXNJNLTRWCTBBGW"
+  - title: "LG: Statement on understanding privacy on LG smart TVs"
+    url: "https://www.lg.com/uk/about-lg/press-media/statement-understanding-privacy-on-lg-smart-tvs/"
+  - title: "Roku: More Ways to Watch on your Roku TV"
+    url: "https://support.roku.com/article/115005739288"
+  - title: "Amazon: Delete Alexa Voice Recordings and Transcripts Automatically"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/G68KUKTXN92WY3C3"
+phrasings:
+  - smart speaker privacy
+  - alexa recordings
+  - delete alexa history
+  - video doorbell privacy
+  - smart tv tracking
+  - camera pointing at neighbours
+  - new smart home devices
+---
+
+## Checking this guide
+
+<div class="todo_component"><p><strong>TODO</strong> Samsung's and Sony's TV menus are not confirmed. Samsung's UK support page loaded but has no ACR setting. Sony's UK article returned an error. Amazon Fire TV's page returned an error, so its steps are not checked.</p></div>
+
+<div class="todo_component"><p><strong>TODO</strong> The steps on default passwords, updates, household access and guests are not yet checked against a source.</p></div>
+
+<div class="todo_component"><p><strong>TODO</strong> The ICO's home CCTV guidance is under review because of the Data (Use and Access) Act. Check it again before publishing.</p></div>
