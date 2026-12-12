@@ -23,11 +23,11 @@ steps:
         label: Review the recordings you have and delete any you don't need.
         note: Deleting a camera's video history removes its snapshots too, and it can't be undone. Save any clip you want to keep first.
       - id: voice-history
-        label: Open the Alexa app, tap More, then Alexa Privacy, then Review Alexa History. Delete any recordings you don't need.
-        note: You can delete one entry, a date range, or all history. Deleting voice recordings may make Alexa work less well for you.
+        label: Open the Alexa app, tap More, then Alexa Privacy, then Review Voice History. Select the chats you want to delete, or delete all for a date range, device or profile.
+        note: Amazon's help also calls this Review Alexa History. Deleting voice recordings may make Alexa work less well for you.
       - id: voice-auto-delete
-        label: Choose to delete recordings automatically after 3 or 18 months, or choose not to save any voice recordings.
-        note: If you choose not to save voice recordings, a voice ID you created will stop working.
+        label: Choose to delete recordings automatically after 3 or 18 months, or choose Don't save.
+        note: Choosing Don't save deletes existing recordings and any voice ID linked to the account. Chat transcripts are kept for 30 days after they stop being used, then deleted.
       - id: speaker-mic-button
         label: If the speaker has a microphone button, press it when you don't want Alexa to listen. A red light shows the microphones are off.
         note: With the microphones off, you cannot use your voice to control it. A light ring or blue bar shows when it is sending audio to the cloud.
@@ -72,6 +72,8 @@ sources:
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
   - title: "Amazon: Review Your Alexa History"
     url: "https://digprjsurvey.amazon.co.uk/csad/help/node/GHXNJNLTRWCTBBGW"
+  - title: "Amazon: Delete Alexa Voice Recordings and Transcripts Automatically"
+    url: "https://digprjsurvey.amazon.co.uk/csad/help/node/G68KUKTXN92WY3C3"
 phrasings:
   - smart speaker privacy
   - alexa recordings
