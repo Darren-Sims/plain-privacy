@@ -36,7 +36,7 @@ steps:
     items:
       - id: tv-acr
         label: Find the setting for automatic content recognition, which tracks what you watch, and turn it off.
-        note: LG says this is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR).
+        note: Samsung says ACR is optional, and you can turn it off in the TV's Settings menu under Viewing Information Services. LG says ACR is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR).
       - id: tv-ads
         label: In the same menus, turn off ad personalisation and voice data collection.
         note: LG says interest-based advertising and voice recognition are also off by default. You can withdraw them in the TV settings.
@@ -48,17 +48,18 @@ steps:
         label: Turn on privacy filters or blockers, where the camera offers them, to blur parts of the view that cover other people's property.
       - id: camera-signs
         label: If the camera records beyond your boundary, put up a sign that says CCTV is in operation.
-  - heading: Updates and access, on any device
+  - heading: Passwords and updates, on any device
     items:
       - id: default-passwords
         label: Change the default password on each device and in its app.
+        note: Use a password that is hard to guess, such as three random words.
+      - id: two-step
+        label: If the device or its app offers 2-step verification, turn it on.
+      - id: remote-access
+        label: If you don't need to reach the device when you are away from home Wi-Fi, switch off its remote access.
       - id: updates-on
-        label: Turn on automatic updates, if the device's app offers them.
-      - id: household-access
-        label: Check who in the household can see and control each device in its app.
-      - id: guests-tell
-        label: Tell visitors when a camera or microphone is recording where they are.
-tip: Before you give away or sell a smart device, reset it and remove it from your account first. Then see the guide on selling or giving away an old phone or computer.
+        label: Turn on automatic updates, if the device offers them, and install any manual updates when prompted.
+tip: Before you give away or sell a smart device, perform a factory reset, and remove it from your account first. Then see the guide on selling or giving away an old phone or computer.
 wordsToKnow:
   - smart-device
   - wake-word
@@ -68,6 +69,10 @@ askForHelp: Ask for help if a neighbour complains about your camera. Talk to the
 sources:
   - title: "ICO: Home CCTV systems"
     url: "https://ico.org.uk/for-the-public/domestic-cctv-systems/"
+  - title: "NCSC: Smart devices: using them safely in your home"
+    url: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home"
+  - title: "Samsung: Smart TV Automatic Content Recognition (ACR) Feature"
+    url: "https://www.samsung.com/us/support/answer/ANS10010616/"
   - title: "Google: Delete video history and snapshots"
     url: "https://support.google.com/googlenest/answer/9219185?hl=en-GB"
   - title: "Amazon: Alexa, Echo Devices, and Your Privacy"
@@ -92,8 +97,6 @@ phrasings:
 
 ## Checking this guide
 
-<div class="todo_component"><p><strong>TODO</strong> Samsung's and Sony's TV menus are not confirmed. Samsung's UK support page loaded but has no ACR setting. Sony's UK article returned an error. Amazon Fire TV's page returned an error, so its steps are not checked.</p></div>
-
-<div class="todo_component"><p><strong>TODO</strong> The steps on default passwords, updates, household access and guests are not yet checked against a source.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Sony's UK TV article and Amazon's Fire TV page could not be read, so those TV steps are not checked. The Samsung source is a US page.</p></div>
 
 <div class="todo_component"><p><strong>TODO</strong> The ICO's home CCTV guidance is under review because of the Data (Use and Access) Act. Check it again before publishing.</p></div>
