@@ -1,5 +1,5 @@
 ---
-# Alexa, Google, LG and Roku steps checked against their official help pages, and camera steps against the ICO's guidance, on 12 December 2026. Samsung, Sony, Fire TV and some general steps are not yet checked. See the TODO notes in the body.
+# Alexa, Google, LG, Roku, Sony, NCSC and Fire TV steps checked against official pages, and camera steps against the ICO's guidance, on 12 December 2026. Samsung's UK menu steps are not on its UK site; see the reader note in the body.
 title: Smart devices at home
 shortTitle: Smart devices at home
 group: something-new
