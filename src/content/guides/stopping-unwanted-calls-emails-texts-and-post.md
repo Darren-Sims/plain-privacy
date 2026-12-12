@@ -1,5 +1,5 @@
 ---
-# Steps checked against the ICO's guidance on nuisance calls, the Telephone Preference Service and Mailing Preference Service websites, and Royal Mail's help page on opting out of advertising mail, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources. lastChecked is left out until the owner has read these steps against the sources.
+# Steps checked against the ICO's guidance on nuisance calls, the Telephone Preference Service and Mailing Preference Service websites, and Royal Mail's help page on opting out of advertising mail, and the ICO's guidance on direct marketing by email and text, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources. lastChecked is left out until the owner has read these steps against the sources.
 title: Stopping unwanted calls, emails, texts and post
 shortTitle: Stopping unwanted contact
 group: something-gone-wrong
@@ -37,8 +37,10 @@ steps:
     items:
       - id: stop-texts
         label: Reply STOP to a marketing text from a company you know.
+        note: Companies must make STOP free, apart from the normal cost of a text. They must also stop sending marketing once you ask.
       - id: unsubscribe-emails
         label: Use the unsubscribe link at the bottom of a marketing email from a company you know.
+        note: Companies must include a clear way to unsubscribe in each message. They shouldn't ask you to create an account or log in to do it.
       - id: ask-company
         label: Tell a company directly that you don't want it to use your details for marketing.
 tip: If you agreed to a company calling you before you registered, the Telephone Preference Service won't stop those calls. You have to tell the company yourself.
@@ -54,6 +56,10 @@ sources:
     url: "https://www.tpsonline.org.uk/"
   - title: "Mailing Preference Service"
     url: "https://www.mpsonline.org.uk/register"
+  - title: "ICO: Direct marketing using electronic mail, rules for organisations"
+    url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/how-do-we-comply-with-the-pecr-electronic-mail-marketing-rules/"
+  - title: "ICO: Key concepts for direct marketing using electronic mail"
+    url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/key-concepts-for-direct-marketing-using-electronic-mail/"
   - title: "Royal Mail: How to opt out of advertising mail"
     url: "https://help.royalmail.com/personal/s/article/How-to-opt-out-of-advertising-mail"
 ---
