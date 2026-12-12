@@ -55,6 +55,10 @@ sources:
     url: "https://ico.org.uk/for-the-public/i-m-worried-about-how-an-organisation-has-handled-my-information/what-steps-should-i-take-if-i-have-experienced-a-data-breach/"
   - title: "NCSC: Data breaches: guidance for individuals and families"
     url: "https://www.ncsc.gov.uk/guidance/data-breaches"
+  - title: "NCSC: Top tips for staying secure online (password managers)"
+    url: "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online"
+  - title: "NCSC: Password manager buyers guide"
+    url: "https://www.ncsc.gov.uk/collection/passwords/password-manager-buyers-guide"
 phrasings:
   - data breach email
   - company leaked my details
