@@ -103,6 +103,6 @@ phrasings:
 
 ## Checking this guide
 
-<div class="todo_component"><p><strong>TODO</strong> The Samsung source is a US page, and the Fire TV settings also come from Amazon's US FAQ.</p></div>
+<p><strong>Note:</strong> Samsung's UK support site does not give the menu steps for Viewing Information Services, and menu names vary by model. To find it, search for "Viewing Information Services" in your TV's settings.</p>
 
 <p><strong>Note:</strong> The ICO is reviewing its home CCTV guidance because of the Data (Use and Access) Act. The camera rules in this guide may change when the updated guidance is published.</p>
