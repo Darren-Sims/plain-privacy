@@ -36,7 +36,7 @@ steps:
     items:
       - id: tv-acr
         label: Find the setting for automatic content recognition, which tracks what you watch, and turn it off.
-        note: Samsung says ACR is optional, and you can turn it off in the TV's Settings menu under Viewing Information Services. LG says ACR is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR). On a Fire TV Stick, go to Settings, then Preferences, then Privacy Settings. Turn off Device Usage Data and Collect App Usage Data. These reduce collection but do not stop ads. Amazon's FAQ also lists an Interest-based Ads setting, and does not mention an ACR setting.
+        note: Samsung says ACR is optional, and you can turn it off in the TV's Settings menu under Viewing Information Services. LG says ACR is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR). On a Fire TV Stick, go to Settings, then Preferences, then Privacy Settings. Turn off Device Usage Data and Collect App Usage Data. These reduce collection but do not stop ads. Amazon's FAQ also lists an Interest-based Ads setting, and does not mention an ACR setting. On a Sony BRAVIA TV that uses Samba TV, a third-party company, go to System Preferences, then Samba Interactive TV, and turn it off. Sony's UK FAQ says the Samba TV feature is not available on some 2025 UK models.
       - id: tv-ads
         label: In the same menus, turn off ad personalisation and voice data collection.
         note: LG says interest-based advertising and voice recognition are also off by default. You can withdraw them in the TV settings.
@@ -69,6 +69,8 @@ askForHelp: Ask for help if a neighbour complains about your camera. Talk to the
 sources:
   - title: "ICO: Home CCTV systems"
     url: "https://ico.org.uk/for-the-public/domestic-cctv-systems/"
+  - title: "Sony: Frequently Asked Questions about Samba TV (UK)"
+    url: "https://www.sony.co.uk/electronics/support/articles/00182856"
   - title: "Amazon: Fire TV Stick privacy in the UK"
     url: "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=G201608280"
   - title: "Amazon: Privacy Settings FAQs for Fire TV Products, Fire Tablets and Kindle E-readers (US)"
@@ -101,6 +103,6 @@ phrasings:
 
 ## Checking this guide
 
-<div class="todo_component"><p><strong>TODO</strong> Sony's UK TV article could not be read, so the Sony steps are not checked. The Fire TV source is Amazon's US FAQ, and the Samsung source is a US page.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> The Samsung source is a US page, and the Fire TV settings also come from Amazon's US FAQ.</p></div>
 
 <div class="todo_component"><p><strong>TODO</strong> The ICO's home CCTV guidance is under review because of the Data (Use and Access) Act. Check it again before publishing.</p></div>
