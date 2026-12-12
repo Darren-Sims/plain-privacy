@@ -36,7 +36,7 @@ steps:
     items:
       - id: tv-acr
         label: Find the setting for automatic content recognition, which tracks what you watch, and turn it off.
-        note: Samsung says ACR is optional, and you can turn it off in the TV's Settings menu under Viewing Information Services. LG says ACR is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR).
+        note: Samsung says ACR is optional, and you can turn it off in the TV's Settings menu under Viewing Information Services. LG says ACR is off by default and can be turned off in the TV settings. On a Roku TV, go to Privacy, then Smart TV Experience, and turn off Automatic Content Recognition (ACR). On a Fire TV, go to Settings, then Preferences, then Privacy Settings. Turn off Device Usage Data, Collect App Usage Data and Interest-based Ads. Amazon's FAQ does not mention an ACR setting.
       - id: tv-ads
         label: In the same menus, turn off ad personalisation and voice data collection.
         note: LG says interest-based advertising and voice recognition are also off by default. You can withdraw them in the TV settings.
@@ -69,6 +69,8 @@ askForHelp: Ask for help if a neighbour complains about your camera. Talk to the
 sources:
   - title: "ICO: Home CCTV systems"
     url: "https://ico.org.uk/for-the-public/domestic-cctv-systems/"
+  - title: "Amazon: Privacy Settings FAQs for Fire TV Products, Fire Tablets and Kindle E-readers (US)"
+    url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=G201608280"
   - title: "NCSC: Smart devices: using them safely in your home"
     url: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home"
   - title: "Samsung: Smart TV Automatic Content Recognition (ACR) Feature"
@@ -97,6 +99,6 @@ phrasings:
 
 ## Checking this guide
 
-<div class="todo_component"><p><strong>TODO</strong> Sony's UK TV article and Amazon's Fire TV page could not be read, so those TV steps are not checked. The Samsung source is a US page.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Sony's UK TV article could not be read, so the Sony steps are not checked. The Fire TV source is Amazon's US FAQ, and the Samsung source is a US page.</p></div>
 
 <div class="todo_component"><p><strong>TODO</strong> The ICO's home CCTV guidance is under review because of the Data (Use and Access) Act. Check it again before publishing.</p></div>
