@@ -105,4 +105,4 @@ phrasings:
 
 <div class="todo_component"><p><strong>TODO</strong> The Samsung source is a US page, and the Fire TV settings also come from Amazon's US FAQ.</p></div>
 
-<div class="todo_component"><p><strong>TODO</strong> The ICO's home CCTV guidance is under review because of the Data (Use and Access) Act. Check it again before publishing.</p></div>
+<p><strong>Note:</strong> The ICO is reviewing its home CCTV guidance because of the Data (Use and Access) Act. The camera rules in this guide may change when the updated guidance is published.</p>
