@@ -6,6 +6,7 @@ group: something-new
 forWho: For households setting up a smart speaker, video doorbell, camera, smart TV, plug, thermostat or anything else that connects to the internet.
 summary: Smart devices can record your voice, your video and what you watch. Before you use one, find the setting that controls whether recordings are kept, and choose how long they stay.
 timeEstimate: About 45 minutes
+lastChecked: 2026-12-12
 mostImportantStep: "Find the setting that controls whether voice recordings or video clips are kept, and choose how long they are kept."
 steps:
   - heading: Before you switch a device on
