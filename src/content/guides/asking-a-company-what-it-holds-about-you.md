@@ -30,12 +30,19 @@ steps:
         note: A company can charge a reasonable fee for extra copies, or if the request is manifestly unfounded or excessive.
       - id: check-reply
         label: Check the reply includes a copy of your personal information and the other details you asked for.
+  - heading: If they don't reply
+    items:
+      - id: chase-reply
+        label: Send a reminder that repeats your request and the date you first sent it.
+        note: The ICO recommends raising a concern with the organisation first, to give it a chance to put things right, before you complain to the ICO.
+      - id: ico-complaint
+        label: If they still don't reply, complain to the ICO.
 tip: Keep a copy of your request and the date you sent it, so you can show when the month started.
 wordsToKnow:
   - personal-data
   - subject-access-request
   - data-protection-officer
-askForHelp: If the company asks you to confirm who you are, ask what they need and why. The ICO says a company can ask for ID. If the company doesn't reply in time, you can complain to the ICO.
+askForHelp: If the company asks you to confirm who you are, ask what they need and why. The ICO says a company can ask for ID. If the company doesn't reply in time, send a reminder first, then complain to the ICO.
 sources:
   - title: "ICO: Right of access"
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-of-access/"
@@ -45,6 +52,8 @@ sources:
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/what-should-we-consider-when-responding-to-a-request/"
   - title: "ICO: What is personal data?"
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/personal-information-what-is-it/what-is-personal-data/what-is-personal-data/"
+  - title: "ICO: Make a data protection complaint"
+    url: "https://ico.org.uk/make-a-complaint/data-protection-complaints/data-protection-complaints/"
   - title: "ICO: Data protection officers"
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/accountability-and-governance/data-protection-officers/"
 ---
