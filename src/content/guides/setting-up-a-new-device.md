@@ -1,5 +1,5 @@
 ---
-# Steps checked against the setup pages of Apple, Google and Microsoft on 12 December 2026, from search results. Menu names and screen order have not yet been read against the full pages.
+# Steps checked against the full setup pages of Apple, Google and Microsoft on 12 December 2026. Two points are still open and marked with a TODO in the body.
 # lastChecked is left out until the owner has read these steps against the sources.
 title: Setting up a new phone, tablet or computer
 shortTitle: Setting up a new device
@@ -19,40 +19,45 @@ steps:
   - heading: iPhone or iPad
     items:
       - id: apple-face-id
-        label: Follow the onscreen steps to set up Face ID or Touch ID.
+        label: Follow the onscreen instructions to set up Face ID or Touch ID.
       - id: apple-passcode
-        label: When asked for a passcode, tap Passcode Options to choose a four-digit passcode or a custom one.
-        note: Don't choose no passcode. Face ID, Touch ID and Apple Pay need one.
+        label: Set a passcode when asked. The default is six digits. To choose a four-digit or custom passcode, tap Passcode Options.
+        note: You need a passcode to use Face ID, Touch ID and Apple Pay.
       - id: apple-skipped-face-id
         label: If you skipped Face ID, open Settings, tap Face ID & Passcode, then tap Set up Face ID.
       - id: apple-signin
         label: Sign in with your Apple Account.
-      - id: apple-move-things
-        label: If you are moving things from an old device, choose to transfer them during setup.
+        note: If you forget the password, tap Forgot password or don't have an Apple Account? during sign-in.
+      - id: apple-restore
+        label: Choose how to restore or transfer your data. You can use an iCloud backup, a computer backup or data from an Android device.
+        note: If you have no backup or old device, choose Don't Transfer Anything.
+      - id: apple-updates
+        label: Allow iOS or iPadOS to update automatically when setup asks.
   - heading: Android phone or tablet
     items:
       - id: android-google-account
-        label: Sign in with your Google Account.
+        label: Add your Google Account and sign in.
       - id: android-screen-lock
-        label: Create a screen lock. Choose a PIN, pattern or password.
-        note: A PIN of six or more digits is the best choice. Swipe and Smart Lock do not encrypt your backups.
+        label: Create a screen lock. Go to Settings, tap Security and privacy, then tap Screen lock, and choose a PIN, pattern or password.
+        note: Use a PIN, pattern or password, not a swipe or Smart Lock, to protect your backed-up data. A PIN of six or more digits is recommended.
+      - id: android-account-recovery
+        label: When setup reaches account recovery, set it up.
       - id: android-restore
-        label: If you want your old things back, restore the backup from your Google Account when asked.
-        note: The restore can take up to 24 hours to finish fully. You may be asked for your old phone's screen lock.
+        label: If you want your old things, restore your previous backup from your Google Account.
+        note: The fastest way to move apps, messages, call history and settings is to back up the old phone first.
   - heading: Windows PC
     items:
-      - id: windows-account
-        label: Sign in with your Microsoft account, if you have one.
       - id: windows-pin
-        label: Set a PIN for signing in when asked.
-        note: On Windows 11 you can also set one later. Go to Settings, then Accounts, then Sign-in options.
+        label: Set up a PIN for signing in. If setup doesn't ask for one, go to Settings, then Accounts, then Sign-in options, and select PIN (Windows Hello), then Set up.
+        note: If you forget a Microsoft account PIN, select I forgot my PIN on the sign-in screen.
       - id: windows-hello
-        label: Turn on Windows Hello, using your face, fingerprint or PIN, if your PC offers it.
+        label: Turn on Windows Hello with your face or fingerprint, if your PC has the right hardware.
+        note: Set it up in the same Sign-in options screen.
   - heading: Privacy and updates, on any device
     items:
       - id: privacy-questions
-        label: Read each privacy question during setup, such as location, adverts and analytics. Choose the answer that shares less.
-        note: You can change most of these later in Settings.
+        label: Read each privacy question during setup and choose the answer that shares less.
+        note: Some screens ask whether to share data with the maker or with app developers. You can change most of these later in Settings.
       - id: updates-on
         label: Leave software updates switched on.
 tip: Write your screen lock on paper and keep it somewhere safe, away from the device. If you forget it, you may be locked out.
@@ -69,11 +74,11 @@ sources:
     url: "https://support.apple.com/en-by/guide/iphone/iph6d162927a/ios"
   - title: "Google: Complete your Android setup"
     url: "https://support.google.com/android/answer/12759980?hl=en-GB"
-  - title: "Google: Back up or restore your data on Android"
+  - title: "Google: Back up your data"
     url: "https://support.google.com/android/answer/12760783?hl=en-GB"
-  - title: "Microsoft: Sign in to your Microsoft account with Windows Hello"
+  - title: "Microsoft: Configure Windows Hello"
     url: "https://support.microsoft.com/help/4463210"
-  - title: "Microsoft: Change or reset your Windows Hello PIN"
+  - title: "Microsoft: Change or reset your PIN in Windows"
     url: "https://support.microsoft.com/en-us/kb/4026196"
 phrasings:
   - new phone
@@ -90,4 +95,6 @@ phrasings:
 
 Once the new device is working, you can move your things from the old one. Before you erase the old device, read the guide on [selling or giving away an old phone or computer](/guides/selling-or-giving-away-an-old-device/).
 
-<div class="todo_component"><p><strong>TODO</strong> Check every step against the current setup pages from Apple, Google and Microsoft. Sources gave different menu names for some steps, such as Google's Backup settings. Add the lastChecked date once this is done.</p></div>
+<div class="todo_component"><p><strong>TODO</strong> Check the Google account recovery step (step 5 of Google's setup) against Google's page. The step's name is confirmed, but its content has not been read.</p></div>
+
+<div class="todo_component"><p><strong>TODO</strong> Check the privacy screens during setup against each maker's current screens. Apple's page describes them only in general terms, and Google and Microsoft's pages do not list them. Add the lastChecked date once both are done.</p></div>
