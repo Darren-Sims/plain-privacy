@@ -186,7 +186,7 @@ This builds trust, and it's where readers learn who you are.
 
 **Words to know:** marketing consent, preference service, unsubscribe.
 
-**Ask for help:** if calls continue after 28 days, complain to the ICO.
+**Ask for help:** if unwanted contact continues after you have asked a company to stop, complain to the ICO.
 
 **Check against:** TPS, MPS, Royal Mail, the ICO's guidance on nuisance calls and the right to object.
 
