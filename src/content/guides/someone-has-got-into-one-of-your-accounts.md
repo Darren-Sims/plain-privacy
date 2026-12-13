@@ -1,6 +1,6 @@
 ---
 # Steps checked against the NCSC's guidance on recovering a hacked account, and the Google, Apple, Microsoft, Meta and WhatsApp help pages, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: Someone has got into one of your accounts
+title: Someone has got into one of your accounts
 shortTitle: Someone has got into an account
 group: something-gone-wrong
 forWho: For anyone who has seen a login they don't recognise, or whose friends got odd messages from them.

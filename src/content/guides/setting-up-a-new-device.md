@@ -1,6 +1,6 @@
 ---
 # Steps checked against the full setup pages of Apple, Google and Microsoft on 12 December 2026.
-title: Setting up a new phone, tablet or computer
+title: Setting up a new phone, tablet or computer
 shortTitle: Setting up a new device
 group: something-new
 forWho: For anyone with a new phone, tablet or computer, especially if it's their first.

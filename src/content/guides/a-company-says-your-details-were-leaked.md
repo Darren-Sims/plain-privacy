@@ -1,6 +1,6 @@
 ---
 # Steps checked against the ICO's guidance on the steps to take after a personal data breach, and the NCSC's data breach guidance for individuals and families, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: A company says your details were leaked
+title: A company says your details were leaked
 shortTitle: A company says your details were leaked
 group: something-gone-wrong
 forWho: For anyone who has had an email or letter about a data breach.

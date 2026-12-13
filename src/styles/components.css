@@ -368,7 +368,9 @@
 }
 
 .tip_text {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -414,6 +416,7 @@
 .card_list,
 .card_stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--_layout---spacing--small);
   margin: 0;
   padding: 0;
@@ -1000,7 +1003,7 @@
 }
 
 .find-another-way_column {
-  flex: 1 1 18rem;
+  flex: 1 1 min(100%, 18rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -1144,4 +1147,12 @@
 
 .situations_search {
   margin-top: var(--_layout---spacing--large);
+}
+
+/* Last two words of a guide title stay together, so a title never ends on a lone word.
+   Only where there is room: on a narrow screen the words may wrap. */
+@media (min-width: 40rem) {
+  .title-tail {
+    white-space: nowrap;
+  }
 }
