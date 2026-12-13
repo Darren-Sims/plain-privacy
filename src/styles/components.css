@@ -899,7 +899,7 @@
    padding, so there is one gap between sections, not two. The two bands
    (home header and about the guides) keep their own padding. */
 main > section {
-  padding-bottom: var(--_layout---section-padding--medium);
+  padding-bottom: var(--_layout---section-padding--small);
 }
 
 main > section + section:not(.section_about-guides) {
@@ -907,7 +907,7 @@ main > section + section:not(.section_about-guides) {
 }
 
 main > section.section_home-header + section {
-  padding-top: var(--_layout---section-padding--medium);
+  padding-top: var(--_layout---section-padding--small);
 }
 
 main > section.section_home-header,
