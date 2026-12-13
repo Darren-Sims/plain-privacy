@@ -34,7 +34,6 @@ const tags = [
 const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <BaseLayout title={data.title} description={data.summary}>
-  <div class="guide-page">
   <section class="section_situation-header">
     <div class="container-small">
       <div class="margin-bottom-small">
@@ -115,7 +114,6 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
       </div>
     </div>
   </section>
-  </div>
 
   {terms.map((term) => <TermDialog term={term} />)}
   {terms.length > 0 && <TermDialogScript />}
