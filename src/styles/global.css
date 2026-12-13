@@ -27,29 +27,12 @@
 }
 
 :root {
-  color-scheme: light dark;
-
   /* ------------------------------------------------------------------------
      Base: primitives, named by value
+     Logo greens are for the wordmark, favicon and avatar only.
      ------------------------------------------------------------------------ */
-  --neutral--white: #ffffff;
-  --neutral--neutral-darkest: #1f1f1f;
-  --neutral--neutral-dark: #555555;
-  --neutral--neutral: #767676;
-  --neutral--neutral-lighter: #c9cdd2;
-  --brand--blue: #1b4f8a;
-  --brand--blue-lightest: #eef3f9;
-
-  /* Dark theme primitives (placeholders, Open in design.md) */
-  --dark--page: #181a1d;
-  --dark--surface: #222b38;
-  --dark--footer: #0c0d0f;
-  --dark--text: #f2f2f2;
-  --dark--text-muted: #c4c8ce;
-  --dark--blue: #8fb8ea;
-  --dark--blue-ink: #10213a;
-  --dark--border: #8a9099;
-  --dark--divider: #3a4048;
+  --brand--green: #2f6b4f;
+  --brand--green-light: #8fc7a6;
 
   --font-family--literata: "Literata", Georgia, "Times New Roman", serif;
   --font-family--atkinson-hyperlegible-next: "Atkinson Hyperlegible Next",
@@ -58,66 +41,87 @@
   --font-weight--regular: 400;
   --font-weight--bold: 700;
 
+  --line-height--110: 1.1;
   --line-height--120: 1.2;
   --line-height--125: 1.25;
   --line-height--130: 1.3;
+  --line-height--145: 1.45;
   --line-height--150: 1.5;
 
   /* ------------------------------------------------------------------------
-     Theme: colours, named by purpose
+     Theme: colours, named by purpose. Light values here; the dark values
+     are in the prefers-color-scheme block below. Contrast was calculated
+     on 13 December 2026; confirm with a checker before launch.
      ------------------------------------------------------------------------ */
-  --_theme---background--primary: var(--neutral--white);
-  --_theme---background--secondary: var(--brand--blue-lightest);
-  --_theme---background--accent: var(--brand--blue);
-  --_theme---text--primary: var(--neutral--neutral-darkest);
-  --_theme---text--secondary: var(--neutral--neutral-dark);
-  /* Placeholder (Open): text on an accent background */
-  --_theme---text--alternate: var(--neutral--white);
-  --_theme---link--primary: var(--brand--blue);
-  --_theme---border--primary: var(--neutral--neutral);
-  --_theme---border--accent: var(--brand--blue);
-  /* Decorative dividers and card edges (not controls, so 3:1 is not needed) */
-  --_theme---border--secondary: var(--neutral--neutral-lighter);
-  /* Strong outline for boxed callouts, such as "The most important step" */
-  --_theme---border--strong: var(--neutral--neutral-darkest);
+  color-scheme: light dark;
+
+  --_theme---background--primary: #fbf7f0;
+  --_theme---background--surface: #ffffff;
+  --_theme---text--primary: #1b1740;
+  --_theme---text--secondary: #4d4870;
+  --_theme---link--primary: #3a2fb8;
+  --_theme---link--hover: #2a2190;
+  --_theme---button--on-primary: #ffffff;
+  --_theme---background--tint: #ece9fb;
+  --_theme---background--warning: #fff1cc;
+  --_theme---border--warning: #8a5a00;
+  --_theme---border--primary: #6e6a8a;
+  --_theme---border--divider: #e3dccd;
+  --_theme---system--focus: #3a2fb8;
+
+  /* The ink panel: the hero, the closing panel and the footer. Same in both themes
+     except the panel fill. Sun yellow is for shapes, icon discs, the primary
+     button on a panel and focus rings on a panel. Never text on a light page. */
+  --_theme---background--panel: #1b1740;
+  --_theme---text--on-panel: #ffffff;
+  --_theme---accent--sun: #ffc94a;
+  --_theme---link--on-panel: #cfc9ff;
+  /* Ink text on a sun button (11:1) */
+  --_theme---text--on-sun: #1b1740;
+  /* Decorative edge lines on a panel (not controls, so 3:1 is not needed) */
+  --_theme---border--on-panel: color-mix(in srgb, var(--_theme---text--on-panel) 28%, transparent);
+
   /* Dimmed area behind the term dialog */
-  --_theme---background--overlay: color-mix(in srgb, var(--neutral--neutral-darkest) 60%, transparent);
-  --_theme---system--focus: var(--brand--blue);
+  --_theme---background--overlay: rgba(20, 16, 46, 0.65);
 
-  /* Dark footer. Text on it is white (text--alternate) or the lighter grey below,
-     both over 10:1 on the dark background. Dividers are decorative. */
-  --_theme---background--inverse: var(--neutral--neutral-darkest);
-  --_theme---text--inverse-secondary: var(--neutral--neutral-lighter);
-  --_theme---border--inverse: var(--neutral--neutral-dark);
-  --_theme---system--focus-inverse: var(--neutral--white);
+  /* Shadows: a card always keeps its 2px control border, so a shadow is never the only cue */
+  --_theme---shadow--card: 0 1px 2px rgba(27, 23, 64, 0.08), 0 8px 24px rgba(27, 23, 64, 0.08);
+  --_theme---shadow--card-hover: 0 2px 4px rgba(27, 23, 64, 0.1), 0 14px 32px rgba(27, 23, 64, 0.14);
 
-  /* Button Primary group. Values from the design canvas: a filled blue button
-     (Search), and the "Ask for help" pill, which swaps the two colours.
-     White on blue is 8.3:1. */
-  --_theme---button-primary--background: var(--brand--blue);
-  --_theme---button-primary--text: var(--neutral--white);
-  --_theme---button-primary--border: var(--brand--blue);
-
-  /* Button Secondary group: quieter actions, such as "Untick all steps" */
-  --_theme---button-secondary--background: var(--neutral--white);
-  --_theme---button-secondary--text: var(--neutral--neutral-darkest);
-  --_theme---button-secondary--border: var(--neutral--neutral);
+  /* Older names, kept so pages not yet refreshed still work. They point at the
+     new tokens. Remove them as each page moves over. */
+  --_theme---background--secondary: var(--_theme---background--tint);
+  --_theme---background--accent: var(--_theme---link--primary);
+  --_theme---text--alternate: var(--_theme---text--on-panel);
+  --_theme---border--accent: var(--_theme---link--primary);
+  --_theme---border--secondary: var(--_theme---border--divider);
+  --_theme---border--strong: var(--_theme---text--primary);
+  --_theme---background--inverse: var(--_theme---background--panel);
+  --_theme---text--inverse-secondary: var(--_theme---link--on-panel);
+  --_theme---border--inverse: var(--_theme---border--on-panel);
+  --_theme---system--focus-inverse: var(--_theme---accent--sun);
+  --_theme---button-primary--background: var(--_theme---link--primary);
+  --_theme---button-primary--text: var(--_theme---button--on-primary);
+  --_theme---button-primary--border: var(--_theme---link--primary);
+  --_theme---button-secondary--background: transparent;
+  --_theme---button-secondary--text: var(--_theme---link--primary);
+  --_theme---button-secondary--border: var(--_theme---border--primary);
 
   /* ------------------------------------------------------------------------
      Typography
      ------------------------------------------------------------------------ */
   --_typography---h1--h1-font-family: var(--font-family--literata);
-  --_typography---h1--h1-font-size: 2.25rem;
+  --_typography---h1--h1-font-size: 2.5rem;
   --_typography---h1--h1-line-height: var(--line-height--120);
   --_typography---h1--h1-font-weight: var(--font-weight--bold);
 
   --_typography---h2--h2-font-family: var(--font-family--literata);
-  --_typography---h2--h2-font-size: 1.75rem;
+  --_typography---h2--h2-font-size: 2rem;
   --_typography---h2--h2-line-height: var(--line-height--125);
   --_typography---h2--h2-font-weight: var(--font-weight--bold);
 
   --_typography---h3--h3-font-family: var(--font-family--literata);
-  --_typography---h3--h3-font-size: 1.375rem;
+  --_typography---h3--h3-font-size: 1.5rem;
   --_typography---h3--h3-line-height: var(--line-height--130);
   --_typography---h3--h3-font-weight: var(--font-weight--bold);
 
@@ -125,6 +129,16 @@
   --_typography---body--body-font-size: 1.125rem;
   --_typography---body--body-line-height: var(--line-height--150);
   --_typography---body--body-font-weight: var(--font-weight--regular);
+
+  /* Home page hero: 3.5rem, then 2.5rem below 600px (see .heading-style-display) */
+  --_typography---display--display-font-family: var(--font-family--literata);
+  --_typography---display--display-font-size: 3.5rem;
+  --_typography---display--display-line-height: var(--line-height--110);
+  --_typography---display--display-font-weight: var(--font-weight--bold);
+
+  /* The lead: one sentence under the page title */
+  --_typography---lead--lead-font-size: 1.375rem;
+  --_typography---lead--lead-line-height: var(--line-height--145);
 
   --_typography---font-size--small: 1rem;
   --_typography---font-weight--bold: var(--font-weight--bold);
@@ -138,63 +152,69 @@
   --_layout---spacing--small: 1.5rem;
   --_layout---spacing--medium: 2rem;
   --_layout---spacing--large: 3rem;
+  --_layout---spacing--xlarge: 4rem;
+  --_layout---spacing--xxlarge: 6rem;
 
-  /* Open in design.md. Values taken from the design canvas. */
+  /* Side padding is 1.5rem, or 2rem from 900px (set below) */
   /* 1.5rem, but never more than 7.5vw: with large text on a 320 px screen, side padding must not eat the line */
   --_layout---spacing--global-padding: min(var(--_layout---spacing--small), 7.5vw);
   --_layout---section-padding--small: var(--_layout---spacing--large);
-  --_layout---section-padding--medium: clamp(3rem, 1rem + 5vw, 4.5rem);
-  /* 8rem on wide screens, as on the canvas; eases down to 4rem on a phone */
-  --_layout---section-padding--large: clamp(4rem, 1rem + 9vw, 8rem);
-  /* Content widths, not counting the global padding on each side */
-  --_layout---container--small: 43rem;
+  --_layout---section-padding--medium: var(--_layout---spacing--xlarge);
+  --_layout---section-padding--large: var(--_layout---spacing--xxlarge);
+  /* Container: 72rem across, side padding included. Article column: 44rem. */
+  --_layout---container--small: 44rem;
   --_layout---container--medium: 56rem;
-  --_layout---container--large: 69rem;
+  --_layout---container--large: 72rem;
 
   /* ------------------------------------------------------------------------
      Sizes
      ------------------------------------------------------------------------ */
   --_sizes---tap-target--minimum: 2.75rem;
   --_sizes---focus--width: 3px;
-  --_sizes---focus--offset: 2px;
+  --_sizes---focus--offset: 3px;
   --_sizes---border-radius--small: 0.375rem;
-  --_sizes---border-radius--medium: 0.625rem;
+  --_sizes---border-radius--medium: 0.75rem;
+  --_sizes---border-radius--large: 1.5rem;
+  --_sizes---border-radius--xlarge: 2rem;
   --_sizes---border-radius--round: 999px;
   --_sizes---border-width--hairline: 1px;
   --_sizes---border-width--small: 2px;
   --_sizes---border-width--large: 4px;
   --_sizes---icon--small: 1.25rem;
   --_sizes---icon--medium: 1.75rem;
-  --_sizes---input--height: 3.25rem;
+  --_sizes---icon--disc: 4rem;
+  --_sizes---input--height: 3.5rem;
+  --_sizes---button--height: 3.5rem;
   --_sizes---text-block--max-width: 68ch;
 }
 
-/* Dark theme: follows the device setting only (no toggle, no class), so it
-   switches together with the logo's <picture>. Values are placeholders (Open). */
+@media (min-width: 900px) {
+  :root {
+    --_layout---spacing--global-padding: min(var(--_layout---spacing--medium), 7.5vw);
+  }
+}
+
+/* Dark theme: follows the device setting only. Never a class or a toggle,
+   because the logo switches by the same media query. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --_theme---background--primary: var(--dark--page);
-    --_theme---background--secondary: var(--dark--surface);
-    --_theme---background--accent: var(--dark--blue);
-    --_theme---text--primary: var(--dark--text);
-    --_theme---text--secondary: var(--dark--text-muted);
-    --_theme---link--primary: var(--dark--blue);
-    --_theme---border--primary: var(--dark--border);
-    --_theme---border--accent: var(--dark--blue);
-    --_theme---border--secondary: var(--dark--divider);
-    --_theme---border--strong: var(--dark--text);
-    --_theme---background--overlay: color-mix(in srgb, #000000 70%, transparent);
-    --_theme---system--focus: var(--dark--blue);
-
-    --_theme---background--inverse: var(--dark--footer);
-    --_theme---border--inverse: var(--dark--divider);
-
-    --_theme---button-primary--background: var(--dark--blue);
-    --_theme---button-primary--text: var(--dark--blue-ink);
-    --_theme---button-primary--border: var(--dark--blue);
-    --_theme---button-secondary--background: var(--dark--page);
-    --_theme---button-secondary--text: var(--dark--text);
-    --_theme---button-secondary--border: var(--dark--border);
+    --_theme---background--primary: #14102e;
+    --_theme---background--surface: #1f1a45;
+    --_theme---text--primary: #f4f1ff;
+    --_theme---text--secondary: #b8b3d9;
+    --_theme---link--primary: #b9b2ff;
+    --_theme---link--hover: #d4cfff;
+    --_theme---button--on-primary: #14102e;
+    --_theme---background--tint: #2a2460;
+    --_theme---background--warning: #3a2f0e;
+    --_theme---border--warning: #ffc94a;
+    --_theme---border--primary: #8e89b8;
+    --_theme---border--divider: #3a3470;
+    --_theme---system--focus: #ffc94a;
+    --_theme---background--panel: #26205c;
+    --_theme---background--overlay: rgba(0, 0, 0, 0.7);
+    --_theme---shadow--card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --_theme---shadow--card-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -266,11 +286,12 @@ p:last-child {
 a {
   color: var(--_theme---link--primary);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--_sizes---border-width--small);
   text-underline-offset: 0.15em;
 }
 
 a:hover {
+  color: var(--_theme---link--hover);
   text-decoration-thickness: var(--_sizes---border-width--small);
 }
 
@@ -299,10 +320,15 @@ input {
   color: inherit;
 }
 
-/* Focus ring: one rule for every interactive element */
+/* Focus ring: one rule for every interactive element. 3px wide with a 3px gap,
+   so it clears the edge of a pill button. On an ink panel it turns sun yellow. */
 :focus-visible {
   outline: var(--_sizes---focus--width) solid var(--_theme---system--focus);
   outline-offset: var(--_sizes---focus--offset);
+}
+
+.is-on-panel :focus-visible {
+  outline-color: var(--_theme---accent--sun);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -355,9 +381,13 @@ input {
   margin-right: auto;
 }
 
+/* The sections carry the side padding, so the content width is the container
+   width less the padding on both sides. */
 .container-small { max-width: var(--_layout---container--small); }
 .container-medium { max-width: var(--_layout---container--medium); }
-.container-large { max-width: var(--_layout---container--large); }
+.container-large {
+  max-width: calc(var(--_layout---container--large) - 2 * var(--_layout---spacing--global-padding));
+}
 
 /* --------------------------------------------------------------------------
    Typography utilities
@@ -387,6 +417,27 @@ input {
   font-size: var(--_typography---h2--h2-font-size);
   line-height: var(--_typography---h2--h2-line-height);
   font-weight: var(--_typography---h2--h2-font-weight);
+}
+
+/* The home page hero only */
+.heading-style-display {
+  font-family: var(--_typography---display--display-font-family);
+  font-size: var(--_typography---display--display-font-size);
+  line-height: var(--_typography---display--display-line-height);
+  font-weight: var(--_typography---display--display-font-weight);
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 599px) {
+  .heading-style-display {
+    font-size: 2.5rem;
+  }
+}
+
+/* The lead: used once, under the page title */
+.text-style-lead {
+  font-size: var(--_typography---lead--lead-font-size);
+  line-height: var(--_typography---lead--lead-line-height);
 }
 
 .heading-style-h3 {

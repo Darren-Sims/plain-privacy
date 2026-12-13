@@ -1,23 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import SearchForm from '../components/SearchForm.astro';
 import GluedTitle from '../components/GluedTitle.astro';
-import SituationIcon from '../components/SituationIcon.astro';
-import { groups, type GroupSlug } from '../data/groups';
+import AskForHelp from '../components/AskForHelp.astro';
+import { groups } from '../data/groups';
 import { siteName } from '../data/site';
 
-// Icon for each situation card (Lucide names).
-const icons = {
-  'something-new': 'smartphone',
-  'something-gone-wrong': 'triangle-alert',
-  'something-ending': 'archive',
-  everyday: 'sun',
-  family: 'users',
-} as const satisfies Record<GroupSlug, string>;
-
 // "Guides people start with": fixed order from the home page handoff (13 December 2026).
-// Route names are placeholders until the content collections are final.
 const guideOrder = [
   'selling-or-giving-away-an-old-device',
   'a-company-says-your-details-were-leaked',
@@ -32,47 +23,95 @@ const guides = guideOrder.map((id) => {
   if (!guide) throw new Error(`Home page guide not found: ${id}`);
   return guide;
 });
+
+const groupIcons = {
+  'something-new': 'smartphone',
+  'something-gone-wrong': 'triangle-alert',
+  'something-ending': 'archive',
+  everyday: 'sun',
+  family: 'users',
+} as const;
+
+// Only lines the build makes true. Each is a claim about this site and is
+// backed by the privacy page. "Updated regularly" is left out until there is
+// a real review schedule. "No outside trackers" is left out because the
+// optional Site Pulse analytics (docs/analytics.md) loads one outside script.
+const promises = ['No tracking cookies', 'No adverts'];
 ---
-<BaseLayout title={`${siteName}: free, plain-English privacy guides`} description="Free, plain-English guides to keeping your personal details safe, written for UK households.">
-  <section class="section_situations" aria-labelledby="situations-heading">
+<BaseLayout title={`${siteName}: free, plain-English privacy guides`} description="Free, plain-English guides to keeping your personal details safe, written for UK households." href="/src/plain-privacy-wordmark-light.svg">
+  <section class="section_hero section_home">
     <div class="container-large">
-      <!-- TODO: home page H1 text is an open item. Placeholder wording. -->
-      <div class="margin-bottom-large"><h1>Free, plain-English guides to keeping your personal details safe</h1></div>
-      <div class="margin-bottom-medium"><h2 id="situations-heading">What's happening</h2></div>
-      <ul class="situation-card_list">
-        {groups.map((group) => (
-          <li class={`situation-card_item${group.slug === 'family' ? ' is-wide' : ''}`}>
-            <a class="situation-card_component" href={`/groups/${group.slug}/`}>
-              <span class="situation-card_icon-circle"><SituationIcon name={icons[group.slug]} class="situation-card_icon" /></span>
-              <span class="situation-card_content">
-                <h2 class="situation-card_title">{group.label}</h2>
-                <span class="situation-card_text">{group.description}</span>
-              </span>
-              <SituationIcon name="arrow-right" class="situation-card_arrow" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="situations_search">
-        <SearchForm
-          id="home-search"
-          hint="For example, “selling my old iPad” or “my mum has died, what about her Facebook?”"
-          unavailable="Search is coming soon. For now, choose what is happening above."
-          showPrivacyNote
-        />
+      <div class="panel_component is-on-panel hero_panel">
+        <span class="panel_disc is-large" aria-hidden="true"></span>
+        <span class="panel_disc is-lilac" aria-hidden="true"></span>
+        <span class="panel_disc is-small" aria-hidden="true"></span>
+        <div class="hero_content">
+          <div class="margin-bottom-small"><h1 class="heading-style-display">Your privacy, one situation at&nbsp;a&nbsp;time<span class="panel_emphasis">.</span></h1></div>
+          <div class="margin-bottom-medium"><p class="text-style-lead">Plain-English guides to keeping your personal details&nbsp;safe.</p></div>
+          <div class="button_group">
+            <a class="button is-sun" href="#groups">Find your situation <Icon name="arrow" class="button_icon icon-1x1-small" /></a>
+            <a class="button is-on-panel-secondary" href="#guides">Browse all guides</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section_guides" aria-labelledby="guides-heading">
+  <section class="section_promises section_home" aria-label="What this site promises">
     <div class="container-large">
-      <div class="guides_inner">
-        <h2 class="guides_heading" id="guides-heading">Guides people start with</h2>
-        <ul class="guides_list">
+      <ul class="promises_list">
+        {promises.map((line) => (
+          <li class="promises_item"><Icon name="circle-check" class="promises_icon" />{line}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section_groups section_home" id="groups" aria-labelledby="groups-heading">
+    <div class="container-large">
+      <div class="margin-bottom-medium"><h2 id="groups-heading">What's happening</h2></div>
+      <ul class="group-card_list">
+        {groups.map((group) => (
+          <li class:list={['group-card_item', { 'is-wide': group.slug === 'family' }]}>
+            <div class="group-card_component">
+              <span class:list={['group-card_disc', { 'is-warning': group.slug === 'something-gone-wrong' }]}><Icon name={groupIcons[group.slug]} class="group-card_disc-icon" /></span>
+              <div>
+                <h3 class="group-card_heading"><a class="group-card_link" href={`/groups/${group.slug}/`}>{group.label}</a></h3>
+                <p class="group-card_text">{group.description}</p>
+              </div>
+              <span class="group-card_arrow"><Icon name="arrow" class="group-card_arrow-icon" /></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section_popular-guides section_home" id="guides" aria-labelledby="popular-heading">
+    <div class="container-large">
+      <div class="guides_layout">
+        <div>
+          <div class="margin-bottom-xxsmall"><h2 id="popular-heading">Guides people start&nbsp;with</h2></div>
+          <p class="text-color-secondary">Short, step-by-step guides. Each one says how long it takes.</p>
+        </div>
+        <ul class="guide-list">
           {guides.map((guide) => (
-            <li class="guides_item"><a class="guides_link" href={`/guides/${guide.id}/`}><GluedTitle text={guide.data.title} /></a></li>
+            <li class="guide-list_item"><a class="guide-list_link" href={`/guides/${guide.id}/`}><span><GluedTitle text={guide.data.title} /></span><Icon name="arrow" class="guide-list_icon" /></a></li>
           ))}
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_closing section_home" aria-labelledby="closing-heading">
+    <div class="container-large">
+      <div class="panel_component is-on-panel closing_panel">
+        <span class="panel_disc is-corner" aria-hidden="true"></span>
+        <div class="closing_content">
+          <div class="margin-bottom-xxsmall"><h2 id="closing-heading">Can't find your&nbsp;situation?</h2></div>
+          <div class="margin-bottom-medium"><p>Ask for help and describe what's&nbsp;happening.</p></div>
+          <AskForHelp variant="panel" />
+        </div>
       </div>
     </div>
   </section>

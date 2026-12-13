@@ -1,6 +1,7 @@
 ---
 /**
  * A short piece of practical advice. Body text size, one to three sentences.
+ * A callout with a lightbulb and the visible label "Tip".
  * Use standalone (default) for an <aside>, or inline for a <p> in the flow.
  */
 import Icon from './Icon.astro';
@@ -11,13 +12,13 @@ interface Props {
 const { inline = false } = Astro.props;
 ---
 {inline ? (
-  <p class="tip_component">
-    <Icon name="lightbulb" class="tip_icon icon-1x1-small" />
-    <span class="tip_text"><strong>Tip</strong> <slot /></span>
+  <p class="callout_component is-tip is-inline">
+    <span class="callout_label"><Icon name="lightbulb" class="callout_icon icon-1x1-small" />Tip</span>
+    <span class="callout_text"><slot /></span>
   </p>
 ) : (
-  <aside class="tip_component" aria-label="Tip">
-    <Icon name="lightbulb" class="tip_icon icon-1x1-small" />
-    <p class="tip_text"><strong>Tip</strong> <slot /></p>
+  <aside class="callout_component is-tip" aria-label="Tip">
+    <p class="callout_label"><Icon name="lightbulb" class="callout_icon icon-1x1-small" />Tip</p>
+    <p class="callout_text"><slot /></p>
   </aside>
 )}
