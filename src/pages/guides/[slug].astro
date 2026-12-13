@@ -25,14 +25,8 @@ const terms = await getEntries(data.wordsToKnow);
 const { Content } = await render(guide);
 const hasBody = Boolean(guide.body?.trim());
 
-// Keep the last word with the one before it, so a title never ends on a lone word.
-const titleWords = data.title.split(' ');
-// The last two words sit in a span that stops wrapping on wider screens only (see .title-tail in components.css).
-const titleLast = titleWords.length > 1 ? titleWords.pop() : undefined;
-const titlePrev = titleWords.length > 1 ? titleWords.pop() : undefined;
-const titleHead = titleWords.join(' ');
-
 const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+import GluedTitle from '../../components/GluedTitle.astro';
 ---
 <BaseLayout title={data.title} description={data.summary}>
   <div class="guide-layout">
@@ -46,7 +40,7 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
           { label: data.shortTitle ?? data.title },
         ]} />
       </div>
-      <div class="margin-bottom-xxsmall"><h1>{titleLast && titlePrev ? <>{titleHead} <span class="title-tail">{titlePrev} {titleLast}</span></> : data.title}</h1></div>
+      <div class="margin-bottom-xxsmall"><h1><GluedTitle text={data.title} /></h1></div>
       <div class="margin-bottom-xxsmall"><p>{data.summary}</p></div>
       <p class="guide-time margin-bottom-large"><Icon name="clock" class="guide-time_icon" /><span>{data.timeEstimate}</span></p>
       <Callout heading="The most important step" id="most-important-step" emphasis>

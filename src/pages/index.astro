@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SearchForm from '../components/SearchForm.astro';
+import GluedTitle from '../components/GluedTitle.astro';
 import SituationIcon from '../components/SituationIcon.astro';
 import { groups, type GroupSlug } from '../data/groups';
 import { siteName } from '../data/site';
@@ -69,7 +70,7 @@ const guides = guideOrder.map((id) => {
         <h2 class="guides_heading" id="guides-heading">Guides people start with</h2>
         <ul class="guides_list">
           {guides.map((guide) => (
-            <li class="guides_item"><a class="guides_link" href={`/guides/${guide.id}/`}>{guide.data.title}</a></li>
+            <li class="guides_item"><a class="guides_link" href={`/guides/${guide.id}/`}><GluedTitle text={guide.data.title} /></a></li>
           ))}
         </ul>
       </div>
