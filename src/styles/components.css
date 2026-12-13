@@ -625,6 +625,11 @@
   color: var(--_theme---link--primary);
 }
 
+h3.card_heading,
+h3.group-card_heading {
+  margin-bottom: var(--_layout---spacing--xtiny);
+}
+
 /* "Something's gone wrong": warning fill, warning border and a 2px border.
    Sun yellow is kept for the main calls to action. */
 .group-card_disc.is-warning {
@@ -639,7 +644,6 @@
 }
 
 .group-card_heading {
-  margin-bottom: var(--_layout---spacing--xxtiny);
   color: var(--_theme---link--primary);
 }
 
