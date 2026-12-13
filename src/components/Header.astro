@@ -1,6 +1,8 @@
 ---
 import { siteName } from '../data/site';
-import logo from '../plain-privacy-wordmark-light.svg';
+import logoLight from '../plain-privacy-wordmark-light.svg';
+import logoDark from '../plain-privacy-wordmark-dark.svg';
+import AskForHelp from './AskForHelp.astro';
 
 interface NavLink {
   href: string;
@@ -11,10 +13,9 @@ interface NavLink {
 
 const path = Astro.url.pathname;
 const links: NavLink[] = [
-  { href: '/#groups', label: 'Guides', prefixes: ['/groups/', '/guides/'] },
+  { href: '/#guides', label: 'Guides', prefixes: ['/groups/', '/guides/'] },
   { href: '/words-to-know/', label: 'Words to know' },
-  { href: '/where-to-get-help/', label: 'Where to get help' },
-  { href: '/how-we-check-our-guides/', label: 'How we check our guides' },
+  { href: '/how-we-check-our-guides/', label: 'About' },
 ];
 const isCurrent = (link: NavLink) =>
   path === link.href || (link.prefixes ?? []).some((prefix) => path.startsWith(prefix));
@@ -22,7 +23,12 @@ const isCurrent = (link: NavLink) =>
 <header class="nav_component">
   <div class="nav_container container-large">
     <a class="skip-link_component" href="#main">Skip to main content</a>
-    <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}><img class="nav_logo" src={logo.src} width={logo.width} height={logo.height} alt={siteName} /></a>
+    <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <picture>
+        <source srcset={logoDark.src} media="(prefers-color-scheme: dark)" />
+        <img class="nav_logo" src={logoLight.src} width={logoLight.width} height={logoLight.height} alt={siteName} />
+      </picture>
+    </a>
     <nav class="nav_menu" aria-label="Main">
       <ul class="nav_list">
         {links.map((link) => (
@@ -30,7 +36,21 @@ const isCurrent = (link: NavLink) =>
             <a class="nav_link" href={link.href} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a>
           </li>
         ))}
+        <li class="nav_help"><AskForHelp variant="secondary" compact /></li>
       </ul>
     </nav>
+    <!-- Under 900px the links sit behind this button. A <details> works without
+         JavaScript. Provisional: the menu content is not designed yet. -->
+    <details class="nav_disclosure">
+      <summary class="button is-secondary is-compact nav_disclosure-button"><span class="nav_menu-label">Menu</span></summary>
+      <nav class="nav_disclosure-menu" aria-label="Menu">
+        <ul class="nav_disclosure-list">
+          {links.map((link) => (
+            <li><a class="nav_disclosure-link" href={link.href} aria-current={isCurrent(link) ? 'page' : undefined}>{link.label}</a></li>
+          ))}
+          <li><a class="nav_disclosure-link" href="/where-to-get-help/">Ask for help</a></li>
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>

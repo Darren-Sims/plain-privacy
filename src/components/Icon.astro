@@ -1,19 +1,33 @@
 ---
 /**
- * Inline stroke icons. Always decorative: aria-hidden, so the text beside
- * the icon carries the meaning. Colour follows the text (currentColor).
+ * Inline Lucide icons (lucide.dev, ISC licence): stroke 2, round caps and joins.
+ * Always decorative: aria-hidden, so the text beside the icon carries the
+ * meaning. Colour follows the text (currentColor).
+ * Paths were checked against lucide-static 1.91.0 on 13 December 2026.
  */
 interface Props {
-  name: 'arrow' | 'arrow-up' | 'info' | 'close' | 'lightbulb' | 'clock';
+  name:
+    | 'arrow' | 'arrow-up' | 'info' | 'close' | 'lightbulb' | 'clock'
+    | 'smartphone' | 'triangle-alert' | 'archive' | 'sun' | 'users'
+    | 'circle-check' | 'flag' | 'book-open' | 'life-buoy';
   class?: string;
 }
 const { name, class: className } = Astro.props;
 ---
-<svg class={className} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={name === 'info' ? 2 : 2.5} stroke-linecap="round" stroke-linejoin="round">
-  {name === 'arrow' && <path d="M5 12h14M13 6l6 6-6 6" />}
-  {name === 'arrow-up' && <path d="M12 19V5M5 12l7-7 7 7" />}
-  {name === 'info' && <><circle cx="12" cy="12" r="10" /><path d="M12 11v6M12 7.5v.5" /></>}
-  {name === 'clock' && <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>}
-  {name === 'close' && <path d="M6 6l12 12M18 6L6 18" />}
-  {name === 'lightbulb' && <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z" /></>}
+<svg class={className} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {name === 'arrow' && <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>}
+  {name === 'arrow-up' && <><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></>}
+  {name === 'info' && <><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></>}
+  {name === 'close' && <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>}
+  {name === 'clock' && <><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>}
+  {name === 'lightbulb' && <><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></>}
+  {name === 'smartphone' && <><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></>}
+  {name === 'triangle-alert' && <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></>}
+  {name === 'archive' && <><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></>}
+  {name === 'sun' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></>}
+  {name === 'users' && <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></>}
+  {name === 'circle-check' && <><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></>}
+  {name === 'flag' && <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />}
+  {name === 'book-open' && <><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></>}
+  {name === 'life-buoy' && <><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 4.24 4.24" /><path d="m14.83 9.17 4.24-4.24" /><path d="m14.83 14.83 4.24 4.24" /><path d="m9.17 14.83-4.24 4.24" /><circle cx="12" cy="12" r="4" /></>}
 </svg>

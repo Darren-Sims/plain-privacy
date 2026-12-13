@@ -1,5 +1,14 @@
 ---
 import Icon from './Icon.astro';
-/** Open in design.md: where it leads. The outlines say the Where to get help page. */
+/**
+ * Open in design.md: where it leads. For now the Where to get help page.
+ * variant: primary (default, a guide's closing button), secondary (header),
+ * panel (sun yellow, on an ink panel).
+ */
+interface Props {
+  variant?: 'primary' | 'secondary' | 'panel';
+  compact?: boolean;
+}
+const { variant = 'primary', compact = false } = Astro.props;
 ---
-<a class="button is-help" href="/where-to-get-help/">Ask for help <Icon name="arrow" class="button_icon icon-1x1-small" /></a>
+<a class:list={['button', 'is-help', { 'is-secondary': variant === 'secondary', 'is-sun': variant === 'panel', 'is-compact': compact }]} href="/where-to-get-help/">Ask for help <Icon name="arrow" class="button_icon icon-1x1-small" /></a>

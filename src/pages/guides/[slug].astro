@@ -45,9 +45,14 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
         ]} />
       </div>
       <div class="margin-bottom-xxsmall"><h1>{titleTail ? <>{titleHead}&nbsp;{titleTail}</> : data.title}</h1></div>
-      <div class="margin-bottom-xxsmall"><p>{data.summary}</p></div>
-      <p class="guide-time margin-bottom-large"><Icon name="clock" class="guide-time_icon" /><span>{data.timeEstimate}</span></p>
-      <Callout heading="The most important step" id="most-important-step" emphasis>
+      <div class="margin-bottom-xxsmall"><p class="text-style-lead">{data.summary}</p></div>
+      <p class="guide-time"><Icon name="clock" class="guide-time_icon" /><span>{data.timeEstimate}</span></p>
+    </div>
+  </section>
+
+  <section class="section_important-step">
+    <div class="container-small">
+      <Callout heading="The most important step" id="most-important-step" variant="step">
         <p>{data.mostImportantStep}</p>
       </Callout>
     </div>
@@ -81,7 +86,7 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
   <section class="section_sources" aria-labelledby="sources-heading">
     <div class="container-small">
       <div class="sources_divider padding-top-large">
-        <div class="margin-bottom-xxsmall"><h2 id="sources-heading" class="heading-style-h3">Where these steps come from</h2></div>
+        <div class="margin-bottom-xxsmall"><h2 id="sources-heading" class="heading-style-h3">Where these steps come&nbsp;from</h2></div>
         <div class="margin-bottom-xxsmall">
           <ul class="bullet-list">
             {data.sources.map((source) => (
