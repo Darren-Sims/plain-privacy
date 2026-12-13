@@ -900,6 +900,21 @@
   padding-bottom: var(--_layout---section-padding--large);
 }
 
+/* Guide pages: one gap between sections. Each section after the header
+   drops its top padding, so the gap is the bottom padding of the section above. */
+.guide-page > section + section {
+  padding-top: 0;
+  padding-bottom: var(--_layout---section-padding--medium);
+}
+
+.guide-page > section:first-child {
+  padding-bottom: var(--_layout---section-padding--medium);
+}
+
+.guide-page > section:last-child {
+  padding-bottom: var(--_layout---section-padding--large);
+}
+
 .sources_divider {
   border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
 }
