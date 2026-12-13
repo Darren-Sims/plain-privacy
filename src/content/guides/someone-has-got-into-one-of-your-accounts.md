@@ -1,12 +1,12 @@
 ---
 # Steps checked against the NCSC's guidance on recovering a hacked account, and the Google, Apple, Microsoft, Meta and WhatsApp help pages, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: Someone has got into one of your accounts
+title: Someone has got into one of your accounts
 shortTitle: Someone has got into an account
 group: something-gone-wrong
-forWho: For anyone who has seen a login they don't recognise, or whose friends got odd messages from them.
+forWho: For anyone who has seen a login they don't recognise, or whose friends got odd messages from them.
 summary: If someone else has got into your account, act quickly. Change the password from a device you trust, sign out of everywhere else, and turn on 2-step sign-in.
 timeEstimate: About 45 minutes
-mostImportantStep: "Change the password from a device you trust, then sign out of every other device."
+mostImportantStep: "Change the password from a device you trust, then sign out of every other device."
 steps:
   - heading: Check what has changed
     items:
@@ -15,17 +15,17 @@ steps:
         note: Sign-ins from places or times you don't recognise are also a sign.
       - id: check-forwarding
         label: If the account is an email account, check its forwarding rules and filters for anything you didn't set up.
-        note: Criminals often set up forwarding so they receive a copy of your emails, which lets them reset your other passwords.
+        note: Criminals often set up forwarding so they receive a copy of your emails, which lets them reset your other passwords.
   - heading: Get back into the account
     items:
       - id: google-recovery
-        label: "Google: go to the account recovery page and answer the questions as best you can."
+        label: "Google: go to the account recovery page and answer the questions as best you can."
       - id: apple-recovery
         label: "Apple: change your password at account.apple.com. If someone has already changed it, reset it instead."
         note: If you can't reset it or sign in, go to iforgot.apple.com to start account recovery. This has a waiting period.
       - id: microsoft-recovery
         label: "Microsoft: run a full scan with your antivirus app, then sign in and change your password. If you can't sign in, reset it."
-        note: Microsoft's hacked account page has a sign-in helper that guides you to the right step.
+        note: Microsoft's hacked account page has a sign-in helper that guides you to the right step.
       - id: meta-recovery
         label: "Facebook or Instagram: visit the Help Centre for the app and follow the steps to secure your account."
         note: If the hacker changed your email address, Meta sends a message to the old address with a link that reverses the change.
@@ -42,7 +42,7 @@ steps:
         label: Turn on 2-step sign-in, starting with your email and bank accounts.
       - id: updates
         label: Update your devices and apps, and turn on automatic updates.
-  - heading: Tell people and check your money
+  - heading: Tell people and check your money
     items:
       - id: notify-contacts
         label: Tell your friends, family and followers that the account was hacked. Ask them to treat recent messages from it with suspicion.
@@ -64,7 +64,7 @@ sources:
     url: "https://support.apple.com/102560"
   - title: "Microsoft: How to recover a hacked or compromised Microsoft account"
     url: "https://support.microsoft.com/en-gb/help/10494"
-  - title: "Meta: If your account was hacked or someone is using it without your permission"
+  - title: "Meta: If your account was hacked or someone is using it without your permission"
     url: "https://www.meta.com/en-gb/help/policies/539039418231124/"
   - title: "WhatsApp: How to recover a compromised account"
     url: "https://faq.whatsapp.com/1131652977717250/?locale=en_US"

@@ -1,7 +1,7 @@
 ---
 title: Subject access request
-meaning: A request to a company or organisation for a copy of the personal information it holds about you, and details of how it uses that information.
-example: Emailing a shop to ask for a copy of everything it holds about your account.
+meaning: A request to a company or organisation for a copy of the personal information it holds about you, and how it uses that information.
+example: Emailing a shop to ask for a copy of everything it holds about you.
 otherNames:
   - SAR
   - right of access

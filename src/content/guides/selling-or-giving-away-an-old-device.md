@@ -1,13 +1,13 @@
 ---
 # Steps and sources checked against the official pages on 10 December 2026.
 # lastChecked is left out until the owner has read these steps against the sources.
-title: Selling or giving away an old phone or computer
+title: Selling or giving away an old phone or computer
 shortTitle: Selling an old device
 group: something-ending
-forWho: For anyone selling, giving away or recycling an old phone, tablet or computer.
+forWho: For anyone selling, giving away or recycling an old phone, tablet or computer.
 summary: Before you sell, give away or recycle an old device, sign out of your accounts and erase it. Follow only the section for your device.
 timeEstimate: About 40 minutes
-mostImportantStep: "On an iPhone, iPad or Mac, sign out of your Apple Account before you erase it. A device still linked to your account can be locked for the next owner."
+mostImportantStep: "On an iPhone, iPad or Mac, sign out of your Apple Account before you erase it. A device still linked to your account can be locked for the next owner."
 steps:
   - heading: Before you erase anything
     items:
@@ -15,13 +15,13 @@ steps:
         label: Back up the photos, messages and files you want to keep.
         note: Erasing removes messages, contacts, photos, browsing history, Wi-Fi codes, passwords and apps.
       - id: list-accounts
-        label: Write down the accounts you use on the device, with their logins and passwords.
+        label: Write down the accounts you use on the device, with their logins and passwords.
       - id: check-codes
         label: Check that any codes you get by text still reach you on another device.
       - id: check-smart-devices
         label: If you use the device to control smart devices, such as cameras or thermostats, check you can manage them from another device.
       - id: network-provider
-        label: If your phone has a SIM card, ask your network provider how to transfer the service to the new owner.
+        label: If your phone has a SIM card, ask your network provider how to transfer the service to the new owner.
   - heading: iPhone or iPad
     items:
       - id: apple-transfer
@@ -31,12 +31,12 @@ steps:
       - id: apple-watch
         label: If an Apple Watch is paired with the iPhone, unpair it.
       - id: apple-applecare
-        label: If you have an AppleCare plan, cancel it or transfer it to the new owner.
+        label: If you have an AppleCare plan, cancel it or transfer it to the new owner.
       - id: apple-signout-ios26
         label: "On iOS 26 or later, open Settings, tap your name, scroll down, tap Sign Out, then choose Erase this device."
         note: Deleting items by hand removes them from iCloud and from all your devices, so don't delete things to tidy up first.
       - id: apple-signout-older
-        label: "On iOS 18 or earlier, open Settings, tap your name, scroll down, tap Sign Out, and enter your Apple Account password."
+        label: "On iOS 18 or earlier, open Settings, tap your name, scroll down, tap Sign Out, and enter your Apple Account password."
       - id: apple-imessage
         label: If you are switching to a non-Apple phone, deregister iMessage.
       - id: apple-erase
@@ -49,7 +49,7 @@ steps:
   - heading: Android phone or tablet
     items:
       - id: android-backup
-        label: Back up your data to your Google Account.
+        label: Back up your data to your Google Account.
       - id: android-password
         label: Make sure you know your Google Account username and password.
       - id: android-charge
@@ -89,7 +89,7 @@ sources:
   - title: "Google: Reset your Android device to factory settings"
     url: "https://support.google.com/android/answer/6088915?hl=en-GB"
   - title: "Microsoft: Recovery options in Windows"
-  - title: "National Cyber Security Centre: Buying, selling and donating second-hand devices"
+  - title: "National Cyber Security Centre: Buying, selling and donating second-hand devices"
     url: "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
 phrasings:
   - wipe my phone

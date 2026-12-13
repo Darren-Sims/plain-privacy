@@ -20,10 +20,10 @@ import { groups } from '../data/groups';
   <section class="section_find-another-way" aria-labelledby="browse-heading">
     <div class="container-small">
       <div class="sources_divider padding-top-large">
-        <div class="margin-bottom-xxsmall"><h2 id="browse-heading">Find a guide another way</h2></div>
+        <div class="margin-bottom-xxsmall"><h2 id="browse-heading">Find a guide another way</h2></div>
         <div class="find-another-way_layout">
           <div class="find-another-way_column">
-            <p class="text-weight-bold">Browse the guides by what's happening</p>
+            <p class="text-weight-bold">Browse guides by what's happening</p>
             <ul class="link-list">
               {groups.map((g) => <li><a href={`/groups/${g.slug}/`}>{g.label}</a></li>)}
             </ul>

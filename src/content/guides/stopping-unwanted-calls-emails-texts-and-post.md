@@ -1,21 +1,21 @@
 ---
 # Steps checked against the ICO's guidance on nuisance calls, the Telephone Preference Service and Mailing Preference Service websites, and Royal Mail's help page on opting out of advertising mail, and the ICO's guidance on direct marketing by email and text, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources. lastChecked is left out until the owner has read these steps against the sources.
-title: Stopping unwanted calls, emails, texts and post
+title: Stopping unwanted calls, emails, texts and post
 shortTitle: Stopping unwanted contact
 group: something-gone-wrong
 forWho: For anyone fed up with sales calls, marketing emails, junk mail or texts from companies they don't remember giving their details to.
 summary: Register your numbers with the Telephone Preference Service, which is free. Then tell companies you know to stop marketing to you, and report the calls you can't stop.
 timeEstimate: About 30 minutes
-mostImportantStep: "Register your landline and mobile with the Telephone Preference Service. It's free."
+mostImportantStep: "Register your landline and mobile with the Telephone Preference Service. It's free."
 steps:
   - heading: Stop sales calls
     items:
       - id: register-tps
         label: Register your landline and mobile with the Telephone Preference Service. It's free.
-        note: You can also register by text. Send TPS and your email address to 85095 from your mobile. There is no charge.
+        note: You can also register by text. Send TPS and your email address to 85095 from your mobile. There is no charge.
       - id: old-consent
         label: If you agreed to marketing calls before you registered, contact that company directly and tell it to stop.
-        note: The Telephone Preference Service does not stop calls from a company you agreed to hear from before you registered.
+        note: The Telephone Preference Service does not stop calls from a company you agreed to hear from before you registered.
       - id: report-calls
         label: Report scam calls to Report Fraud, and silent or abandoned calls to Ofcom.
         note: The ICO handles predatory and other nuisance marketing calls.
@@ -29,10 +29,10 @@ steps:
         note: Royal Mail says it will act within six weeks. The opt-out lasts two years, then you need to send a new form. You can't set it up over the phone.
       - id: your-choice
         label: To reduce unaddressed mail from other distributors, register with the Your Choice scheme run by the Data & Marketing Association.
-        note: Your Choice doesn't stop unaddressed mail delivered by your postperson.
+        note: Your Choice doesn't stop unaddressed mail delivered by your postperson.
       - id: charity-appeals
         label: To stop charity emails, calls, addressed post or texts, register with the Fundraising Preference Service.
-        note: You can choose which charities to stop.
+        note: You can choose which charities to stop.
   - heading: Stop marketing from companies you know
     items:
       - id: stop-texts
@@ -42,8 +42,8 @@ steps:
         label: Use the unsubscribe link at the bottom of a marketing email from a company you know.
         note: Companies must include a clear way to unsubscribe in each message. They shouldn't ask you to create an account or log in to do it.
       - id: ask-company
-        label: Tell a company directly that you don't want it to use your details for marketing.
-tip: If you agreed to a company calling you before you registered, the Telephone Preference Service won't stop those calls. You have to tell the company yourself.
+        label: Tell a company directly that you don't want it to use your details for marketing.
+tip: If you agreed to a company calling you before you registered, the Telephone Preference Service won't stop those calls. You have to tell the company yourself.
 wordsToKnow:
   - marketing-consent
   - telephone-preference-service
