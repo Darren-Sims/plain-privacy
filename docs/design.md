@@ -1,8 +1,12 @@
 # Design guide: Plain Privacy
 
-Version 0.8, 11 December 2026. Working draft.
+Version 0.9, 13 December 2026. Working draft.
 
 This guide sets the visual and interaction rules for Plain Privacy, the situation-based privacy resource. It covers the name and logo, typography, colour, spacing, components and privacy rules. Class names and CSS variables follow the Client-First V3 conventions by Finsweet. Anything marked **Open** has not been decided yet.
+
+## What changed in version 0.9
+
+- Added a Print section: print styles, A4 paper, what to hide, how external links show their addresses, page-break rules and text sizes for print. Print behaviour is a design rule only; the print styles are not yet built.
 
 ## What changed in version 0.8
 
@@ -389,6 +393,26 @@ The step-by-step list on situation pages. Rules follow Nielsen Norman Group chec
 - Labels are worded positively. No double negatives.
 - No box is ticked when the page loads.
 - If ticks are saved between visits, store them in the reader's browser only (`localStorage`). Never send them to a server. Say so in a line under the list.
+
+## Print
+
+Readers often print a situation page to take to a phone, a bank or a meeting. Printed pages must read well without any action from the reader.
+
+- Put all print styles in one `@media print` block in the global stylesheet. Do not add print classes to the markup.
+- Use A4 with a 2 cm margin: `@page { size: A4; margin: 2cm; }`.
+- Print on white only. Remove background colours and images. Set text to `--_theme---text--primary`.
+- Print the light wordmark (`brand/plain-privacy-wordmark-light.svg`) in its normal colours. Never print the dark version.
+- Hide the site header and navigation, the footer, skip links and the term definition dialog. Keep the page title and all content.
+- A term prints as its plain word. Do not print the term button's styling.
+- Show the full address of each external link after its text, in the form `link text (https://example.com)`. Do not add addresses to links within the site or to anchor links.
+- Checklists keep their square boxes, so the list can be used on paper. Boxes print as ticked or empty, as the reader left them.
+- Tips and tags keep their borders and text labels. Do not rely on background colour to show them.
+- Keep each heading with the text after it: `break-after: avoid`.
+- Keep each tip, checklist item and term definition on one page: `break-inside: avoid`.
+- Set `orphans` and `widows` to 2 on paragraphs.
+- Body text prints at 11 pt or larger, with a line height of at least 1.4.
+- No animation or transition runs in print.
+- **Open:** whether the printed page should carry the date and page address. Browsers add these in their header and footer by default, and the reader can switch them off.
 
 ## Hosting and source code
 
