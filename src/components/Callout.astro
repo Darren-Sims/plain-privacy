@@ -4,11 +4,13 @@ interface Props {
   heading: string;
   id: string;
   level?: 2 | 3;
+  /** The key message on a guide page: a heavier accent border on the pale blue ground. */
+  emphasis?: boolean;
 }
-const { heading, id, level = 2 } = Astro.props;
+const { heading, id, level = 2, emphasis = false } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3';
 ---
-<section class="callout_component" aria-labelledby={id}>
+<section class:list={['callout_component', { 'is-emphasis': emphasis }]} aria-labelledby={id}>
   <Heading class="callout_heading heading-style-h3" id={id}>{heading}</Heading>
   <div class="callout_text"><slot /></div>
 </section>
