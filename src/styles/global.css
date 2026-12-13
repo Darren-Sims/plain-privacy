@@ -287,7 +287,8 @@ a {
   color: var(--_theme---link--primary);
   text-decoration: underline;
   text-decoration-thickness: var(--_sizes---border-width--small);
-  text-underline-offset: 0.15em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.25em;
 }
 
 a:hover {
