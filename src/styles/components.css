@@ -871,7 +871,6 @@
 .section_groups,
 .section_popular-guides {
   padding-top: var(--_layout---section-padding--large);
-  padding-bottom: var(--_layout---section-padding--large);
 }
 
 .section_about-guides {
@@ -899,25 +898,26 @@
 .section_find-another-way,
 .section_search-results {
   padding-top: var(--_layout---section-padding--large);
-  padding-bottom: var(--_layout---section-padding--large);
 }
 
-.section_sources {
-  padding-bottom: var(--_layout---section-padding--large);
+/* Spacing between sections, on every page.
+   Each section sets its bottom padding. The section below drops its top
+   padding, so there is one gap between sections, not two. The two bands
+   (home header and about the guides) keep their own padding. */
+:is(main, .guide-page) > section {
+  padding-bottom: var(--_layout---section-padding--small);
 }
 
-/* Guide pages: one gap between sections. Each section after the header
-   drops its top padding, so the gap is the bottom padding of the section above. */
-.guide-page > section + section {
+:is(main, .guide-page) > section + section:not(.section_about-guides) {
   padding-top: 0;
-  padding-bottom: var(--_layout---section-padding--medium);
 }
 
-.guide-page > section:first-child {
-  padding-bottom: var(--_layout---section-padding--medium);
+:is(main, .guide-page) > section.section_home-header + section {
+  padding-top: var(--_layout---section-padding--small);
 }
 
-.guide-page > section:last-child {
+:is(main, .guide-page) > section.section_home-header,
+:is(main, .guide-page) > section.section_about-guides {
   padding-bottom: var(--_layout---section-padding--large);
 }
 
@@ -1016,7 +1016,6 @@
 /* Group pages: guides, with a second column above 900 px */
 .section_group-guides {
   padding-top: var(--_layout---section-padding--medium);
-  padding-bottom: var(--_layout---section-padding--large);
 }
 
 .group-guides_layout {
