@@ -10,6 +10,7 @@ import Tip from '../../components/Tip.astro';
 import TermButton from '../../components/TermButton.astro';
 import TermDialog from '../../components/TermDialog.astro';
 import TermDialogScript from '../../components/TermDialogScript.astro';
+import GluedTitle from '../../components/GluedTitle.astro';
 import Todo from '../../components/Todo.astro';
 import { getGroup } from '../../data/groups';
 
@@ -25,11 +26,6 @@ const terms = await getEntries(data.wordsToKnow);
 const { Content } = await render(guide);
 const hasBody = Boolean(guide.body?.trim());
 
-// Keep the last word with the one before it, so a title never ends on a lone word.
-const titleWords = data.title.split(' ');
-const titleTail = titleWords.length > 1 ? titleWords.pop() : undefined;
-const titleHead = titleWords.join(' ');
-
 const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <BaseLayout title={data.title} description={data.summary}>
@@ -44,7 +40,7 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
           { label: data.shortTitle ?? data.title },
         ]} />
       </div>
-      <div class="margin-bottom-xxsmall"><h1>{titleTail ? <>{titleHead}&nbsp;{titleTail}</> : data.title}</h1></div>
+      <div class="margin-bottom-xxsmall"><h1><GluedTitle text={data.title} /></h1></div>
       <div class="margin-bottom-xxsmall"><p class="text-style-lead">{data.summary}</p></div>
       <p class="guide-time"><Icon name="clock" class="guide-time_icon" /><span>{data.timeEstimate}</span></p>
     </div>

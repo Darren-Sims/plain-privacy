@@ -1,0 +1,14 @@
+---
+/**
+ * Prints a title with its last two words kept together on wider screens
+ * (.title-tail in components.css), so it never ends on a lone word.
+ * On narrow screens the words may wrap, so nothing overflows.
+ */
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(' ');
+const tail = words.length > 2 ? words.splice(-2).join(' ') : undefined;
+const head = words.join(' ');
+---
+{tail ? <>{head} <span class="title-tail">{tail}</span></> : Astro.props.text}

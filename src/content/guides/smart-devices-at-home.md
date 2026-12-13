@@ -1,6 +1,6 @@
 ---
 # Alexa, Google, LG, Roku, Sony, NCSC and Fire TV steps checked against official pages, and camera steps against the ICO's guidance, on 12 December 2026. Samsung's UK menu steps are not on its UK site; see the reader note in the body.
-title: Smart devices at home
+title: Smart devices at home
 shortTitle: Smart devices at home
 group: something-new
 forWho: For households setting up a smart speaker, video doorbell, camera, smart TV, plug, thermostat or anything else that connects to the internet.

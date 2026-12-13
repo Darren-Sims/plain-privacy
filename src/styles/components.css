@@ -228,7 +228,7 @@
 
 .footer_nav {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--_layout---spacing--medium);
   padding-top: var(--_layout---spacing--medium);
   border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--inverse);
@@ -255,6 +255,7 @@
    same padding above and below, so the list keeps an even rhythm. */
 .footer_link {
   display: inline-block;
+  overflow-wrap: anywhere;
   padding: calc((var(--_sizes---tap-target--minimum) - 1em * var(--line-height--150)) / 2) 0;
 }
 
@@ -475,7 +476,9 @@
 }
 
 .callout_text {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .callout_component.is-step {
@@ -525,6 +528,7 @@
 .group-card_list,
 .card_stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--_layout---spacing--small);
   margin: 0;
   padding: 0;
@@ -1264,17 +1268,6 @@ main > section.section_closing {
   height: 1.5rem;
 }
 
-.section_about-guides {
-  padding-top: var(--_layout---section-padding--medium);
-  padding-bottom: var(--_layout---section-padding--medium);
-  margin-top: var(--_layout---section-padding--medium);
-  background-color: var(--_theme---background--tint);
-}
-
-.home-header_content {
-  max-width: 44rem;
-}
-
 /* Inner pages: the header block at the top of the page */
 .section_page-header,
 .section_situation-header {
@@ -1298,18 +1291,13 @@ main > section.section_closing {
 
 /* Spacing between sections, on every page.
    Each section sets its bottom padding. The section below drops its top
-   padding, so there is one gap between sections, not two. The about band on
-   the home page keeps its own padding. */
+   padding, so there is one gap between sections, not two. */
 :is(main, .guide-page) > section {
   padding-bottom: var(--_layout---section-padding--small);
 }
 
-:is(main, .guide-page) > section + section:not(.section_about-guides) {
+:is(main, .guide-page) > section + section {
   padding-top: 0;
-}
-
-:is(main, .guide-page) > section.section_about-guides {
-  padding-bottom: var(--_layout---section-padding--medium);
 }
 
 .sources_divider {
@@ -1461,11 +1449,24 @@ main > section.section_closing {
 }
 
 .find-another-way_column {
-  flex: 1 1 18rem;
+  flex: 1 1 min(100%, 18rem);
 }
 
 /* Avoid a single word on the last line of short blocks */
 .group-card_text,
 .guide-aside_helper {
   text-wrap: pretty;
+}
+
+/* Search under the situation cards on the home page */
+.situations_search {
+  margin-top: var(--_layout---spacing--large);
+}
+
+/* Last two words of a guide title stay together, so a title never ends on a lone word.
+   Only where there is room: on a narrow screen the words may wrap. */
+@media (min-width: 40rem) {
+  .title-tail {
+    white-space: nowrap;
+  }
 }

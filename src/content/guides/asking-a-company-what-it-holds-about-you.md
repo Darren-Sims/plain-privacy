@@ -1,6 +1,6 @@
 ---
 # Steps checked against the ICO's guidance on the right of access and on personal data, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: Asking a company what it holds about you
+title: Asking a company what it holds about you
 shortTitle: Asking what a company holds
 group: everyday
 forWho: For anyone who wants to see what a company knows about them.

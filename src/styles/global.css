@@ -156,7 +156,8 @@
   --_layout---spacing--xxlarge: 6rem;
 
   /* Side padding is 1.5rem, or 2rem from 900px (set below) */
-  --_layout---spacing--global-padding: var(--_layout---spacing--small);
+  /* 1.5rem, but never more than 7.5vw: with large text on a 320 px screen, side padding must not eat the line */
+  --_layout---spacing--global-padding: min(var(--_layout---spacing--small), 7.5vw);
   --_layout---section-padding--small: var(--_layout---spacing--large);
   --_layout---section-padding--medium: var(--_layout---spacing--xlarge);
   --_layout---section-padding--large: var(--_layout---spacing--xxlarge);
@@ -189,7 +190,7 @@
 
 @media (min-width: 900px) {
   :root {
-    --_layout---spacing--global-padding: var(--_layout---spacing--medium);
+    --_layout---spacing--global-padding: min(var(--_layout---spacing--medium), 7.5vw);
   }
 }
 
@@ -594,3 +595,9 @@ input {
 .gap-small { gap: var(--_layout---spacing--small); }
 .gap-medium { gap: var(--_layout---spacing--medium); }
 .gap-large { gap: var(--_layout---spacing--large); }
+
+/* Long words and addresses wrap instead of pushing the page sideways
+   (WCAG 1.4.4, 1.4.10 and 1.4.12). */
+li, label, dt, dd, a, strong, em, span {
+  overflow-wrap: anywhere;
+}
