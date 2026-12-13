@@ -381,6 +381,12 @@
   margin-bottom: var(--_layout---spacing--xtiny);
 }
 
+/* The key message on a guide page: heavier accent border, pale blue ground */
+.callout_component.is-emphasis {
+  border: 2px solid var(--_theme---border--accent);
+  background-color: var(--_theme---background--secondary);
+}
+
 /* --------------------------------------------------------------------------
    Visible TODO notes (remove before launch)
    -------------------------------------------------------------------------- */
@@ -917,6 +923,90 @@
 
 .sources_divider {
   border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+/* Guide pages: the article, with a sticky "Words to know" aside beside it.
+   Do not add overflow to .guide-layout: it stops the aside sticking. */
+.guide-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--_layout---spacing--global-padding);
+}
+
+.guide-layout > .guide-page {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+.guide-layout .container-small {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.guide-time {
+  display: flex;
+  align-items: center;
+  gap: var(--_layout---spacing--xxtiny);
+  color: var(--_theme---text--secondary);
+  font-size: 1rem;
+}
+
+.guide-time_icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.guide-aside {
+  flex: 0 0 300px;
+  position: sticky;
+  top: 32px;
+  align-self: flex-start;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  margin-top: 340px;
+  padding: var(--_layout---spacing--small);
+  box-sizing: border-box;
+  border-left: 4px solid var(--_theme---border--accent);
+  border-radius: 0 var(--_sizes---border-radius--medium) var(--_sizes---border-radius--medium) 0;
+  background-color: var(--_theme---background--secondary);
+}
+
+.guide-aside_heading {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.guide-aside_helper {
+  margin-top: var(--_layout---spacing--xxtiny);
+  color: var(--_theme---text--secondary);
+  font-size: 1rem;
+}
+
+.guide-aside_list {
+  margin-top: var(--_layout---spacing--xxsmall);
+  gap: var(--_layout---spacing--xxsmall);
+}
+
+.guide-aside_all {
+  margin-top: var(--_layout---spacing--xxsmall);
+  font-size: 1rem;
+}
+
+/* Below this width the article's 560 px minimum no longer fits beside the aside,
+   so the aside drops under the article at full width. */
+@media (max-width: 963px) {
+  .guide-aside {
+    flex: 1 1 100%;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-top: 0;
+  }
 }
 
 .section_letter {
