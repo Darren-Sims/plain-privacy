@@ -1,6 +1,7 @@
 ---
 import { siteName } from '../data/site';
 import logo from '../plain-privacy-wordmark-light.svg';
+import logoDark from '../plain-privacy-wordmark-dark.svg';
 
 interface NavLink {
   href: string;
@@ -22,7 +23,7 @@ const isCurrent = (link: NavLink) =>
 <header class="nav_component">
   <div class="nav_container container-large">
     <a class="skip-link_component" href="#main">Skip to main content</a>
-    <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}><img class="nav_logo" src={logo.src} width={logo.width} height={logo.height} alt={siteName} /></a>
+    <a class="nav_brand" href="/" aria-current={path === '/' ? 'page' : undefined}><picture><source srcset={logoDark.src} media="(prefers-color-scheme: dark)" /><img class="nav_logo" src={logo.src} width={logo.width} height={logo.height} alt={siteName} /></picture></a>
     <nav class="nav_menu" aria-label="Main">
       <ul class="nav_list">
         {links.map((link) => (

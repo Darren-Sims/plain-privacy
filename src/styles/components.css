@@ -1137,3 +1137,7 @@
   padding: var(--_layout---spacing--xxsmall) 0;
   font-size: 1.25rem;
 }
+
+.situations_search {
+  margin-top: var(--_layout---spacing--large);
+}

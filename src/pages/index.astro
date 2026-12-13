@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
 import SituationIcon from '../components/SituationIcon.astro';
 import { groups, type GroupSlug } from '../data/groups';
 import { siteName } from '../data/site';
@@ -34,8 +35,8 @@ const guides = guideOrder.map((id) => {
 <BaseLayout title={`${siteName}: free, plain-English privacy guides`} description="Free, plain-English guides to keeping your personal details safe, written for UK households.">
   <section class="section_situations" aria-labelledby="situations-heading">
     <div class="container-large">
-      <!-- TODO: home page H1 is an open item. Placeholder, hidden on screen (the mockup has none). -->
-      <h1 class="screen-reader-only">Free, plain-English guides to keeping your personal details safe</h1>
+      <!-- TODO: home page H1 text is an open item. Placeholder wording. -->
+      <div class="margin-bottom-large"><h1>Free, plain-English guides to keeping your personal details safe</h1></div>
       <div class="margin-bottom-medium"><h2 id="situations-heading">What's happening</h2></div>
       <ul class="situation-card_list">
         {groups.map((group) => (
@@ -51,6 +52,14 @@ const guides = guideOrder.map((id) => {
           </li>
         ))}
       </ul>
+      <div class="situations_search">
+        <SearchForm
+          id="home-search"
+          hint="For example, “selling my old iPad” or “my mum has died, what about her Facebook?”"
+          unavailable="Search is coming soon. For now, choose what is happening above."
+          showPrivacyNote
+        />
+      </div>
     </div>
   </section>
 
