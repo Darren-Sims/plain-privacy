@@ -74,7 +74,8 @@
 
 .nav_list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two columns on a phone, one when large text leaves no room for two */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: var(--_layout---spacing--xtiny);
   margin: 0;
   padding: 0;
@@ -96,6 +97,7 @@
   border-radius: var(--_sizes---border-radius--small);
   color: var(--_theme---text--primary);
   line-height: var(--line-height--125);
+  overflow-wrap: anywhere;
   text-align: center;
   text-decoration: none;
 }
@@ -194,7 +196,7 @@
 
 .footer_nav {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--_layout---spacing--medium);
   padding-top: var(--_layout---spacing--medium);
   border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--inverse);
@@ -221,6 +223,7 @@
    same padding above and below, so the list keeps an even rhythm. */
 .footer_link {
   display: inline-block;
+  overflow-wrap: anywhere;
   padding: calc((var(--_sizes---tap-target--minimum) - 1em * var(--line-height--150)) / 2) 0;
 }
 
@@ -1136,6 +1139,7 @@
   min-height: var(--_sizes---tap-target--minimum);
   padding: var(--_layout---spacing--xxsmall) 0;
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 
 .situations_search {
