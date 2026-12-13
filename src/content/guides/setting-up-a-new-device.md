@@ -1,6 +1,6 @@
 ---
 # Steps checked against the full setup pages of Apple, Google and Microsoft on 12 December 2026.
-title: Setting up a new phone, tablet or computer
+title: Setting up a new phone, tablet or computer
 shortTitle: Setting up a new device
 group: something-new
 forWho: For anyone with a new phone, tablet or computer, especially if it's their first.
@@ -14,8 +14,8 @@ steps:
       - id: gather-accounts
         label: Find the username and password for your Apple Account, Google Account or Microsoft account.
       - id: check-recovery
-        label: Check you can still reach the phone number and email address linked to that account.
-        note: These are your recovery contacts. You need them if you forget your password.
+        label: Check you can still reach the phone number and email address linked to that account.
+        note: These are your recovery contacts. You need them if you forget your password.
   - heading: iPhone or iPad
     items:
       - id: apple-face-id
@@ -42,7 +42,7 @@ steps:
         note: Use a PIN, pattern or password, not a swipe or Smart Lock, to protect your backed-up data. A PIN of six or more digits is recommended.
       - id: android-account-recovery
         label: Set up account recovery. Open Settings, tap your Google profile photo, tap Manage your Google Account, tap Security, then tap Recovery phone number.
-        note: If you forget your password, your recovery options help you get back into your account.
+        note: If you forget your password, your recovery options help you get back into your account.
       - id: android-restore
         label: If you want your old things, restore your previous backup from your Google Account.
         note: The fastest way to move apps, messages, call history and settings is to back up the old phone first.
@@ -50,18 +50,18 @@ steps:
     items:
       - id: windows-pin
         label: Set up a PIN for signing in. If setup doesn't ask for one, go to Settings, then Accounts, then Sign-in options, and select PIN (Windows Hello), then Set up.
-        note: If you forget a Microsoft account PIN, select I forgot my PIN on the sign-in screen.
+        note: If you forget a Microsoft account PIN, select I forgot my PIN on the sign-in screen.
       - id: windows-hello
         label: Turn on Windows Hello with your face or fingerprint, if your PC has the right hardware.
-        note: Set it up in the same Sign-in options screen.
-  - heading: Privacy and updates, on any device
+        note: Set it up in the same Sign-in options screen.
+  - heading: Privacy and updates, on any device
     items:
       - id: privacy-questions
         label: Read each privacy question during setup and choose the answer that shares less.
         note: Some screens ask whether to share data with the maker or with app developers. You can change most of these later in Settings.
       - id: updates-on
         label: Leave software updates switched on.
-tip: Write your screen lock on paper and keep it somewhere safe, away from the device. If you forget it, you may be locked out.
+tip: Write your screen lock on paper and keep it somewhere safe, away from the device. If you forget it, you may be locked out.
 wordsToKnow:
   - screen-lock
   - analytics
@@ -79,7 +79,7 @@ sources:
     url: "https://support.google.com/android/answer/12760783?hl=en-GB"
   - title: "Microsoft: Configure Windows Hello"
     url: "https://support.microsoft.com/help/4463210"
-  - title: "Microsoft: Change or reset your PIN in Windows"
+  - title: "Microsoft: Change or reset your PIN in Windows"
     url: "https://support.microsoft.com/en-us/kb/4026196"
 phrasings:
   - new phone

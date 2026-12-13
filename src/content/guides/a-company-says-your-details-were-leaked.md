@@ -1,12 +1,12 @@
 ---
 # Steps checked against the ICO's guidance on the steps to take after a personal data breach, and the NCSC's data breach guidance for individuals and families, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: A company says your details were leaked
+title: A company says your details were leaked
 shortTitle: A company says your details were leaked
 group: something-gone-wrong
 forWho: For anyone who has had an email or letter about a data breach.
-summary: A company has told you that someone got hold of information about you. Check the message is real, find out what was taken, and change the passwords that could be at risk.
+summary: A company has told you that someone got hold of information about you. Check the message is real, find out what was taken, and change the passwords that could be at risk.
 timeEstimate: About 30 minutes
-mostImportantStep: "Change the password for that account, and for anywhere else you use the same password."
+mostImportantStep: "Change the password for that account, and for anywhere else you use the same password."
 steps:
   - heading: Check the message
     items:
@@ -16,15 +16,15 @@ steps:
         label: Ask the company what happened, which of your information was affected, and what it plans to do to protect you.
         note: The company should be able to confirm whether your information was involved and how it affects you.
       - id: keep-record
-        label: Keep a record of any contact with the company, including who you spoke to and when.
+        label: Keep a record of any contact with the company, including who you spoke to and when.
   - heading: Protect your accounts
     items:
       - id: change-passwords
         label: Change the password on the affected account, then on any other account that uses the same password. Start with your email and bank.
-        note: Use a strong password you have not used anywhere else. If the service offers a passkey, you can use that instead.
+        note: Use a strong password you have not used anywhere else. If the service offers a passkey, you can use that instead.
       - id: two-step
         label: Turn on 2-step sign-in wherever it is offered.
-        note: This is sometimes called multifactor authentication. It makes it much harder for someone to get into your account, even if they know your password.
+        note: This is sometimes called multifactor authentication. It makes it much harder for someone to get into your account, even if they know your password.
       - id: check-activity
         label: Check your accounts for anything you don't recognise, such as changed security settings, or messages you didn't send.
       - id: hacked-account
@@ -40,7 +40,7 @@ steps:
   - heading: If the company does not help
     items:
       - id: complain-company
-        label: Complain to the company first. It has 30 days to acknowledge your complaint, and it should keep you informed.
+        label: Complain to the company first. It has 30 days to acknowledge your complaint, and it should keep you informed.
       - id: complain-ico
         label: If you are still unhappy, complain to the Information Commissioner's Office (ICO).
         note: The ICO recommends giving the company a chance to respond first.

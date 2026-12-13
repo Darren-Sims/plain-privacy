@@ -1,18 +1,18 @@
 ---
 # Steps checked against the ICO's guidance on the right of access and on personal data, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources.
-title: Asking a company what it holds about you
+title: Asking a company what it holds about you
 shortTitle: Asking what a company holds
 group: everyday
 forWho: For anyone who wants to see what a company knows about them.
 summary: Send a short request to the company asking for a copy of your personal information. Companies usually have one month to reply, and they usually can't charge you.
 timeEstimate: About 20 minutes to send, then up to a month to wait
-mostImportantStep: "Send a short email to the company, asking for a copy of your personal information."
+mostImportantStep: "Send a short email to the company, asking for a copy of your personal information."
 steps:
   - heading: Make the request
     items:
       - id: find-contact
         label: Find the company's data protection contact, which is often in its privacy notice on its website.
-        note: A data protection officer may be named there. If there isn't one, send the request to the company in general.
+        note: A data protection officer may be named there. If there isn't one, send the request to the company in general.
       - id: send-request
         label: Send a short email, letter or the company's form asking for a copy of your personal information.
         note: No special wording is needed. The ICO says a request can be made verbally or in writing, including on social media.
@@ -24,7 +24,7 @@ steps:
     items:
       - id: time-limit
         label: Expect a reply within one month. The month starts when they receive your request, or when they receive any ID they've asked for.
-        note: They can take up to three months if the request is complex or they have had several requests from you. They must tell you why within the first month.
+        note: They can take up to three months if the request is complex or they have had several requests from you. They must tell you why within the first month.
       - id: cost
         label: You usually won't be charged for a copy of your information.
         note: A company can charge a reasonable fee for extra copies, or if the request is manifestly unfounded or excessive.
@@ -37,7 +37,7 @@ steps:
         note: The ICO recommends raising a concern with the organisation first, to give it a chance to put things right, before you complain to the ICO.
       - id: ico-complaint
         label: If they still don't reply, complain to the ICO.
-tip: Keep a copy of your request and the date you sent it, so you can show when the month started.
+tip: Keep a copy of your request and the date you sent it, so you can show when the month started.
 wordsToKnow:
   - personal-data
   - subject-access-request
@@ -58,13 +58,13 @@ sources:
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/accountability-and-governance/data-protection-officers/"
 ---
 
-**Example letter:** You can copy and change this:
+**Example letter:** You can copy and change this:
 
 Dear [company name],
 
 I am making a subject access request under UK data protection law. Please send me a copy of the personal information you hold about me. Please also tell me why you hold it, who you share it with and how long you keep it.
 
-My details: [full name], [address or account number], [email address or phone number].
+My details: [full name], [address or account number], [email address or phone number].
 
 Please reply within one month. If you need to confirm who I am, please tell me what you need.
 

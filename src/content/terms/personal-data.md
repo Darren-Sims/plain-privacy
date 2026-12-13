@@ -1,7 +1,7 @@
 ---
 title: Personal data
-meaning: Any information about a person who can be identified, directly or indirectly, such as their name, an ID number or an online identifier.
-example: Your name, email address and a record of what you bought from a shop.
+meaning: Any information about a person who can be identified, directly or indirectly, such as their name, ID number or online identifier.
+example: Your name, your email address and a record of what you bought from a shop.
 otherNames:
   - personal information
 guides:
