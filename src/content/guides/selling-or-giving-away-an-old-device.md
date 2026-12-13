@@ -1,7 +1,7 @@
 ---
 # Steps and sources checked against the official pages on 10 December 2026.
 # lastChecked is left out until the owner has read these steps against the sources.
-title: Selling or giving away an old phone or computer
+title: Selling or giving away an old phone or computer
 shortTitle: Selling an old device
 group: something-ending
 forWho: For anyone selling, giving away or recycling an old phone, tablet or computer.

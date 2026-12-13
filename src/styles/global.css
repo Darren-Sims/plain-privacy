@@ -27,6 +27,8 @@
 }
 
 :root {
+  color-scheme: light dark;
+
   /* ------------------------------------------------------------------------
      Base: primitives, named by value
      ------------------------------------------------------------------------ */
@@ -37,6 +39,17 @@
   --neutral--neutral-lighter: #c9cdd2;
   --brand--blue: #1b4f8a;
   --brand--blue-lightest: #eef3f9;
+
+  /* Dark theme primitives (placeholders, Open in design.md) */
+  --dark--page: #181a1d;
+  --dark--surface: #222b38;
+  --dark--footer: #0c0d0f;
+  --dark--text: #f2f2f2;
+  --dark--text-muted: #c4c8ce;
+  --dark--blue: #8fb8ea;
+  --dark--blue-ink: #10213a;
+  --dark--border: #8a9099;
+  --dark--divider: #3a4048;
 
   --font-family--literata: "Literata", Georgia, "Times New Roman", serif;
   --font-family--atkinson-hyperlegible-next: "Atkinson Hyperlegible Next",
@@ -127,7 +140,8 @@
   --_layout---spacing--large: 3rem;
 
   /* Open in design.md. Values taken from the design canvas. */
-  --_layout---spacing--global-padding: var(--_layout---spacing--small);
+  /* 1.5rem, but never more than 7.5vw: with large text on a 320 px screen, side padding must not eat the line */
+  --_layout---spacing--global-padding: min(var(--_layout---spacing--small), 7.5vw);
   --_layout---section-padding--small: var(--_layout---spacing--large);
   --_layout---section-padding--medium: clamp(3rem, 1rem + 5vw, 4.5rem);
   /* 8rem on wide screens, as on the canvas; eases down to 4rem on a phone */
@@ -153,6 +167,35 @@
   --_sizes---icon--medium: 1.75rem;
   --_sizes---input--height: 3.25rem;
   --_sizes---text-block--max-width: 68ch;
+}
+
+/* Dark theme: follows the device setting only (no toggle, no class), so it
+   switches together with the logo's <picture>. Values are placeholders (Open). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --_theme---background--primary: var(--dark--page);
+    --_theme---background--secondary: var(--dark--surface);
+    --_theme---background--accent: var(--dark--blue);
+    --_theme---text--primary: var(--dark--text);
+    --_theme---text--secondary: var(--dark--text-muted);
+    --_theme---link--primary: var(--dark--blue);
+    --_theme---border--primary: var(--dark--border);
+    --_theme---border--accent: var(--dark--blue);
+    --_theme---border--secondary: var(--dark--divider);
+    --_theme---border--strong: var(--dark--text);
+    --_theme---background--overlay: color-mix(in srgb, #000000 70%, transparent);
+    --_theme---system--focus: var(--dark--blue);
+
+    --_theme---background--inverse: var(--dark--footer);
+    --_theme---border--inverse: var(--dark--divider);
+
+    --_theme---button-primary--background: var(--dark--blue);
+    --_theme---button-primary--text: var(--dark--blue-ink);
+    --_theme---button-primary--border: var(--dark--blue);
+    --_theme---button-secondary--background: var(--dark--page);
+    --_theme---button-secondary--text: var(--dark--text);
+    --_theme---button-secondary--border: var(--dark--border);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -501,3 +544,9 @@ input {
 .gap-small { gap: var(--_layout---spacing--small); }
 .gap-medium { gap: var(--_layout---spacing--medium); }
 .gap-large { gap: var(--_layout---spacing--large); }
+
+/* Long words and addresses wrap instead of pushing the page sideways
+   (WCAG 1.4.4, 1.4.10 and 1.4.12). */
+li, label, dt, dd, a, strong, em, span {
+  overflow-wrap: anywhere;
+}

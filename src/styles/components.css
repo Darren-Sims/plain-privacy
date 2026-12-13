@@ -74,7 +74,8 @@
 
 .nav_list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two columns on a phone, one when large text leaves no room for two */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: var(--_layout---spacing--xtiny);
   margin: 0;
   padding: 0;
@@ -96,6 +97,7 @@
   border-radius: var(--_sizes---border-radius--small);
   color: var(--_theme---text--primary);
   line-height: var(--line-height--125);
+  overflow-wrap: anywhere;
   text-align: center;
   text-decoration: none;
 }
@@ -194,7 +196,7 @@
 
 .footer_nav {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--_layout---spacing--medium);
   padding-top: var(--_layout---spacing--medium);
   border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--inverse);
@@ -221,6 +223,7 @@
    same padding above and below, so the list keeps an even rhythm. */
 .footer_link {
   display: inline-block;
+  overflow-wrap: anywhere;
   padding: calc((var(--_sizes---tap-target--minimum) - 1em * var(--line-height--150)) / 2) 0;
 }
 
@@ -365,7 +368,9 @@
 }
 
 .tip_text {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -407,12 +412,11 @@
 /* --------------------------------------------------------------------------
    Cards
    card_component        a guide. The whole card is the link's tap area.
-   group-card_component  a situation group on the home page
    -------------------------------------------------------------------------- */
 .card_list,
-.group-card_list,
 .card_stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--_layout---spacing--small);
   margin: 0;
   padding: 0;
@@ -423,12 +427,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 
-.group-card_list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-}
-
-.card_component,
-.group-card_component {
+.card_component {
   position: relative;
   display: flex;
   height: 100%;
@@ -443,58 +442,29 @@
   padding: var(--_layout---spacing--medium);
 }
 
-.group-card_component {
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--_layout---spacing--xxsmall);
-  min-height: 6rem;
-  padding: var(--_layout---spacing--small) var(--_layout---spacing--medium);
-  border-color: var(--_theme---border--primary);
-}
-
-.card_component:hover,
-.group-card_component:hover {
+.card_component:hover {
   border-color: var(--_theme---border--accent);
 }
 
 /* Stretch the heading link over the whole card */
-.card_link::after,
-.group-card_link::after {
+.card_link::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--_sizes---border-radius--medium);
 }
 
-.card_link:focus-visible,
-.group-card_link:focus-visible {
+.card_link:focus-visible {
   outline: none;
 }
 
-.card_component:focus-within,
-.group-card_component:focus-within {
+.card_component:focus-within {
   outline: var(--_sizes---focus--width) solid var(--_theme---system--focus);
   outline-offset: var(--_sizes---focus--offset);
 }
 
-.card_text,
-.group-card_text {
+.card_text {
   margin: 0;
-}
-
-.group-card_heading {
-  color: var(--_theme---link--primary);
-}
-
-.group-card_text {
-  margin-top: var(--_layout---spacing--xxtiny);
-}
-
-.group-card_icon {
-  flex: none;
-  width: var(--_sizes---icon--medium);
-  height: var(--_sizes---icon--medium);
-  color: var(--_theme---link--primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -857,27 +827,12 @@
    -------------------------------------------------------------------------- */
 
 /* Home */
-.section_home-header {
-  padding-top: var(--_layout---section-padding--large);
-  padding-bottom: var(--_layout---section-padding--large);
-  border-bottom: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
-  background-color: var(--_theme---background--secondary);
-}
-
-.home-header_content {
-  max-width: 44rem;
-}
-
-.section_groups,
-.section_popular-guides {
+.section_situations {
   padding-top: var(--_layout---section-padding--large);
 }
 
-.section_about-guides {
-  padding-top: var(--_layout---section-padding--large);
-  padding-bottom: var(--_layout---section-padding--large);
-  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
-  background-color: var(--_theme---background--secondary);
+.section_guides {
+  padding-top: 0;
 }
 
 /* Inner pages: the header block at the top of the page */
@@ -902,23 +857,13 @@
 
 /* Spacing between sections, on every page.
    Each section sets its bottom padding. The section below drops its top
-   padding, so there is one gap between sections, not two. The two bands
-   (home header and about the guides) keep their own padding. */
+   padding, so there is one gap between sections, not two. */
 :is(main, .guide-page) > section {
   padding-bottom: var(--_layout---section-padding--small);
 }
 
-:is(main, .guide-page) > section + section:not(.section_about-guides) {
+:is(main, .guide-page) > section + section {
   padding-top: 0;
-}
-
-:is(main, .guide-page) > section.section_home-header + section {
-  padding-top: var(--_layout---section-padding--small);
-}
-
-:is(main, .guide-page) > section.section_home-header,
-:is(main, .guide-page) > section.section_about-guides {
-  padding-bottom: var(--_layout---section-padding--large);
 }
 
 .sources_divider {
@@ -1058,5 +1003,156 @@
 }
 
 .find-another-way_column {
-  flex: 1 1 18rem;
+  flex: 1 1 min(100%, 18rem);
+}
+
+/* --------------------------------------------------------------------------
+   Home page: situation cards and the guides list
+   Sizes below come from the home page handoff (13 December 2026) and sit
+   off the spacing scale on purpose: 28 px, 26 px, 24 px, 20 px, 8 px radius.
+   -------------------------------------------------------------------------- */
+.situation-card_item,
+.guides_item {
+  max-width: none; /* the global li reading width would stop the Family card spanning */
+}
+
+.situation-card_list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_layout---spacing--small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 901px) {
+  .situation-card_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .situation-card_item.is-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.situation-card_component {
+  display: flex;
+  align-items: center;
+  gap: var(--_layout---spacing--small);
+  height: 100%;
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: 1.75rem var(--_layout---spacing--medium);
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--primary);
+  border-radius: 0.5rem;
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---text--primary);
+  text-decoration: none;
+}
+
+.situation-card_component:hover {
+  border-color: var(--_theme---border--accent);
+}
+
+.situation-card_icon-circle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--_sizes---border-radius--round);
+  background-color: var(--_theme---background--secondary);
+  color: var(--_theme---link--primary);
+}
+
+.situation-card_icon {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.situation-card_content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.situation-card_title {
+  margin: 0 0 var(--_layout---spacing--xxtiny);
+  font-family: var(--font-family--literata);
+  font-size: 1.5rem;
+  font-weight: var(--font-weight--bold);
+  color: var(--_theme---link--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: break-word;
+}
+
+.situation-card_text {
+  display: block;
+  color: var(--_theme---text--primary);
+  overflow-wrap: anywhere;
+}
+
+/* Narrow screens: icon and arrow share the top row, text gets the full card width */
+@media (max-width: 30rem) {
+  .situation-card_component {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icon arrow" "content content";
+    align-items: center;
+    gap: var(--_layout---spacing--xxsmall);
+    padding-left: var(--_layout---spacing--small);
+    padding-right: var(--_layout---spacing--small);
+  }
+
+  .situation-card_icon-circle { grid-area: icon; }
+  .situation-card_arrow { grid-area: arrow; justify-self: end; }
+  .situation-card_content { grid-area: content; }
+}
+
+.situation-card_arrow {
+  flex: none;
+  width: var(--_sizes---icon--medium);
+  height: var(--_sizes---icon--medium);
+  color: var(--_theme---link--primary);
+}
+
+/* Guides people start with: a plain list, set apart by a rule above */
+.guides_inner {
+  padding-top: var(--_layout---spacing--large);
+  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+.guides_heading {
+  margin: 0 0 var(--_layout---spacing--xxsmall);
+  font-size: 2rem;
+}
+
+.guides_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guides_item + .guides_item {
+  border-top: var(--_sizes---border-width--hairline) solid var(--_theme---border--secondary);
+}
+
+.guides_link {
+  display: block;
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: var(--_layout---spacing--xxsmall) 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.situations_search {
+  margin-top: var(--_layout---spacing--large);
+}
+
+/* Last two words of a guide title stay together, so a title never ends on a lone word.
+   Only where there is room: on a narrow screen the words may wrap. */
+@media (min-width: 40rem) {
+  .title-tail {
+    white-space: nowrap;
+  }
 }

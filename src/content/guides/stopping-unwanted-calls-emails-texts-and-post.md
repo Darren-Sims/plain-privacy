@@ -1,6 +1,6 @@
 ---
 # Steps checked against the ICO's guidance on nuisance calls, the Telephone Preference Service and Mailing Preference Service websites, and Royal Mail's help page on opting out of advertising mail, and the ICO's guidance on direct marketing by email and text, on 12 December 2026. lastChecked is left out until the owner has read these steps against the sources. lastChecked is left out until the owner has read these steps against the sources.
-title: Stopping unwanted calls, emails, texts and post
+title: Stopping unwanted calls, emails, texts and post
 shortTitle: Stopping unwanted contact
 group: something-gone-wrong
 forWho: For anyone fed up with sales calls, marketing emails, junk mail or texts from companies they don't remember giving their details to.
