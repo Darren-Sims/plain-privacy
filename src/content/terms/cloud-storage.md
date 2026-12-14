@@ -4,6 +4,5 @@ meaning: Keeping your data on another company's computers over the internet, ins
 example: Video clips from a doorbell that are saved to the maker's servers.
 otherNames:
   - the cloud
-guides:
-  - smart-devices-at-home
+guides: []
 ---

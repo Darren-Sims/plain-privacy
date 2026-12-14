@@ -5,6 +5,5 @@ example: A rule that copies every email you get to an address you don't recognis
 otherNames:
   - email forwarding
   - forwarding rule
-guides:
-  - someone-has-got-into-one-of-your-accounts
+guides: []
 ---

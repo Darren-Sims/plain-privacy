@@ -5,6 +5,5 @@ example: A prompt on your phone to install a newer version of iOS.
 otherNames:
   - system update
   - OS update
-guides:
-  - setting-up-a-new-device
+guides: []
 ---

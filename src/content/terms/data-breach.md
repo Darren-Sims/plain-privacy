@@ -5,6 +5,5 @@ example: A shop's customer list is stolen by hackers, and the shop tells its cu
 otherNames:
   - data leak
   - leak
-guides:
-  - a-company-says-your-details-were-leaked
+guides: []
 ---

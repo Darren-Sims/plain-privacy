@@ -6,6 +6,5 @@ otherNames:
   - recovery phone number
   - recovery email
   - trusted phone number
-guides:
-  - setting-up-a-new-device
+guides: []
 ---

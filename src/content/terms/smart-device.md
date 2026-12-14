@@ -5,6 +5,5 @@ example: A plug you switch on from your phone while you are away from home.
 otherNames:
   - Internet of Things device
   - IoT device
-guides:
-  - smart-devices-at-home
+guides: []
 ---

@@ -6,6 +6,5 @@ otherNames:
   - diagnostics
   - usage data
   - share iPhone analytics
-guides:
-  - setting-up-a-new-device
+guides: []
 ---

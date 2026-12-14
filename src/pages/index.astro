@@ -11,11 +11,7 @@ import { siteName } from '../data/site';
 // "Guides people start with": fixed order from the home page handoff (13 December 2026).
 const guideOrder = [
   'selling-or-giving-away-an-old-device',
-  'a-company-says-your-details-were-leaked',
   'asking-a-company-what-it-holds-about-you',
-  'setting-up-a-new-device',
-  'smart-devices-at-home',
-  'someone-has-got-into-one-of-your-accounts',
 ];
 const all = await getCollection('guides');
 const guides = guideOrder.map((id) => {

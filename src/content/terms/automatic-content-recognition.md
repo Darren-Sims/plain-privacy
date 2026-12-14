@@ -4,6 +4,5 @@ meaning: A TV feature that identifies what you are watching and can send that in
 example: A smart TV that reports which channel or app you have on screen.
 otherNames:
   - ACR
-guides:
-  - smart-devices-at-home
+guides: []
 ---

@@ -6,6 +6,5 @@ otherNames:
   - passcode
   - PIN
   - lock screen
-guides:
-  - setting-up-a-new-device
+guides: []
 ---

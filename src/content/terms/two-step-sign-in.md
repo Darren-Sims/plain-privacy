@@ -6,7 +6,5 @@ otherNames:
   - two-factor authentication
   - multifactor authentication
   - 2FA
-guides:
-  - a-company-says-your-details-were-leaked
-  - someone-has-got-into-one-of-your-accounts
+guides: []
 ---

@@ -5,6 +5,5 @@ example: Answering questions or entering a code sent to a recovery email address
 otherNames:
   - account reset
   - locked out
-guides:
-  - someone-has-got-into-one-of-your-accounts
+guides: []
 ---
