@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { group } = Astro.props as { group: Group };
 const guides = (await getCollection('guides', (g) => g.data.group === group.slug || g.data.secondGroup === group.slug))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
-const otherGroups = groups.filter((g) => g.slug !== group.slug);
+const otherGroups = groups.filter((g) => g.slug !== group.slug && ["everyday", "something-ending"].includes(g.slug));
 ---
 <BaseLayout title={group.label} description={group.intro}>
   <section class="section_page-header">
@@ -38,7 +38,8 @@ const otherGroups = groups.filter((g) => g.slug !== group.slug);
               {guides.map((guide) => <li><GuideCard guide={guide} showForWho /></li>)}
             </ul>
           ) : (
-            <p>We're still writing the guides for this group. In the meantime, you can ask for help or try another group.</p>
+            <div class="margin-bottom-xxsmall"><h2 class="heading-style-h3">Guides are being prepared</h2></div>
+            <p>We're writing the guides for this group. Check back soon. In the meantime, you can ask for help or try another group.</p>
           )}
         </div>
         <aside class="group-guides_aside" aria-label="More help">
