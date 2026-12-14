@@ -1322,7 +1322,7 @@ main > section.section_closing {
   margin: 0 auto;
   padding: 0 var(--_layout---spacing--global-padding);
   /* Space below the layout, so the sticky aside stops above the footer. */
-  padding-bottom: var(--_layout---spacing--xlarge);
+  padding-bottom: var(--_layout---spacing--large);
 }
 
 .guide-page {
