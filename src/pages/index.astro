@@ -67,7 +67,7 @@ const promises = ['No tracking cookies', 'No adverts'];
     <div class="container-large">
       <div class="margin-bottom-medium"><h2 id="groups-heading">What's happening</h2></div>
       <ul class="group-card_list">
-        {groups.map((group) => (
+        {groups.filter((group) => ["everyday", "something-ending"].includes(group.slug)).map((group) => (
           <li class:list={['group-card_item', { 'is-wide': group.slug === 'family' }]}>
             <div class="group-card_component">
               <span class:list={['group-card_disc', { 'is-warning': group.slug === 'something-gone-wrong' }]}><Icon name={groupIcons[group.slug]} class="group-card_disc-icon" /></span>
