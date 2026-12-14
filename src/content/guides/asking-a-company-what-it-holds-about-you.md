@@ -67,5 +67,5 @@ sources:
 <p>Please reply within one month. If you need to confirm who I am, please tell me what you need.</p>
 <p>Yours sincerely,<br>[your name]</p>
 </div>
-<button type="button" class="button letter-template_copy" data-copy-target="subject-access-letter">Copy letter</button>
+<button type="button" class="button is-compact letter-template_copy" data-copy-target="subject-access-letter">Copy letter</button>
 </div>
