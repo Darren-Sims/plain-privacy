@@ -1476,3 +1476,29 @@ main > section.section_closing {
     white-space: nowrap;
   }
 }
+
+/* Example letter on guide pages: a box people can copy from. */
+.letter-template {
+  max-width: var(--_sizes---text-block--max-width);
+  margin: var(--_layout---spacing--medium) 0;
+  padding: var(--_layout---spacing--small);
+  border: 3px solid var(--_theme---border--primary);
+  border-radius: var(--_sizes---border-radius--medium);
+  background-color: var(--_theme---background--surface);
+}
+
+.letter-template_label {
+  margin: 0 0 var(--_layout---spacing--xtiny);
+}
+
+.letter-template_text p {
+  margin: 0 0 var(--_layout---spacing--xxsmall);
+}
+
+.letter-template_text p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-template_copy {
+  margin-top: var(--_layout---spacing--xtiny);
+}

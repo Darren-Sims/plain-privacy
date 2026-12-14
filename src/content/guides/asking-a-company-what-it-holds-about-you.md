@@ -58,15 +58,14 @@ sources:
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/accountability-and-governance/data-protection-officers/"
 ---
 
-**Example letter:** You can copy and change this:
-
-Dear [company name],
-
-I am making a subject access request under UK data protection law. Please send me a copy of the personal information you hold about me. Please also tell me why you hold it, who you share it with and how long you keep it.
-
-My details: [full name], [address or account number], [email address or phone number].
-
-Please reply within one month. If you need to confirm who I am, please tell me what you need.
-
-Yours sincerely,
-[your name]
+<div class="letter-template">
+<p class="letter-template_label"><strong>Example letter.</strong> Copy this, then change the words in square brackets.</p>
+<div class="letter-template_text" id="subject-access-letter">
+<p>Dear [company name],</p>
+<p>I am making a subject access request under UK data protection law. Please send me a copy of the personal information you hold about me. Please also tell me why you hold it, who you share it with and how long you keep it.</p>
+<p>My details: [full name], [address or account number], [email address or phone number].</p>
+<p>Please reply within one month. If you need to confirm who I am, please tell me what you need.</p>
+<p>Yours sincerely,<br>[your name]</p>
+</div>
+<button type="button" class="button letter-template_copy" data-copy-target="subject-access-letter">Copy letter</button>
+</div>

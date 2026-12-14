@@ -116,4 +116,22 @@ const lastChecked = data.lastChecked?.toLocaleDateString('en-GB', { day: 'numeri
 
   {terms.map((term) => <TermDialog term={term} />)}
   {terms.length > 0 && <TermDialogScript />}
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var text = document.getElementById(button.getAttribute('data-copy-target'));
+          if (!text) return;
+          var label = button.textContent;
+          var done = function () {
+            button.textContent = 'Copied';
+            setTimeout(function () { button.textContent = label; }, 2000);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text.innerText).then(done, function () {});
+          }
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
