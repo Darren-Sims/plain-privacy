@@ -1,3 +1,4 @@
+---
 # Steps drafted from official help pages. Not yet checked against the live pages.
 # lastChecked is left out until the owner has read these steps against the sources.
 title: Checking what your apps can see
