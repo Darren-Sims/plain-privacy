@@ -25,7 +25,7 @@ import { groups } from '../data/groups';
           <div class="find-another-way_column">
             <p class="text-weight-bold">Browse guides by what's happening</p>
             <ul class="link-list">
-              {groups.map((g) => <li><a href={`/groups/${g.slug}/`}>{g.label}</a></li>)}
+              {groups.filter((g) => ["everyday", "something-ending"].includes(g.slug)).map((g) => <li><a href={`/groups/${g.slug}/`}>{g.label}</a></li>)}
             </ul>
           </div>
           <div class="find-another-way_column">

@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="heading-style-h3 footer_heading">Guides</h2>
         <ul class="footer_list">
-          {groups.map((group) => (
+          {groups.filter((group) => ["everyday", "something-ending"].includes(group.slug)).map((group) => (
             <li><a class="footer_link" href={`/groups/${group.slug}/`}>{group.label}</a></li>
           ))}
           <li><a class="footer_link" href="/#groups">All guides</a></li>
