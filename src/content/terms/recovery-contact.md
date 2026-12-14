@@ -8,4 +8,5 @@ otherNames:
   - trusted phone number
 guides:
   - setting-up-a-new-device
+  - helping-an-older-relative-with-their-settings
 ---

@@ -6,4 +6,5 @@ otherNames:
   - password vault
 guides:
   - a-company-says-your-details-were-leaked
+  - helping-an-older-relative-with-their-settings
 ---
