@@ -1500,5 +1500,5 @@ main > section.section_closing {
 }
 
 .letter-template_copy {
-  margin-top: var(--_layout---spacing--xtiny);
+  margin-top: var(--_layout---spacing--medium);
 }
