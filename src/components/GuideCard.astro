@@ -14,5 +14,5 @@ const Heading = `h${level}` as 'h2' | 'h3';
 <article class="card_component">
   <Heading class="card_heading heading-style-h3"><a class="card_link" href={`/guides/${guide.id}/`}>{guide.data.title}</a></Heading>
   {showForWho && <p class="card_text">{guide.data.forWho}</p>}
-  <TagList tags={[{ label: guide.data.timeEstimate, sun: true }]} />
+  <TagList tags={[{ label: guide.data.timeEstimate, time: true }]} />
 </article>

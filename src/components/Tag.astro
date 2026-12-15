@@ -5,11 +5,14 @@
  */
 interface Props {
   href?: string;
-  /** Sun yellow fill with ink text. For a non-link tag only. */
-  sun?: boolean;
+  /** A time label: a clock in a sun yellow disc, then plain text. No box. */
+  time?: boolean;
 }
-const { href, sun = false } = Astro.props;
+const { href, time = false } = Astro.props;
+import Icon from './Icon.astro';
 ---
 {href
   ? <a class="tag_component is-link text-size-small" href={href}><slot /></a>
-  : <span class:list={['tag_component', 'text-size-small', { 'is-sun': sun }]}><slot /></span>}
+  : time
+    ? <span class="tag_component is-time text-size-small"><span class="tag_disc"><Icon name="clock" class="tag_disc-icon" /></span><span><slot /></span></span>
+    : <span class="tag_component text-size-small"><slot /></span>}

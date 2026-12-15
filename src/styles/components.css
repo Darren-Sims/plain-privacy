@@ -432,11 +432,30 @@
   line-height: var(--line-height--130);
 }
 
-/* Sun yellow fill, ink text (11:1). A shape, never yellow text. */
-.tag_component.is-sun {
-  border-color: var(--_theme---accent--sun);
+/* A time label: no fill, no border, nothing shaped like a button. A small
+   sun yellow disc holds a clock (ink on sun, 11:1), then plain text. */
+.tag_component.is-time {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.tag_disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
   background-color: var(--_theme---accent--sun);
   color: var(--_theme---text--on-sun);
+}
+
+.tag_disc-icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .tag_component.is-link {
