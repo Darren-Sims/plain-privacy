@@ -7,4 +7,5 @@ otherNames:
   - right of access
 guides:
   - asking-a-company-what-it-holds-about-you
+  - making-spotify-and-apple-music-more-private
 ---
