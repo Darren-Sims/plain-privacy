@@ -7,4 +7,5 @@ otherNames:
   - permission
 guides:
   - checking-what-your-apps-can-see
+  - making-spotify-and-apple-music-more-private
 ---
