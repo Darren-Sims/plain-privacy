@@ -100,12 +100,12 @@ There are two versions of the wordmark. Both are outlined from Literata at weigh
 | File | Letters | Full stop | Use on |
 |---|---|---|---|
 | `brand/plain-privacy-wordmark-light.svg` | #1F1F1F | #2F6B4F | Light backgrounds and light mode |
-| `brand/plain-privacy-wordmark-dark.svg` | #FFFFFF | #8FC7A6 | Dark backgrounds and dark mode |
+| `brand/plain-privacy-wordmark-dark.svg` | #FFFFFF | #FFC94A (sun yellow) | Dark backgrounds and dark mode |
 
 - Each file is about 6 KB. Its viewBox is 6596 × 997, a ratio of about 6.6 to 1. The height runs from the top of the "l" to the bottom of the "p", so it matches 1em of Literata.
 - Each file has a `<title>` of "Plain Privacy". In the header, the `alt` text on the image does the same job.
 - In the site, serve them from `public/brand/`, so the paths are `/brand/plain-privacy-wordmark-light.svg` and `/brand/plain-privacy-wordmark-dark.svg`.
-- Contrast: #1F1F1F on white is 16.5:1, and #2F6B4F on white is 6.3:1. White on #1F1F1F is 16.5:1, and #8FC7A6 on #1F1F1F is 8.6:1. Use the dark version only on a dark background. In the refreshed palette that means the dark-theme page (#14102E) and the ink panel (#1B1740 or #26205C), where white is over 14:1 and #8FC7A6 is over 9:1.
+- Contrast: #1F1F1F on white is 16.5:1, and #2F6B4F on white is 6.3:1. In the dark version the full stop is sun yellow (#FFC94A), not green, so it matches the site's accent. Changed on 15 December 2026. Use the dark version only on a dark background. In the refreshed palette that means the dark-theme page (#14102E) and the ink panel (#1B1740 or #26205C), where white is over 14:1 and the yellow full stop is over 9:1.
 
 ### Header markup
 
@@ -266,7 +266,7 @@ Each token is a Theme variable. Light values first, then dark. Dark mode follows
 | Logo green | `--brand--green` | #2F6B4F | not used |
 | Logo light green | `--brand--green-light` | not used | #8FC7A6 |
 
-- The logo greens are for the wordmark, favicon and avatar only. Nothing else uses them.
+- The logo greens are for the wordmark, favicon and avatar only. Nothing else uses them. The dark wordmark's full stop is sun yellow instead of light green (the favicon and avatar keep light green); light green now appears only in the favicon and avatar.
 - Older token names (`--_theme---background--secondary`, `--_theme---border--accent`, `--_theme---border--secondary`, `--_theme---border--strong`, `--_theme---text--alternate`, the `inverse` names and the `button-primary` and `button-secondary` groups) are kept as aliases of the tokens above. Remove them when no class uses them.
 - Shadows: one card shadow, `0 1px 2px rgba(27,23,64,.08), 0 8px 24px rgba(27,23,64,.08)`, and a stronger hover shadow. Dark values are in the stylesheet. A card always keeps its 2 px control border as well, so a shadow is never the only cue.
 
