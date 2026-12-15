@@ -430,6 +430,13 @@
   line-height: var(--line-height--130);
 }
 
+/* Sun yellow fill, ink text (11:1). A shape, never yellow text. */
+.tag_component.is-sun {
+  border-color: var(--_theme---accent--sun);
+  background-color: var(--_theme---accent--sun);
+  color: var(--_theme---text--on-sun);
+}
+
 .tag_component.is-link {
   color: var(--_theme---link--primary);
   font-weight: var(--_typography---font-weight--bold);
@@ -474,6 +481,19 @@
 .callout_icon {
   flex: none;
 }
+
+/* The flag sits in a sun yellow disc on "The most important step" */
+.callout_disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--_theme---accent--sun);
+  color: var(--_theme---text--on-sun);
+}
+
 
 .callout_text {
   min-width: 0;
@@ -1341,15 +1361,7 @@ main > section.section_closing {
 }
 
 .guide-time {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--_layout---spacing--xtiny);
-  min-height: var(--_sizes---tap-target--minimum);
   margin: 0;
-  padding: 0 var(--_layout---spacing--xxsmall);
-  border: var(--_sizes---border-width--small) solid var(--_theme---border--primary);
-  border-radius: var(--_sizes---border-radius--round);
-  background-color: var(--_theme---background--surface);
   font-size: var(--_typography---font-size--small);
 }
 
@@ -1385,6 +1397,17 @@ main > section.section_closing {
     overflow-y: auto;
     margin-top: 0;
   }
+}
+
+/* A short sun yellow bar above the heading */
+.guide-aside::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.5rem;
+  margin-bottom: var(--_layout---spacing--xxsmall);
+  border-radius: var(--_sizes---border-radius--round);
+  background-color: var(--_theme---accent--sun);
 }
 
 .guide-aside_heading {
@@ -1501,4 +1524,52 @@ main > section.section_closing {
 
 .letter-template_copy {
   margin-top: var(--_layout---spacing--medium);
+}
+
+/* Group pages: an ink header panel with a sun yellow disc behind the words,
+   and an ink "Not sure which guide you need?" panel with a sun button. */
+.group-header_panel {
+  padding: 6rem var(--_layout---spacing--small) var(--_layout---spacing--large);
+}
+
+.group-header_content {
+  position: relative;
+  max-width: 34rem;
+}
+
+.panel_disc.is-header {
+  top: -4.5rem;
+  right: -2.5rem;
+  width: 11.25rem;
+  height: 11.25rem;
+}
+
+@media (min-width: 900px) {
+  .group-header_panel {
+    padding: var(--_layout---spacing--xlarge);
+  }
+
+  .panel_disc.is-header {
+    top: auto;
+    bottom: -4rem;
+    right: -3rem;
+    width: 14rem;
+    height: 14rem;
+  }
+}
+
+.group-guides_panel.panel_component {
+  border-radius: var(--_sizes---border-radius--xlarge);
+  background-color: var(--_theme---background--panel);
+}
+
+.group-guides_panel .text-color-secondary,
+.group-guides_panel .search_label {
+  color: var(--_theme---text--on-panel);
+}
+
+.group-guides_panel .search_row .button {
+  border-color: var(--_theme---accent--sun);
+  background-color: var(--_theme---accent--sun);
+  color: var(--_theme---text--on-sun);
 }
