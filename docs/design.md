@@ -282,7 +282,7 @@ Sun yellow (#FFC94A) is a shape colour, not a text colour.
 
 ### Contrast
 
-Calculated on 13 December 2026 from the WCAG formula. **Open:** confirm with a contrast checker before launch.
+Calculated on 13 December 2026 from the WCAG formula, then confirmed on 15 December 2026 with axe-core on 11 pages in light and dark at 1280 and 390px wide (no AA failures). Not yet checked: 400% zoom, text spacing, and a real-device dark-mode test.
 
 - Every text pair in both themes is 6.9:1 or higher. Text on the cream page is 15.8:1, muted text 7.9:1 and links 8.6:1.
 - Control borders are 4.8:1 or higher on the page and surface in both themes.
@@ -534,7 +534,7 @@ Readers often print a situation page to take to a phone, a bank or a meeting. Pr
 - Where "Ask for help" leads, and what the Menu holds under 900 px
 - Analytics
 - Whether terms update the aside instead of opening a modal (needs reader testing)
-- A contrast-checker pass on the new palette
+- 400% zoom, text-spacing and real-device dark-mode checks (the automated contrast pass is done, 15 December 2026)
 - H4 to H6 styles, and whether H1 shrinks on a 320 px screen
 - Which assurance lines the home page can show. Only "No tracking cookies" and "No adverts" are shown. "No outside trackers" is held back because the optional analytics loads one outside script, and "Updated regularly" needs a real review schedule.
 - Reader tests the refresh adds: whether the cream page and larger headings help or hinder older readers on a phone; whether the ink hero makes the situation cards easier to find; whether readers recognise a pill as a button as quickly as a rounded rectangle; whether readers try to tap the decorative yellow discs.
