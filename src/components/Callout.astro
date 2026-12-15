@@ -21,6 +21,6 @@ const Heading = `h${level}` as 'h2' | 'h3';
 const icons = { step: 'flag', warning: 'triangle-alert', help: 'life-buoy', word: 'book-open' } as const;
 ---
 <section class:list={['callout_component', `is-${variant}`]} aria-labelledby={id}>
-  <Heading class="callout_label" id={id}><Icon name={icons[variant]} class="callout_icon icon-1x1-small" /><span>{heading}</span></Heading>
+  <Heading class="callout_label" id={id}>{variant === 'step' ? <span class="callout_disc"><Icon name={icons[variant]} class="callout_icon icon-1x1-small" /></span> : <Icon name={icons[variant]} class="callout_icon icon-1x1-small" />}<span>{heading}</span></Heading>
   <div class="callout_text"><slot /></div>
 </section>

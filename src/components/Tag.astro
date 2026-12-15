@@ -5,9 +5,11 @@
  */
 interface Props {
   href?: string;
+  /** Sun yellow fill with ink text. For a non-link tag only. */
+  sun?: boolean;
 }
-const { href } = Astro.props;
+const { href, sun = false } = Astro.props;
 ---
 {href
   ? <a class="tag_component is-link text-size-small" href={href}><slot /></a>
-  : <span class="tag_component text-size-small"><slot /></span>}
+  : <span class:list={['tag_component', 'text-size-small', { 'is-sun': sun }]}><slot /></span>}

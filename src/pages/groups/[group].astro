@@ -23,8 +23,13 @@ const otherGroups = groups.filter((g) => g.slug !== group.slug && ["everyday", "
       <div class="margin-bottom-small">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: group.label }]} />
       </div>
-      <div class="margin-bottom-xxsmall"><h1>{group.label}</h1></div>
-      <p>{group.intro}</p>
+      <div class="panel_component is-on-panel group-header_panel">
+        <span class="panel_disc is-header" aria-hidden="true"></span>
+        <div class="group-header_content">
+          <div class="margin-bottom-xxsmall"><h1>{group.label}</h1></div>
+          <p class="text-style-lead">{group.intro}</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -46,10 +51,10 @@ const otherGroups = groups.filter((g) => g.slug !== group.slug && ["everyday", "
           {group.urgent && (
             <Callout heading={group.urgent.heading} id="urgent-heading" variant="warning"><p>{group.urgent.text}</p></Callout>
           )}
-          <section class="group-guides_panel" aria-labelledby="not-sure-heading">
+          <section class="panel_component is-on-panel group-guides_panel" aria-labelledby="not-sure-heading">
             <h2 class="heading-style-h3" id="not-sure-heading">Not sure which guide you need?</h2>
             <SearchForm id="group-search" label="Describe what happened" unavailable="Search is coming soon. For now, you can ask for help." />
-            <AskForHelp />
+            <AskForHelp variant="panel" />
           </section>
           <section aria-labelledby="other-groups-heading">
             <h2 class="heading-style-h3" id="other-groups-heading">Other groups</h2>
