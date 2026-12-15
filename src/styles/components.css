@@ -1476,15 +1476,22 @@ main > section.section_closing {
   }
 }
 
-/* A short sun yellow bar above the heading */
-.guide-aside::before {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 0.5rem;
+/* A sun yellow disc holding a book, above the heading. A shape with an
+   icon, so it cannot be mistaken for a progress bar. */
+.guide-aside_disc {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
   margin-bottom: var(--_layout---spacing--xxsmall);
-  border-radius: var(--_sizes---border-radius--round);
+  border-radius: 50%;
   background-color: var(--_theme---accent--sun);
+  color: var(--_theme---text--on-sun);
+}
+
+.guide-aside_disc-icon {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .guide-aside_heading {
