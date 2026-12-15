@@ -421,10 +421,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--_layout---spacing--xtiny);
-  min-height: var(--_sizes---tap-target--minimum);
-  padding: 0 var(--_layout---spacing--xxsmall);
+  /* A label, not a button: a small-radius rectangle, shorter than a button,
+     regular weight, no arrow. Only a tag that links is a pill (is-link). */
+  min-height: 2rem;
+  padding: 0.125rem var(--_layout---spacing--xtiny);
   border: var(--_sizes---border-width--small) solid var(--_theme---border--primary);
-  border-radius: var(--_sizes---border-radius--round);
+  border-radius: var(--_sizes---border-radius--small);
   background-color: var(--_theme---background--surface);
   color: var(--_theme---text--primary);
   line-height: var(--line-height--130);
@@ -438,6 +440,9 @@
 }
 
 .tag_component.is-link {
+  min-height: var(--_sizes---tap-target--minimum);
+  padding: 0 var(--_layout---spacing--xxsmall);
+  border-radius: var(--_sizes---border-radius--round);
   color: var(--_theme---link--primary);
   font-weight: var(--_typography---font-weight--bold);
   text-decoration: none;
@@ -787,8 +792,30 @@ h3.group-card_heading {
   width: var(--_sizes---icon--medium);
   height: var(--_sizes---icon--medium);
   margin: 0.125rem 0 0;
-  accent-color: var(--_theme---link--primary);
+  appearance: none;
+  border: var(--_sizes---border-width--small) solid var(--_theme---border--primary);
+  border-radius: var(--_sizes---border-radius--small);
+  background-color: var(--_theme---background--surface);
   cursor: pointer;
+}
+
+/* Ticked: sun yellow fill, an ink border and an ink tick, so the state is
+   shape and mark as well as colour (ink on sun is 11:1). */
+.checklist_checkbox:checked {
+  border-color: var(--_theme---text--on-sun);
+  background-color: var(--_theme---accent--sun);
+}
+
+.checklist_checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0.4375rem;
+  width: 0.5rem;
+  height: 0.9375rem;
+  border-right: 3px solid var(--_theme---text--on-sun);
+  border-bottom: 3px solid var(--_theme---text--on-sun);
+  transform: rotate(40deg);
 }
 
 .checklist_text {
