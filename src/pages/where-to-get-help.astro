@@ -2,6 +2,7 @@
 // Content from the "Where to get help" artboard on the design canvas.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
 import Callout from '../components/Callout.astro';
 import Tip from '../components/Tip.astro';
 import Todo from '../components/Todo.astro';
@@ -13,7 +14,7 @@ import Todo from '../components/Todo.astro';
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Where to get help' }]} />
       </div>
       <div class="margin-bottom-xxsmall"><h1>Where to get help</h1></div>
-      <p>You don't have to sort this out on your own. Pick the kind of help that suits you.</p>
+      <p class="text-style-lead">You don't have to sort this out on your own. Pick the kind of help that suits you.</p>
       <div class="margin-bottom-medium">
         <Callout heading="Has money left your account?" id="urgent-heading" variant="warning">
           <p>Phone your bank now. Use the number on the back of your card, not one from a message.</p>
@@ -46,7 +47,7 @@ import Todo from '../components/Todo.astro';
       <p>Many libraries, community centres and local Age UKs run free sessions where someone helps you with your phone, tablet or computer. Check what runs near you before you go, as times and topics vary.</p>
       <p>Find free local help to get online on the Good Things Foundation map. <Todo inline>add link</Todo></p>
       <div class="contact-box_component">
-        <h3 class="contact-box_heading">Age UK Advice Line</h3>
+        <div class="contact-box_title"><span class="contact-box_disc"><Icon name="life-buoy" class="contact-box_icon" /></span><h3 class="contact-box_heading">Age UK Advice Line</h3></div>
         <p>Free to call, 8am to 7pm, every day of the year.</p>
         <p><a class="contact-box_number" href="tel:08006781602">0800 678 1602</a></p>
         <p>For England. In Wales, Scotland or Northern Ireland, contact Age Cymru, Age Scotland or Age NI. <Todo inline>add links</Todo></p>
@@ -66,7 +67,7 @@ import Todo from '../components/Todo.astro';
         </ol>
       </div>
       <div class="contact-box_component">
-        <h3 class="contact-box_heading">ICO helpline</h3>
+        <div class="contact-box_title"><span class="contact-box_disc"><Icon name="life-buoy" class="contact-box_icon" /></span><h3 class="contact-box_heading">ICO helpline</h3></div>
         <p>Monday to Friday, 9am to 5pm. Calls cost the same as a normal landline call.</p>
         <p><a class="contact-box_number" href="tel:03031231113">0303 123 1113</a></p>
         <p>You can also complain online or use the ICO's live chat. <Todo inline>add link</Todo></p>
