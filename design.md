@@ -527,7 +527,7 @@ Readers often print a situation page to take to a phone, a bank or a meeting. Pr
 
 - Serve all fonts, images, icons and scripts from the site's own domain.
 - No third-party analytics, social media buttons, video embeds or comment widgets.
-- **Open:** whether to use privacy-friendly, cookieless analytics on the same domain, or none at all.
+- Analytics is Site Pulse in lite mode, cookieless, at `pulse.plainprivacy.co.uk` (`docs/analytics.md`).
 - Aim for no non-essential cookies, so the site needs no consent banner.
 - Set a strict Content Security Policy that blocks requests to other domains.
 - Before launch, check the network tab in browser developer tools on every template and confirm that every request goes to the site's own domain.
@@ -536,7 +536,6 @@ Readers often print a situation page to take to a phone, a bank or a meeting. Pr
 
 - `apple-touch-icon` and `favicon.ico` exports
 - Where "Ask for help" leads, and what the Menu holds under 900 px
-- Analytics
 - Whether terms update the aside instead of opening a modal (needs reader testing)
 - 400% zoom, text-spacing and real-device dark-mode checks (the automated contrast pass is done, 15 December 2026)
 - H4 to H6 styles, and whether H1 shrinks on a 320 px screen
