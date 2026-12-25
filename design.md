@@ -511,14 +511,17 @@ Readers often print a situation page to take to a phone, a bank or a meeting. Pr
 ## Hosting and source code
 
 - **Host:** Cloudflare, using Workers static assets (`wrangler.jsonc`, Worker name `plain-privacy`). The static `dist` output from Astro is served from it, on Darren's own domain. It replaces bunny.net.
-- **Domain:** plainprivacy.co.uk, registered at Porkbun until 10 December 2027. Its DNS moves to Cloudflare. **Open:** change the nameservers at Porkbun, then add the domain to the Worker.
-- **HTTPS:** Cloudflare's certificates, with Always Use HTTPS on. **Open:** turn on at cutover.
-- **Redirects:** `www.plainprivacy.co.uk` redirects with a 301 to `https://plainprivacy.co.uk`, keeping the path, by a Cloudflare Redirect Rule. **Open:** create at cutover.
+- **Domain:** plainprivacy.co.uk, registered at Porkbun until 10 December 2027. Cloudflare runs its DNS (the nameservers were changed at Porkbun), and the domain is a custom domain on the Worker.
+- **HTTPS:** Cloudflare's certificates, with Always Use HTTPS on.
+- **Redirects:** `www.plainprivacy.co.uk` redirects with a 301 to `https://plainprivacy.co.uk`, keeping the path, by a Cloudflare Redirect Rule. `www` has a proxied placeholder DNS record (AAAA `100::`) so the rule can act on it.
 - The `workers.dev` address is for testing only and is marked `noindex`.
+- **Logs:** Workers observability is off (`wrangler.jsonc`), because the privacy page says the site keeps no request logs of its own.
 - **Headers:** `public/_headers` sets the security and caching headers.
 - **Code:** GitHub holds the repository. A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and deploys `dist` with Wrangler on every push to `main`.
 - Cloudflare receives every visitor's request as the host. The privacy page must say so plainly, and name Cloudflare and Porkbun.
 - No analytics script may load from another domain, except the one documented exception in `docs/analytics.md`.
+
+- **Open:** delete the bunny.net pull zone, storage zone and any `BUNNY_*` secrets.
 
 ## Privacy rules for the build
 
@@ -569,5 +572,5 @@ These checks fall outside what a web search can confirm.
 - Logo concepts: the "Plain Privacy logo concepts" design canvas, 10 December 2026. Concept C was chosen, with its green full stop.
 - Name search: web searches on 10 December 2026. The only exact use found was a 2018 Chrome extension of the same name, built at the Hack Dartmouth IV hackathon. Nearby names include PlainID, an access-management software company, and Plain Notes, a notes app. No privacy brand found uses a lowercase wordmark with a coloured full stop. The UK trade mark register, Companies House and domain registries were not searched.
 - Logo contrast exemption: WCAG 1.4.3 exempts text that is part of a logo, but the logo's colours still meet 4.5:1 here.
-- bunny.net hostnames, SSL, Force SSL and Edge Rules: checked on 11 December 2026 in the bunny.net dashboard, against bunny.net's documentation on custom hostnames, SSL setup and Edge Rules. Porkbun DNS records and public DNS answers checked the same day. Confirm the redirects in a browser on the live site before launch.
+- Cloudflare setup: done on 25 December 2026. Darren confirmed the HTTPS and `www` redirects in a browser on the live site the same day.
 - WCAG 2.2 criteria 1.4.1, 1.4.3, 1.4.6, 1.4.10, 1.4.11, 2.4.7, 2.5.8: from the W3C standard, https://www.w3.org/TR/WCAG22/. Cited from background knowledge and not re-read for this draft.
