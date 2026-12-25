@@ -11,5 +11,7 @@
   // On for testing before the domain moves; public/_headers marks it noindex.
   "workers_dev": true,
   "preview_urls": false,
-  "send_metrics": false
+  "send_metrics": false,
+  // The privacy page says we keep no request logs. Change both together.
+  "observability": { "enabled": false }
 }
