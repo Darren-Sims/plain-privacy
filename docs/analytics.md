@@ -12,7 +12,7 @@ Analytics is **off by default**. A build contains no tracker unless this is set:
 PUBLIC_PULSE_ORIGIN=https://pulse.plainprivacy.co.uk
 ```
 
-Set it as an environment variable on the build step of `.github/workflows/deploy.yml` (the deploy workflow does not pass it yet). It must be a bare `https` address with no path. The build then:
+It is set as an environment variable on the build step of `.github/workflows/deploy.yml`. It must be a bare `https` address with no path. The build then:
 
 - adds `<script defer src="…/s-lite.js">` to every page,
 - adds that address, and only that, to `script-src` and `connect-src` in `_headers` and the meta tag,
