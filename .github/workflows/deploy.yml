@@ -1,4 +1,4 @@
-name: Deploy to bunny.net
+name: Deploy to Cloudflare
 on:
   push:
     branches: [main]
@@ -14,26 +14,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Upload dist to bunny Storage
+      - name: Deploy dist to Cloudflare
         env:
-          STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
-          STORAGE_ZONE: ${{ secrets.BUNNY_STORAGE_ZONE }}
-        run: |
-          cd dist
-          find . -type f | while read -r f; do
-            path="${f#./}"
-            type=$(file -b --mime-type "$path")
-            curl --fail --silent --show-error -X PUT \
-              -H "AccessKey: $STORAGE_PASSWORD" \
-              -H "Content-Type: $type" \
-              --data-binary "@$path" \
-              "https://uk.storage.bunnycdn.com/$STORAGE_ZONE/$path"
-          done
-      - name: Purge bunny Pull Zone cache
-        env:
-          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
-          BUNNY_PULL_ZONE_ID: ${{ secrets.BUNNY_PULL_ZONE_ID }}
-        run: |
-          curl --fail --silent --show-error -X POST \
-            -H "AccessKey: $BUNNY_API_KEY" \
-            "https://api.bunny.net/pullzone/$BUNNY_PULL_ZONE_ID/purgeCache"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy

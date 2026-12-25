@@ -510,13 +510,14 @@ Readers often print a situation page to take to a phone, a bank or a meeting. Pr
 
 ## Hosting and source code
 
-- **Host:** bunny.net, using the Pull Zone `plain-privacy`. The static `dist` output from Astro is served from it, on Darren's own domain.
-- **Domain:** plainprivacy.co.uk, registered at Porkbun until 10 December 2027. Porkbun also runs its DNS. The root domain is an ALIAS record to `plain-privacy.b-cdn.net`, and `www` is a CNAME to the same address.
-- **HTTPS:** free Let's Encrypt certificates for `plainprivacy.co.uk` and `www.plainprivacy.co.uk`, with Force SSL on for both.
-- **Redirects:** `www.plainprivacy.co.uk` and `plain-privacy.b-cdn.net` both redirect with a 301 to `https://plainprivacy.co.uk`, keeping the path. This is set by one Edge Rule on the Pull Zone.
-- The `plain-privacy.b-cdn.net` address is not used for links.
-- **Code:** GitHub holds the repository. A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and uploads `dist` to bunny Storage on every push to `main`. **Open:** confirm this route before launch.
-- bunny.net receives every visitor's request as the host. The privacy page must say so plainly, and name bunny.net and Porkbun.
+- **Host:** Cloudflare, using Workers static assets (`wrangler.jsonc`, Worker name `plain-privacy`). The static `dist` output from Astro is served from it, on Darren's own domain. It replaces bunny.net.
+- **Domain:** plainprivacy.co.uk, registered at Porkbun until 10 December 2027. Its DNS moves to Cloudflare. **Open:** change the nameservers at Porkbun, then add the domain to the Worker.
+- **HTTPS:** Cloudflare's certificates, with Always Use HTTPS on. **Open:** turn on at cutover.
+- **Redirects:** `www.plainprivacy.co.uk` redirects with a 301 to `https://plainprivacy.co.uk`, keeping the path, by a Cloudflare Redirect Rule. **Open:** create at cutover.
+- The `workers.dev` address is for testing only and is marked `noindex`.
+- **Headers:** `public/_headers` sets the security and caching headers.
+- **Code:** GitHub holds the repository. A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds the site and deploys `dist` with Wrangler on every push to `main`.
+- Cloudflare receives every visitor's request as the host. The privacy page must say so plainly, and name Cloudflare and Porkbun.
 - No analytics script may load from another domain, except the one documented exception in `docs/analytics.md`.
 
 ## Privacy rules for the build
