@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static assets: serves the built files in dist/. No server code.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plain-privacy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // On for testing before the domain moves; public/_headers marks it noindex.
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false
+}
